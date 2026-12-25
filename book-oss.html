@@ -2028,14 +2028,19 @@
       }
 
       /* Fire valg på første steg: strammere kort så alle får plass */
-      .step-card[data-step="0"] .choice-card {
+      .step-card.multi-choice-step[data-step="0"] .choice-card {
         padding: 10px 14px;
       }
 
-      .step-card[data-step="0"] .choice-desc {
+      .step-card.multi-choice-step[data-step="0"] .choice-desc {
         margin-top: 2px;
         font-size: 0.86rem;
         line-height: 1.35;
+      }
+
+      .step-card.multi-choice-step[data-step="0"] .choice-arrow {
+        height: 20px;
+        margin-top: 0;
       }
 
       .step-card.multi-choice-step .choice-top {
@@ -2544,7 +2549,7 @@
                 <div class="step-top">
                   <div class="step-kicker">Steg 01</div>
                   <h2 class="step-title">Hva ønsker du å booke?</h2>
-                  <p class="step-desc">Velg oppsettet som ligger nærmest det dere trenger.</p>
+                  <p class="step-desc">Usikker? Velg «Vet ikke ennå» nederst.</p>
                 </div>
 
                 <div class="step-middle">
@@ -2555,7 +2560,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Wagon</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">For større flater, sterkere tilstedeværelse og høyere kapasitet.</p>
+                        <p class="choice-desc">God plass, høyest kapasitet.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Stand">
@@ -2563,7 +2568,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Stand</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">Et ryddig oppsett med mindre fotavtrykk og tydelig leveranse.</p>
+                        <p class="choice-desc">Ryddig oppsett som tar mindre plass.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Pop-Up">
@@ -2571,7 +2576,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Pop-Up</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">En lettere løsning for mindre eller mer mobile arrangementer.</p>
+                        <p class="choice-desc">Letteste løsning, raskt på plass.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Vet ikke ennå">
