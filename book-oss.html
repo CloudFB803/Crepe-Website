@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book oss | Crêpe de la Crêpe Oslo</title>
-  <meta name="description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
+  <title>Crêpe-catering i Oslo | Crêpe de la Crêpe</title>
+  <meta name="description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
 
   <link rel="icon" type="image/png" href="crepe-logo-transparent.png" />
   <link rel="canonical" href="https://www.crepedelacrepe.no/book-oss.html" />
@@ -13,13 +13,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="nb_NO" />
   <meta property="og:site_name" content="Crêpe de la Crêpe" />
-  <meta property="og:title" content="Book oss | Crêpe de la Crêpe Oslo" />
-  <meta property="og:description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
+  <meta property="og:title" content="Crêpe-catering i Oslo | Crêpe de la Crêpe" />
+  <meta property="og:description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
   <meta property="og:url" content="https://www.crepedelacrepe.no/book-oss.html" />
   <meta property="og:image" content="https://www.crepedelacrepe.no/crepe-logo-transparent.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Book oss | Crêpe de la Crêpe Oslo" />
-  <meta name="twitter:description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
+  <meta name="twitter:title" content="Crêpe-catering i Oslo | Crêpe de la Crêpe" />
+  <meta name="twitter:description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
   <meta name="twitter:image" content="https://www.crepedelacrepe.no/crepe-logo-transparent.png" />
 
 
@@ -315,6 +315,7 @@
 
     .hero-line-bottom {
       display: block;
+      font-size: clamp(38px, 8vw, 96px);
     }
 
     #hero-sub {
@@ -574,6 +575,55 @@
       color: var(--muted);
       line-height: 1.65;
       font-size: 0.96rem;
+    }
+
+    .hero-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    #hero-cta {
+      padding: 16px 32px;
+      min-height: 54px;
+    }
+
+    .faq-wrap {
+      padding: 0 0 34px;
+    }
+
+    .faq-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .faq-title em {
+      color: var(--accent);
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--line-2);
+    }
+
+    .faq-item summary {
+      padding: 18px 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      margin: 0 0 18px;
+      max-width: 68ch;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .faq-item a {
+      color: var(--accent-2);
     }
 
     .closing-cta-wrap {
@@ -1083,6 +1133,12 @@
       color: var(--muted);
       line-height: 1.42;
       font-size: 0.9rem;
+    }
+
+    /* På lave skjermer ruller valgene i stedet for å havne bak «Neste» */
+    .step-card[data-step="0"] .step-middle {
+      min-height: 0;
+      overflow-y: auto;
     }
 
     .step-card.multi-choice-step .step-middle-inner,
@@ -1971,6 +2027,17 @@
         min-height: 0;
       }
 
+      /* Fire valg på første steg: strammere kort så alle får plass */
+      .step-card[data-step="0"] .choice-card {
+        padding: 10px 14px;
+      }
+
+      .step-card[data-step="0"] .choice-desc {
+        margin-top: 2px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
+
       .step-card.multi-choice-step .choice-top {
         align-items: flex-start;
         gap: 10px;
@@ -2193,16 +2260,20 @@
       <div id="hero-content">
         <h1 id="hero-heading">
           <span class="hero-line-top">Crêpe de la Crêpe</span>
-          <span class="hero-line-bottom">Events</span>
+          <span class="hero-line-bottom">Crêpe&#8209;catering i&nbsp;Oslo</span>
         </h1>
-        <a href="#muligheter" id="hero-btn">Se alternativer</a>
+        <p id="hero-sub">Ferske crêpes laget foran gjestene – til firmafest, festival og private selskaper</p>
+        <div class="hero-actions-row">
+          <button type="button" class="btn btn-primary js-open-booking" id="hero-cta" data-cta="bookoss_hero">Få et uforpliktende tilbud</button>
+          <a href="#muligheter" id="hero-btn">Se oppsettene</a>
+        </div>
       </div>
     </section>
 
     <section id="muligheter" class="options-banner-wrap" aria-label="Alternativer">
       <div class="container">
         <div class="options-banner">
-          <h2><em>Alternativer</em></h2>
+          <h2><em>Velg oppsett</em></h2>
         </div>
       </div>
     </section>
@@ -2222,11 +2293,11 @@
               </h2>
 
               <p class="setup-copy">
-                Vår foodtruck er skapt for å lage liv. Vi serverer ferske crêpes med et uttrykk som føles tydelig, varmt og gjennomført.
+                Foodtrucken vår. Velg den når dere har god plass og vil ha høyest kapasitet og mest synlighet.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Wagon" data-cta="setup_wagon">Book</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Wagon" data-cta="setup_wagon">Be om tilbud</button>
               </div>
             </div>
           </div>
@@ -2244,11 +2315,11 @@
               </h2>
 
               <p class="setup-copy">
-                Når dere vil ha et rent, profesjonelt serveringspunkt som er lettere å plassere, men fortsatt ser gjennomført ut.
+                Et ryddig og profesjonelt serveringspunkt. Velg det når plassen er mindre, men det fortsatt skal se gjennomført ut.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Stand" data-cta="setup_stand">Book</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Stand" data-cta="setup_stand">Be om tilbud</button>
               </div>
             </div>
 
@@ -2274,11 +2345,11 @@
               </h2>
 
               <p class="setup-copy">
-                En lettere løsning for arrangementer som trenger fleksibilitet, raskere plassering og en servering som fortsatt føles varm og ryddig.
+                Den letteste løsningen. Velg den til mindre arrangementer, eller når serveringen må være enkel å flytte og raskt på plass.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Pop-Up" data-cta="setup_popup">Book</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Pop-Up" data-cta="setup_popup">Be om tilbud</button>
               </div>
             </div>
           </div>
@@ -2306,13 +2377,47 @@
 
             <article class="why-book-item">
               <strong>📍 Fleksibel lokasjon</strong>
-              <p>Vi tilpasser leveransen til arrangementet ditt. Kontakt oss så finner vi en løsning.</p>
+              <p>Vi holder til i Oslo og tar oppdrag i hele Norge.</p>
             </article>
 
             <article class="why-book-item">
               <strong>⚙️ Tre oppsett, én leveranse</strong>
               <p>Enten det er festival, firmafest eller privat selskap — vi tilpasser oppsettet til plassen og behovet.</p>
             </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-wrap" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="why-book-shell">
+          <h2 class="faq-title" id="faq-title">Vanlige <em>spørsmål</em></h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Hva koster det?</summary>
+              <p>Prisen avhenger av antall gjester, sted, varighet og hvilket oppsett dere velger. Send en forespørsel, så får dere et tilbud tilpasset arrangementet.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hvilket oppsett bør vi velge?</summary>
+              <p>Det kommer an på plassen og hvor mange dere er. Er du usikker, velger du «Vet ikke ennå» i skjemaet, så hjelper vi deg.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hvor kan dere komme?</summary>
+              <p>Vi holder til i Oslo og tar oppdrag i hele Norge.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hva serverer dere?</summary>
+              <p>Ferske crêpes med blant annet Nutella, jordbær, banan, Biscoff og Kinder Bueno. <a href="./meny.html">Se hele menyen</a>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hva med allergier?</summary>
+              <p>Crêpene på menyen inneholder gluten, egg og melk, og flere av dem inneholder nøtter. Skriv gjerne om allergier i meldingsfeltet i skjemaet, så avklarer vi det med dere på forhånd.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hva skjer når jeg sender forespørselen?</summary>
+              <p>Vi svarer innen 24–48 timer for å avklare detaljer og om datoen er ledig. Forespørselen er uforpliktende.</p>
+            </details>
           </div>
         </div>
       </div>
@@ -2326,7 +2431,7 @@
             <p>Send inn forespørselen, så tar vi kontakt for å bekrefte detaljer, tilgjengelighet og videre plan.</p>
           </div>
 
-          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Be om booking nå</button>
+          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Få et uforpliktende tilbud</button>
         </div>
       </div>
     </section>
@@ -2467,6 +2572,14 @@
                           <span class="choice-arrow">→</span>
                         </div>
                         <p class="choice-desc">En lettere løsning for mindre eller mer mobile arrangementer.</p>
+                      </button>
+
+                      <button type="button" class="choice-card" data-value="Vet ikke ennå">
+                        <div class="choice-top">
+                          <span class="choice-title">Vet ikke ennå</span>
+                          <span class="choice-arrow">→</span>
+                        </div>
+                        <p class="choice-desc">Vi hjelper deg å finne det som passer.</p>
                       </button>
                     </div>
                   </div>
