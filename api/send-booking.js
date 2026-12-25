@@ -665,7 +665,7 @@ export default {
               Har du noe å legge til, kan du svare direkte på denne e-posten.
             </p>
             <p style="margin: 0; color: #7a675e; font-size: 13px;">
-              Crêpe de la Crêpe · Stranden, 0250 Oslo<br>
+              Crêpe de la Crêpe · Oslo<br>
               +47 48 40 87 49
             </p>
           </div>
