@@ -2087,6 +2087,25 @@
       touch-action: pinch-zoom;
     }
 
+    /* Arrangementstypene har bare en tittel, så de får mer luft når det er
+       plass. På fit-1 blir luften litt mindre, og fra fit-2 gjelder de stramme målene. */
+    .overlay-main:not(.fit-1) #eventTypeChoices {
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-card {
+      padding: 20px 18px;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-top {
+      align-items: center;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-arrow {
+      margin: -6px 0;
+    }
+
     .overlay-main.fit-1 .step-card.active {
       gap: 8px;
     }
@@ -2113,6 +2132,15 @@
       margin-top: 4px;
       font-size: 0.84rem;
       line-height: 1.35;
+    }
+
+    .overlay-main.fit-1:not(.fit-2) #eventTypeChoices {
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .overlay-main.fit-1:not(.fit-2) #eventTypeChoices .choice-card {
+      padding: 16px;
     }
 
     .overlay-main.fit-2 .step-desc,
