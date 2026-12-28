@@ -90,7 +90,7 @@
         navLink('./meny.html',           'meny',     'MENY')         +
         navLink('./historie.html',       'historie', 'VÅR HISTORIE') +
         navLink(contactDesktopHref,  'kontakt',  'KONTAKT')      +
-        navLink('./book-oss.html', 'book', 'BOOK OSS') +
+        navLink('./book-oss.html', 'book', 'BOOK OSS').replace('<a ', '<a data-cta="nav_mobile" ') +
       '</div>' +
 
     '</header>';

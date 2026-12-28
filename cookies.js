@@ -125,6 +125,37 @@
     window.cdlcTrack('booking_cta_click', { cta_location: target.dataset.cta });
   }, true);
 
+  /* Klikk på telefon og e-post. Bare siden og typen sendes, aldri adressen. */
+  document.addEventListener('click', function (event) {
+    if (!event.target || !event.target.closest) return;
+
+    var link = event.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!link) return;
+    var isPhone = link.getAttribute('href').indexOf('tel:') === 0;
+    window.cdlcTrack(isPhone ? 'phone_click' : 'email_click', { page: window.location.pathname });
+  }, true);
+
+  /* «Endre valg» på personvernsiden: glemmer samtykket og sletter Googles
+     informasjonskapsler. Spørsmålet kommer på nytt på neste side. */
+  var resetBtn = document.getElementById('cookieReset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+      window['ga-disable-' + GA4_ID] = true;
+
+      var host = window.location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        ['', ';domain=' + host, ';domain=.' + host].forEach(function (domain) {
+          document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + domain;
+        });
+      });
+
+      window.location.href = '/';
+    });
+  }
+
   var consent = readConsent();
 
   if (consent === 'accepted') {
