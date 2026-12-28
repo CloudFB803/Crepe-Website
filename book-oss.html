@@ -944,11 +944,21 @@
       color: var(--muted);
     }
 
+    /* Midtdelen ruller når innholdet er høyere enn plassen. Uten dette
+       renner kortene inn under knappene, for eksempel når adresselinjen
+       i Safari er synlig og gjør skjermflaten lavere. */
     .step-middle {
       min-height: 0;
       flex: 1 1 auto;
       display: flex;
       align-items: stretch;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      /* Luft til fokusringen, som ellers klippes av rullefeltet. */
+      margin: 0 -4px;
+      padding: 4px;
     }
 
     .step-middle-inner {
@@ -1911,10 +1921,6 @@
         max-width: 100%;
       }
 
-      .step-middle {
-        padding-top: 0;
-      }
-
       .step-middle-inner {
         gap: 8px;
       }
@@ -1967,8 +1973,17 @@
       }
 
       .step-card.multi-choice-step .choice-card {
-        padding: 16px;
+        padding: 10px 16px;
         min-height: 0;
+      }
+
+      .step-card.multi-choice-step .choice-grid {
+        gap: 8px;
+      }
+
+      /* Tom feillinje tar plass kortene trenger. Den kommer fram ved feil. */
+      .step-card.multi-choice-step .error-text:empty {
+        display: none;
       }
 
       .step-card.multi-choice-step .choice-top {
@@ -1985,16 +2000,17 @@
       }
 
       .step-card.multi-choice-step .choice-desc {
-        margin-top: 8px;
-        font-size: 0.92rem;
-        line-height: 1.5;
+        margin-top: 2px;
+        font-size: 0.9rem;
+        line-height: 1.4;
         text-wrap: pretty;
       }
 
       .step-card.multi-choice-step .choice-arrow {
         width: 30px;
         height: 30px;
-        margin-top: 1px;
+        /* Pilen skal ikke gjøre tittelraden høyere enn teksten. */
+        margin: -4px 0 -8px;
       }
 
       .date-card {
@@ -2060,6 +2076,26 @@
         height: 50px;
         right: 14px;
         bottom: 14px;
+      }
+    }
+
+    /* Svært lave skjermer, som mobil i liggende format: her er det ikke
+       plass til et eget rullefelt, så hele steget ruller i stedet. */
+    @media (max-height: 540px) {
+      .stage {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      #bookingForm,
+      .step-card.active {
+        height: auto !important;
+        flex: 1 0 auto;
+      }
+
+      .step-middle {
+        flex: 1 0 auto;
+        overflow: visible;
       }
     }
 
@@ -2467,6 +2503,14 @@
                           <span class="choice-arrow">→</span>
                         </div>
                         <p class="choice-desc">En lettere løsning for mindre eller mer mobile arrangementer.</p>
+                      </button>
+
+                      <button type="button" class="choice-card" data-value="Vet ikke ennå">
+                        <div class="choice-top">
+                          <span class="choice-title">Vet ikke ennå</span>
+                          <span class="choice-arrow">→</span>
+                        </div>
+                        <p class="choice-desc">Usikker? Vi hjelper dere å finne det som passer best.</p>
                       </button>
                     </div>
                   </div>
@@ -3291,6 +3335,12 @@
         steps.forEach((step, index) => {
           step.classList.toggle("active", index === currentStep);
         });
+
+        /* Hvert steg skal starte på toppen, også når man går tilbake. */
+        const activeMiddle = steps[currentStep]?.querySelector(".step-middle");
+        if (activeMiddle) activeMiddle.scrollTop = 0;
+        const stage = overlay.querySelector(".stage");
+        if (stage) stage.scrollTop = 0;
 
         /* Ett visnings-treff per steg per åpning, ellers teller
            gjentegninger og tilbake-navigering dobbelt. */

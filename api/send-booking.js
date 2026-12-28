@@ -67,6 +67,7 @@ function normalizeSetup(value = "") {
   ) {
     return "Pop-Up";
   }
+  if (raw === "vet ikke ennå" || raw === "vet ikke enda") return "Vet ikke ennå";
 
   return "";
 }
