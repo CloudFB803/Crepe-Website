@@ -78,6 +78,8 @@ function normalizeEventType(value = "") {
   if (!raw) return "";
   if (raw === "festival" || raw === "festivaler") return "Festival";
   if (raw === "firmaarrangement" || raw === "firmaarrangementer") return "Firmaarrangement";
+  if (raw === "bryllup") return "Bryllup";
+  if (raw === "konfirmasjon") return "Konfirmasjon";
   if (raw === "privat arrangement" || raw === "private arrangementer") return "Privat arrangement";
 
   return "";

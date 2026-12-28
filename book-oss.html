@@ -325,7 +325,15 @@
       margin: 0 0 36px 0;
     }
 
-    #hero-btn {
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    .hero-btn {
       display: inline-block;
       padding: 16px 40px;
       background: transparent;
@@ -339,9 +347,21 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    #hero-btn:hover {
+    .hero-btn:hover,
+    .hero-btn-fill {
       background: #FFFFFF;
       color: #000000;
+    }
+
+    .hero-btn-fill:hover {
+      background: #f3eadf;
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons {
+        flex-direction: column;
+        width: min(100%, 320px);
+      }
     }
 
     .options-banner-wrap {
@@ -2376,7 +2396,10 @@
           <span class="hero-line-top">Crêpe de la Crêpe</span>
           <span class="hero-line-bottom">Events</span>
         </h1>
-        <a href="#muligheter" id="hero-btn">Se alternativer</a>
+        <div class="hero-buttons">
+          <button type="button" class="hero-btn hero-btn-fill js-open-booking" data-cta="bookoss_hero">Få tilbud</button>
+          <a href="#muligheter" class="hero-btn">Se alternativer</a>
+        </div>
       </div>
     </section>
 
@@ -2536,6 +2559,7 @@
             <div class="footer-links">
               <a href="./historie.html">Vår historie</a>
               <a href="./meny.html">Meny</a>
+              <a href="./catering.html">Catering</a>
               <a href="./book-oss.html">Book oss</a>
               <a href="#kontakt">Kontakt</a>
               <a href="./personvern.html">Personvern</a>
@@ -2786,6 +2810,20 @@
                       <button type="button" class="choice-card" data-value="Firmaarrangement">
                         <div class="choice-top">
                           <span class="choice-title">Firmaarrangement</span>
+                          <span class="choice-arrow">→</span>
+                        </div>
+                      </button>
+
+                      <button type="button" class="choice-card" data-value="Bryllup">
+                        <div class="choice-top">
+                          <span class="choice-title">Bryllup</span>
+                          <span class="choice-arrow">→</span>
+                        </div>
+                      </button>
+
+                      <button type="button" class="choice-card" data-value="Konfirmasjon">
+                        <div class="choice-top">
+                          <span class="choice-title">Konfirmasjon</span>
                           <span class="choice-arrow">→</span>
                         </div>
                       </button>
@@ -4343,6 +4381,31 @@
           openOverlay(setup);
         });
       });
+
+      /* Knappene på cateringsiden lenker hit med ?skjema=bryllup og lignende.
+         Da åpnes skjemaet med en gang, med anledningen ferdig valgt. */
+      const occasionTypes = {
+        catering: "",
+        bryllup: "Bryllup",
+        konfirmasjon: "Konfirmasjon",
+        firmafest: "Firmaarrangement",
+        festival: "Festival"
+      };
+      const requestedOccasion = new URLSearchParams(window.location.search).get("skjema");
+
+      if (requestedOccasion && Object.prototype.hasOwnProperty.call(occasionTypes, requestedOccasion)) {
+        /* Vent til cookies.js er lastet, så åpningen blir målt. */
+        document.addEventListener("DOMContentLoaded", () => {
+          if (occasionTypes[requestedOccasion]) {
+            formState.eventType = occasionTypes[requestedOccasion];
+            syncChoiceSelection(eventTypeChoices, formState.eventType);
+          }
+          trackEntryPoint = "catering_" + requestedOccasion;
+          /* Uten dette åpnes skjemaet på nytt hver gang siden lastes. */
+          window.history.replaceState(null, "", window.location.pathname);
+          openOverlay();
+        });
+      }
 
       infoButtons.forEach((button) => {
         button.addEventListener("click", () => openInfoModal(button));

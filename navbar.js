@@ -29,6 +29,7 @@
   var path = window.location.pathname;
   var page = path.indexOf('meny')     !== -1 ? 'meny'
            : path.indexOf('historie') !== -1 ? 'historie'
+           : path.indexOf('catering') !== -1 ? 'catering'
            : path.indexOf('book-oss') !== -1 ? 'book'
            : 'hjem';
 
@@ -62,11 +63,12 @@
           '<img src="./crepe-logo-transparent.png" alt="Crêpe de la Crêpe" width="56" height="56">' +
         '</a>' +
 
-        /* Right links: KONTAKT + BOOK OSS-CTA.
+        /* Right links: CATERING · KONTAKT + BOOK OSS-CTA.
            BOOK OSS er selve knappen, ikke en tekstlenke — den er sidens
            viktigste handling. MENY ligger fortsatt i venstre gruppe. */
         '<div class="site-nav__right">' +
           '<div class="site-nav__right-links">' +
+            navLink('./catering.html',   'catering', 'CATERING') +
             navLink(contactDesktopHref,  'kontakt',  'KONTAKT')  +
           '</div>' +
           '<a href="./book-oss.html" data-cta="nav" class="site-nav__cta' + (page === 'book' ? ' is-active' : '') + '">' +
@@ -88,6 +90,7 @@
       '<div class="site-nav__mobile" id="siteNavMobile" aria-hidden="true">' +
         navLink('/',                     'hjem',     'HJEM')         +
         navLink('./meny.html',           'meny',     'MENY')         +
+        navLink('./catering.html',       'catering', 'CATERING')     +
         navLink('./historie.html',       'historie', 'VÅR HISTORIE') +
         navLink(contactDesktopHref,  'kontakt',  'KONTAKT')      +
         navLink('./book-oss.html', 'book', 'BOOK OSS').replace('<a ', '<a data-cta="nav_mobile" ') +
