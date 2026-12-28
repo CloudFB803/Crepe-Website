@@ -57,18 +57,18 @@
     /* Egen palett for feiring: samme familie som resten av siden, men lysere
        elfenben, blush, champagnegull, eukalyptus og dyp rosentre. */
     :root {
-      --ivory: #fffaf4;
-      --champagne: #f7ecdf;
-      --blush: #f3dcd5;
-      --rose: #b5695e;
-      --wine: #4b2a2c;
-      --gold: #bb955c;
+      --ivory: #fdf4e7;
+      --champagne: #f8e5cd;
+      --blush: #f5d9c8;
+      --rose: #b35a45;
+      --wine: #55281f;
+      --gold: #c8964c;
       --gold-ink: #87622f;
       --sage: #93a288;
-      --paper: #fffaf4;
-      --panel: #fffaf4;
+      --paper: #fffaf1;
+      --panel: #fffaf1;
       --ink: #3d2928;
-      --ink-soft: #6d5552;
+      --ink-soft: #6b5047;
       --text: var(--ink);
       --muted: #6d5552;
       --flamingo-deep: #9f645b;
@@ -218,14 +218,19 @@
       transition: background 0.2s ease;
     }
 
-    .pill:hover { background: #653b3c; }
+    .pill:hover { background: #6f3829; }
 
     .pill-light { background: var(--blush); color: var(--wine); }
 
     .pill-light:hover { background: #fff; }
 
-    /* Åpningen, som forsiden på en invitasjon */
-    .invite { padding: clamp(64px, 9vw, 120px) 0 clamp(20px, 3vw, 40px); text-align: center; }
+    /* Åpningen: menneskene som kommer */
+    .invite {
+      padding: clamp(64px, 9vw, 120px) 0;
+      background: radial-gradient(circle at 24% 50%, rgba(255, 208, 138, 0.5), transparent 44%);
+    }
+
+    .invite .copy { margin: 22px 0 28px; max-width: 460px; }
 
     .kvist-pair { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
 
@@ -233,9 +238,7 @@
 
     .kvist-pair .kvist:first-child { transform: scaleX(-1); }
 
-    .invite .copy { margin: 22px auto 34px; max-width: 560px; }
-
-    .invite-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; }
+    .invite-links { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 
     .invite-links a {
       padding: 12px 2px;
@@ -252,7 +255,9 @@
     /* Bryllup og konfirmasjon */
     .day { padding: clamp(56px, 8vw, 110px) 0; scroll-margin-top: 40px; }
 
-    .day-blush { background: linear-gradient(180deg, #f8e8e1, var(--blush)); }
+    .day-blush { background: radial-gradient(circle at 74% 46%, rgba(255, 214, 150, 0.6), transparent 46%), linear-gradient(180deg, #fae6d8, var(--blush)); }
+
+    .day-glow { background: radial-gradient(circle at 24% 50%, rgba(255, 208, 138, 0.42), transparent 44%); }
 
     .day-grid {
       display: grid;
@@ -282,7 +287,34 @@
     .day-blush .arch-frame .kvist { right: auto; left: -58px; transform: scaleX(-1); color: #7f9075; }
 
     /* Firmafest og festival */
-    .parties { padding: clamp(64px, 9vw, 120px) 0; background: var(--wine); }
+    .parties {
+      position: relative;
+      padding: clamp(130px, 13vw, 180px) 0 clamp(64px, 9vw, 120px);
+      background: radial-gradient(ellipse at 50% 0, rgba(255, 176, 92, 0.3), transparent 62%), var(--wine);
+    }
+
+    .lights { position: absolute; top: 0; left: 0; width: 100%; height: 84px; }
+
+    /* Omtalen er hentet ord for ord fra forsiden */
+    .guest { padding: clamp(20px, 3vw, 40px) 0 clamp(64px, 8vw, 104px); text-align: center; }
+
+    .guest figure { margin: 0 auto; max-width: 820px; }
+
+    .guest blockquote {
+      margin: 0 0 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .guest figcaption { color: var(--gold-ink); font-weight: 700; }
+
+    .guest blockquote::before { content: "«"; }
+
+    .guest blockquote::after { content: "»"; }
 
     .party-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 7vw, 96px); }
 
@@ -371,7 +403,7 @@
       margin: 0 auto;
       padding: clamp(40px, 6vw, 72px) clamp(20px, 5vw, 64px);
       text-align: center;
-      background: linear-gradient(180deg, #fbeee8, var(--blush));
+      background: radial-gradient(circle at 50% 0, rgba(255, 220, 160, 0.6), transparent 60%), linear-gradient(180deg, #fbeadb, var(--blush));
       outline: 1px solid var(--gold);
       outline-offset: -14px;
     }
@@ -382,7 +414,7 @@
        der får den en egen bakgrunn for å kunne leses. */
     @media (min-width: 861px) {
       .past-hero .site-nav.navbar-transparent {
-        background: rgba(255, 250, 244, 0.96) !important;
+        background: rgba(253, 244, 231, 0.97) !important;
         border-bottom: 1px solid var(--line) !important;
       }
 
@@ -409,6 +441,8 @@
       .day-blush .arch-frame .kvist { left: -34px; }
 
       .day-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+      .invite-links { justify-content: center; }
 
       .party-grid { gap: 76px; }
 
@@ -552,21 +586,26 @@
     </section>
 
     <section class="invite" id="anledninger" aria-labelledby="invite-title">
-      <div class="wrap">
-        <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
-        <p class="script">Til de store dagene</p>
-        <h2 class="title" id="invite-title">Noe varmt, søtt og <em>nylaget</em></h2>
-        <p class="copy">Vi setter opp hos dere og lager crêpene mens gjestene ser på. Dere feirer, vi tar oss av det søte.</p>
-        <nav class="invite-links" aria-label="Anledninger">
-          <a href="#bryllup">Bryllup</a>
-          <a href="#konfirmasjon">Konfirmasjon</a>
-          <a href="#firmafest">Firmafest</a>
-          <a href="#festival">Festival</a>
-        </nav>
+      <div class="wrap day-grid">
+        <div class="arch-frame">
+          <div class="arch"><img src="catering-team.webp" alt="Fire smilende fra teamet i Crêpe de la Crêpe" loading="lazy" width="960" height="1280" /></div>
+          <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
+        </div>
+        <div class="day-text">
+          <p class="script">Hei, det er oss</p>
+          <h2 class="title" id="invite-title">Vi kommer med noe varmt og <em>nylaget</em></h2>
+          <p class="copy">Vi setter opp hos dere, slår av en prat med gjestene og lager crêpene mens de ser på. Dere feirer, vi tar oss av det søte.</p>
+          <nav class="invite-links" aria-label="Anledninger">
+            <a href="#bryllup">Bryllup</a>
+            <a href="#konfirmasjon">Konfirmasjon</a>
+            <a href="#firmafest">Firmafest</a>
+            <a href="#festival">Festival</a>
+          </nav>
+        </div>
       </div>
     </section>
 
-    <section class="day " id="bryllup" aria-labelledby="bryllup-title">
+    <section class="day day-blush" id="bryllup" aria-labelledby="bryllup-title">
       <div class="wrap day-grid">
         <div class="arch-frame">
           <div class="arch"><video muted loop playsinline preload="none" poster="catering-bryllup.webp" data-src="catering-bryllup.mp4" role="img" aria-label="Sjokolade og friske jordbær legges på en crêpe"></video></div>
@@ -581,7 +620,7 @@
       </div>
     </section>
 
-    <section class="day day-blush" id="konfirmasjon" aria-labelledby="konfirmasjon-title">
+    <section class="day day-glow" id="konfirmasjon" aria-labelledby="konfirmasjon-title">
       <div class="wrap day-grid">
         <div class="arch-frame">
           <div class="arch"><video muted loop playsinline preload="none" poster="catering-konfirmasjon.webp" data-src="catering-konfirmasjon.mp4" role="img" aria-label="Røre helles på platen og stekes mens dampen stiger"></video></div>
@@ -596,7 +635,15 @@
       </div>
     </section>
 
+    <section class="guest" aria-label="Omtale fra en gjest">
+      <figure class="wrap">
+        <blockquote>Man blir møtt med smil, nystekte dufter og en atmosfære som minner om små gater i Sør-Frankrike</blockquote>
+        <figcaption>Alexis Kayembe</figcaption>
+      </figure>
+    </section>
+
     <section class="parties" aria-label="Firmafest og festival">
+      <svg class="lights" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="glod"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient></defs><path d="M0 14 Q180 74 360 14 Q540 74 720 14 Q900 74 1080 14 Q1260 74 1440 14" fill="none" stroke="#2f1510" stroke-width="2"/><g transform="translate(43 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(112 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(180 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(248 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(317 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(403 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(472 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(540 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(608 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(677 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(763 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(832 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(900 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(968 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1037 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1123 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1192 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1260 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1328 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1397 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g></svg>
       <div class="wrap">
         <div class="party-grid">
           <article class="party" id="firmafest" aria-labelledby="firmafest-title">
@@ -610,7 +657,7 @@
           <article class="party" id="festival" aria-labelledby="festival-title">
             <div class="arch"><img src="catering-vogn.webp" alt="To fra teamet lager crêpes i vognen" loading="lazy" width="720" height="960" /></div>
             <p class="script">Festival</p>
-            <h2 class="title" id="festival-title">Vant til <em>store</em> dager</h2>
+            <h2 class="title" id="festival-title">Høyt tempo, <em>god</em> stemning</h2>
             <p class="copy">Over 100 arrangementer siden 2021, blant annet Gladmat, Slottsfjell, Stavernfestivalen og Idyll.</p>
             <a class="pill pill-light" href="./book-oss.html?skjema=festival" data-cta="catering_festival">Book til festivalen</a>
           </article>
