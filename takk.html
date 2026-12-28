@@ -457,19 +457,26 @@
       }
     }
 
-    @media (max-width: 900px) {
+    /* Mobil: alt skal få plass i det synlige området uten rulling, også
+       når adresselinjen i Safari er framme. Målene følger derfor både
+       bredden og høyden. overflow-y er bare et sikkerhetsnett for
+       ekstremt lave skjermer, så knappene alltid kan nås. */
+    @media (max-width: 900px), (max-height: 440px) {
       body {
+        overflow-x: hidden;
         overflow-y: auto;
       }
 
       .page-shell {
         min-height: 100svh;
+        min-height: 100dvh;
         height: auto;
         overflow: visible;
       }
 
       main {
-        padding: clamp(0.45rem, 1.6svh, 1rem) 0.95rem 2rem;
+        padding: 0.4rem 0.95rem max(0.9rem, env(safe-area-inset-bottom));
+        overflow: visible;
       }
 
       .main-stage {
@@ -478,13 +485,28 @@
 
       .content-stack {
         height: auto;
-        gap: clamp(0.52rem, 1.3svh, 0.95rem);
+        padding-left: 0;
+        padding-right: 0;
+        gap: clamp(0.4rem, 1.5svh, 0.95rem);
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, min(13vw, 9svh), 5.4rem);
+        line-height: 0.95;
+      }
+
+      .subtitle {
+        font-size: 0.96rem;
+        line-height: 1.5;
+        text-wrap: balance;
       }
 
       .info-row {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.85rem;
+        width: 100%;
+        max-width: 560px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
       }
 
       .divider {
@@ -492,21 +514,79 @@
       }
 
       .info-item {
-        min-width: 145px;
+        min-width: 0;
+      }
+
+      .item-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
+
+      .item-value {
+        font-size: clamp(0.94rem, 4.3vw, 1.3rem);
+        line-height: 1.15;
+        white-space: normal;
+        text-wrap: balance;
       }
 
       .cta-row {
         width: 100%;
+        margin-top: clamp(0.4rem, 1.8svh, 1.2rem);
         flex-direction: column;
-        align-items: center;
-        flex-wrap: nowrap;
+        gap: clamp(0.5rem, 1.3svh, 0.8rem);
       }
 
       .btn {
         width: 100%;
         max-width: 340px;
+        min-height: clamp(44px, 7.4svh, 56px);
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+    }
+
+    @media (max-width: 900px) and (max-height: 520px), (max-height: 440px) {
+      .decor-line {
+        display: none;
       }
 
+      .top-nav {
+        padding-top: 0.5rem;
+      }
+
+      .brand-name {
+        padding: 5px 14px;
+      }
+    }
+
+    /* Mobil i liggende format */
+    @media (max-height: 440px) and (orientation: landscape) {
+      .tag-label {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-title em {
+        display: inline;
+      }
+
+      .icon-circle {
+        width: 30px;
+        height: 30px;
+        font-size: 0.9rem;
+      }
+
+      .cta-row {
+        flex-direction: row;
+      }
+
+      .btn {
+        min-width: 0;
+      }
     }
 
     @media (max-height: 830px) and (min-width: 901px) {
