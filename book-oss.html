@@ -2087,6 +2087,34 @@
       touch-action: pinch-zoom;
     }
 
+    /* Smale mobiler: hindrer at «Oppsummering» legger seg over navnet. */
+    @media (max-width: 385px) {
+      .overlay-header,
+      .overlay-brand {
+        gap: 8px;
+      }
+
+      .overlay-header-actions {
+        gap: 6px;
+      }
+
+      .overlay-brand-copy span {
+        font-size: 0.7rem;
+      }
+
+      .summary-toggle-btn {
+        padding: 0 10px;
+        font-size: 0.66rem;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .overlay-brand-badge {
+        display: none;
+      }
+    }
+
     /* Arrangementstypene har bare en tittel, så de får mer luft når det er
        plass. På fit-1 blir luften litt mindre, og fra fit-2 gjelder de stramme målene. */
     .overlay-main:not(.fit-1) #eventTypeChoices {
@@ -2557,7 +2585,7 @@
               <img src="crepe-logo-transparent.png" alt="Crepe de la Crepe logo" />
             </div>
             <div class="overlay-brand-copy">
-              <strong>Crêpe de la Crêpe</strong>
+              <strong>Crêpe&nbsp;de la&nbsp;Crêpe</strong>
               <span>Bookingforespørsel</span>
             </div>
           </div>
