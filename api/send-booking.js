@@ -58,7 +58,6 @@ function normalizeSetup(value = "") {
   if (!raw) return "";
   if (raw === "wagon" || raw === "crepe de la crepe wagon") return "Wagon";
   if (raw === "stand" || raw === "crepe de la crepe stand") return "Stand";
-  if (raw.startsWith("vet ikke")) return "Vet ikke ennå";
   if (
     raw === "pop-up" ||
     raw === "popup" ||
@@ -68,6 +67,7 @@ function normalizeSetup(value = "") {
   ) {
     return "Pop-Up";
   }
+  if (raw === "vet ikke ennå" || raw === "vet ikke enda") return "Vet ikke ennå";
 
   return "";
 }

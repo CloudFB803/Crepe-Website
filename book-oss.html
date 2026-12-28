@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crêpe-catering i Oslo | Crêpe de la Crêpe</title>
-  <meta name="description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
+  <title>Book oss | Crêpe de la Crêpe Oslo</title>
+  <meta name="description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
 
   <link rel="icon" type="image/png" href="crepe-logo-transparent.png" />
   <link rel="canonical" href="https://www.crepedelacrepe.no/book-oss.html" />
@@ -13,13 +13,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="nb_NO" />
   <meta property="og:site_name" content="Crêpe de la Crêpe" />
-  <meta property="og:title" content="Crêpe-catering i Oslo | Crêpe de la Crêpe" />
-  <meta property="og:description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
+  <meta property="og:title" content="Book oss | Crêpe de la Crêpe Oslo" />
+  <meta property="og:description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
   <meta property="og:url" content="https://www.crepedelacrepe.no/book-oss.html" />
   <meta property="og:image" content="https://www.crepedelacrepe.no/crepe-logo-transparent.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Crêpe-catering i Oslo | Crêpe de la Crêpe" />
-  <meta name="twitter:description" content="Crêpe-catering til firmafest, festival og private selskaper i Oslo og resten av Norge. Ferske crêpes laget foran gjestene. Få et uforpliktende tilbud." />
+  <meta name="twitter:title" content="Book oss | Crêpe de la Crêpe Oslo" />
+  <meta name="twitter:description" content="Book Crêpe de la Crêpe til festivaler, firmaarrangementer og private arrangementer i Oslo." />
   <meta name="twitter:image" content="https://www.crepedelacrepe.no/crepe-logo-transparent.png" />
 
 
@@ -315,7 +315,6 @@
 
     .hero-line-bottom {
       display: block;
-      font-size: clamp(38px, 8vw, 96px);
     }
 
     #hero-sub {
@@ -575,55 +574,6 @@
       color: var(--muted);
       line-height: 1.65;
       font-size: 0.96rem;
-    }
-
-    .hero-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    #hero-cta {
-      padding: 16px 32px;
-      min-height: 54px;
-    }
-
-    .faq-wrap {
-      padding: 0 0 34px;
-    }
-
-    .faq-title {
-      margin: 0;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2rem, 4.2vw, 4rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-    }
-
-    .faq-title em {
-      color: var(--accent);
-    }
-
-    .faq-item {
-      border-top: 1px solid var(--line-2);
-    }
-
-    .faq-item summary {
-      padding: 18px 0;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .faq-item p {
-      margin: 0 0 18px;
-      max-width: 68ch;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .faq-item a {
-      color: var(--accent-2);
     }
 
     .closing-cta-wrap {
@@ -994,6 +944,8 @@
       color: var(--muted);
     }
 
+    /* Bookingen skal aldri rulle. fitStep() i skriptet strammer inn
+       innholdet til det får plass i skjermhøyden. */
     .step-middle {
       min-height: 0;
       flex: 1 1 auto;
@@ -1133,12 +1085,6 @@
       color: var(--muted);
       line-height: 1.42;
       font-size: 0.9rem;
-    }
-
-    /* På lave skjermer ruller valgene i stedet for å havne bak «Neste» */
-    .step-card[data-step="0"] .step-middle {
-      min-height: 0;
-      overflow-y: auto;
     }
 
     .step-card.multi-choice-step .step-middle-inner,
@@ -1967,10 +1913,6 @@
         max-width: 100%;
       }
 
-      .step-middle {
-        padding-top: 0;
-      }
-
       .step-middle-inner {
         gap: 8px;
       }
@@ -2000,7 +1942,8 @@
         min-height: 48px;
         padding: 10px 12px;
         border-radius: 14px;
-        font-size: 0.92rem;
+        /* Under 16px zoomer iPhone inn ved trykk, og siden kan dras. */
+        font-size: 16px;
       }
 
       .phone-input-wrap .text-input {
@@ -2015,6 +1958,7 @@
         min-height: 108px;
         padding: 12px;
         border-radius: 14px;
+        font-size: 16px;
       }
 
       .choice-card {
@@ -2023,24 +1967,17 @@
       }
 
       .step-card.multi-choice-step .choice-card {
-        padding: 16px;
+        padding: 10px 16px;
         min-height: 0;
       }
 
-      /* Fire valg på første steg: strammere kort så alle får plass */
-      .step-card.multi-choice-step[data-step="0"] .choice-card {
-        padding: 10px 14px;
+      .step-card.multi-choice-step .choice-grid {
+        gap: 8px;
       }
 
-      .step-card.multi-choice-step[data-step="0"] .choice-desc {
-        margin-top: 2px;
-        font-size: 0.86rem;
-        line-height: 1.35;
-      }
-
-      .step-card.multi-choice-step[data-step="0"] .choice-arrow {
-        height: 20px;
-        margin-top: 0;
+      /* Tom feillinje tar plass kortene trenger. Den kommer fram ved feil. */
+      .step-card.multi-choice-step .error-text:empty {
+        display: none;
       }
 
       .step-card.multi-choice-step .choice-top {
@@ -2057,16 +1994,17 @@
       }
 
       .step-card.multi-choice-step .choice-desc {
-        margin-top: 8px;
-        font-size: 0.92rem;
-        line-height: 1.5;
+        margin-top: 2px;
+        font-size: 0.9rem;
+        line-height: 1.4;
         text-wrap: pretty;
       }
 
       .step-card.multi-choice-step .choice-arrow {
         width: 30px;
         height: 30px;
-        margin-top: 1px;
+        /* Pilen skal ikke gjøre tittelraden høyere enn teksten. */
+        margin: -4px 0 -8px;
       }
 
       .date-card {
@@ -2133,6 +2071,177 @@
         right: 14px;
         bottom: 14px;
       }
+    }
+
+    /* ── Tilpasning til skjermhøyden ──────────────────────────────────
+       fitStep() legger på fit-1, fit-2 og så videre, ett nivå om gangen,
+       til steget får plass uten rulling. Nivåene bygger på hverandre. */
+    .booking-overlay {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Hindrer at siden kan dras. Unntaket er mens man skriver: da dekker
+       tastaturet deler av skjermen, og feltene under må kunne nås. */
+    .booking-overlay:not(:has(input:focus, textarea:focus)) {
+      touch-action: pinch-zoom;
+    }
+
+    /* Smale mobiler: hindrer at «Oppsummering» legger seg over navnet. */
+    @media (max-width: 385px) {
+      .overlay-header,
+      .overlay-brand {
+        gap: 8px;
+      }
+
+      .overlay-header-actions {
+        gap: 6px;
+      }
+
+      .overlay-brand-copy span {
+        font-size: 0.7rem;
+      }
+
+      .summary-toggle-btn {
+        padding: 0 10px;
+        font-size: 0.66rem;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .overlay-brand-badge {
+        display: none;
+      }
+    }
+
+    /* Arrangementstypene har bare en tittel, så de får mer luft når det er
+       plass. På fit-1 blir luften litt mindre, og fra fit-2 gjelder de stramme målene. */
+    .overlay-main:not(.fit-1) #eventTypeChoices {
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-card {
+      padding: 20px 18px;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-top {
+      align-items: center;
+    }
+
+    .overlay-main:not(.fit-1) #eventTypeChoices .choice-arrow {
+      margin: -6px 0;
+    }
+
+    .overlay-main.fit-1 .step-card.active {
+      gap: 8px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-grid {
+      gap: 6px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-card {
+      padding: 8px 14px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-desc {
+      margin-top: 2px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-arrow {
+      margin: -4px 0 -8px;
+    }
+
+    .overlay-main.fit-1 .step-desc {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .overlay-main.fit-1:not(.fit-2) #eventTypeChoices {
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .overlay-main.fit-1:not(.fit-2) #eventTypeChoices .choice-card {
+      padding: 16px;
+    }
+
+    .overlay-main.fit-2 .step-desc,
+    .overlay-main.fit-2 .step-kicker {
+      display: none;
+    }
+
+    .overlay-main.fit-2 .step-title {
+      margin-top: 0;
+      font-size: 1.7rem;
+    }
+
+    .overlay-main.fit-3 .step-card .choice-desc {
+      display: none;
+    }
+
+    .overlay-main.fit-3 .step-card .choice-card {
+      padding: 11px 14px;
+    }
+
+    .overlay-main.fit-3 .text-input,
+    .overlay-main.fit-3 .country-select {
+      min-height: 42px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .overlay-main.fit-3 .textarea-input {
+      min-height: 72px;
+    }
+
+    .overlay-main.fit-4 {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      gap: 6px;
+    }
+
+    .overlay-main.fit-4 .overlay-header {
+      padding-bottom: 0;
+    }
+
+    .overlay-main.fit-4 .overlay-brand-copy span,
+    .overlay-main.fit-4 .overlay-progress-meta {
+      display: none;
+    }
+
+    .overlay-main.fit-4 .stage {
+      padding-top: 8px;
+      padding-bottom: 6px;
+    }
+
+    .overlay-main.fit-4 .step-card .choice-grid,
+    .overlay-main.fit-4 .step-card .field-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overlay-main.fit-4 .success-page {
+      padding: 14px 16px;
+      gap: 10px;
+    }
+
+    .overlay-main.fit-4 .success-mark {
+      width: 48px;
+      height: 48px;
+    }
+
+    .overlay-main.fit-4 .success-title {
+      font-size: 2rem;
+    }
+
+    .overlay-main.fit-4 .success-copy {
+      font-size: 0.9rem;
+      line-height: 1.4;
     }
 
     .footer {
@@ -2265,20 +2374,16 @@
       <div id="hero-content">
         <h1 id="hero-heading">
           <span class="hero-line-top">Crêpe de la Crêpe</span>
-          <span class="hero-line-bottom">Crêpe&#8209;catering i&nbsp;Oslo</span>
+          <span class="hero-line-bottom">Events</span>
         </h1>
-        <p id="hero-sub">Ferske crêpes laget foran gjestene – til firmafest, festival og private selskaper</p>
-        <div class="hero-actions-row">
-          <button type="button" class="btn btn-primary js-open-booking" id="hero-cta" data-cta="bookoss_hero">Få et uforpliktende tilbud</button>
-          <a href="#muligheter" id="hero-btn">Se oppsettene</a>
-        </div>
+        <a href="#muligheter" id="hero-btn">Se alternativer</a>
       </div>
     </section>
 
     <section id="muligheter" class="options-banner-wrap" aria-label="Alternativer">
       <div class="container">
         <div class="options-banner">
-          <h2><em>Velg oppsett</em></h2>
+          <h2><em>Alternativer</em></h2>
         </div>
       </div>
     </section>
@@ -2298,11 +2403,11 @@
               </h2>
 
               <p class="setup-copy">
-                Foodtrucken vår. Velg den når dere har god plass og vil ha høyest kapasitet og mest synlighet.
+                Vår foodtruck er skapt for å lage liv. Vi serverer ferske crêpes med et uttrykk som føles tydelig, varmt og gjennomført.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Wagon" data-cta="setup_wagon">Be om tilbud</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Wagon" data-cta="setup_wagon">Book</button>
               </div>
             </div>
           </div>
@@ -2320,11 +2425,11 @@
               </h2>
 
               <p class="setup-copy">
-                Et ryddig og profesjonelt serveringspunkt. Velg det når plassen er mindre, men det fortsatt skal se gjennomført ut.
+                Når dere vil ha et rent, profesjonelt serveringspunkt som er lettere å plassere, men fortsatt ser gjennomført ut.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Stand" data-cta="setup_stand">Be om tilbud</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Stand" data-cta="setup_stand">Book</button>
               </div>
             </div>
 
@@ -2350,11 +2455,11 @@
               </h2>
 
               <p class="setup-copy">
-                Den letteste løsningen. Velg den til mindre arrangementer, eller når serveringen må være enkel å flytte og raskt på plass.
+                En lettere løsning for arrangementer som trenger fleksibilitet, raskere plassering og en servering som fortsatt føles varm og ryddig.
               </p>
 
               <div class="setup-actions">
-                <button class="btn btn-primary js-open-booking" data-setup="Pop-Up" data-cta="setup_popup">Be om tilbud</button>
+                <button class="btn btn-primary js-open-booking" data-setup="Pop-Up" data-cta="setup_popup">Book</button>
               </div>
             </div>
           </div>
@@ -2382,47 +2487,13 @@
 
             <article class="why-book-item">
               <strong>📍 Fleksibel lokasjon</strong>
-              <p>Vi holder til i Oslo og tar oppdrag i hele Norge.</p>
+              <p>Vi tilpasser leveransen til arrangementet ditt. Kontakt oss så finner vi en løsning.</p>
             </article>
 
             <article class="why-book-item">
               <strong>⚙️ Tre oppsett, én leveranse</strong>
               <p>Enten det er festival, firmafest eller privat selskap — vi tilpasser oppsettet til plassen og behovet.</p>
             </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq-wrap" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="why-book-shell">
-          <h2 class="faq-title" id="faq-title">Vanlige <em>spørsmål</em></h2>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>Hva koster det?</summary>
-              <p>Prisen avhenger av antall gjester, sted, varighet og hvilket oppsett dere velger. Send en forespørsel, så får dere et tilbud tilpasset arrangementet.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Hvilket oppsett bør vi velge?</summary>
-              <p>Det kommer an på plassen og hvor mange dere er. Er du usikker, velger du «Vet ikke ennå» i skjemaet, så hjelper vi deg.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Hvor kan dere komme?</summary>
-              <p>Vi holder til i Oslo og tar oppdrag i hele Norge.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Hva serverer dere?</summary>
-              <p>Ferske crêpes med blant annet Nutella, jordbær, banan, Biscoff og Kinder Bueno. <a href="./meny.html">Se hele menyen</a>.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Hva med allergier?</summary>
-              <p>Crêpene på menyen inneholder gluten, egg og melk, og flere av dem inneholder nøtter. Skriv gjerne om allergier i meldingsfeltet i skjemaet, så avklarer vi det med dere på forhånd.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Hva skjer når jeg sender forespørselen?</summary>
-              <p>Vi svarer innen 24–48 timer for å avklare detaljer og om datoen er ledig. Forespørselen er uforpliktende.</p>
-            </details>
           </div>
         </div>
       </div>
@@ -2436,7 +2507,7 @@
             <p>Send inn forespørselen, så tar vi kontakt for å bekrefte detaljer, tilgjengelighet og videre plan.</p>
           </div>
 
-          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Få et uforpliktende tilbud</button>
+          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Be om booking nå</button>
         </div>
       </div>
     </section>
@@ -2514,7 +2585,7 @@
               <img src="crepe-logo-transparent.png" alt="Crepe de la Crepe logo" />
             </div>
             <div class="overlay-brand-copy">
-              <strong>Crêpe de la Crêpe</strong>
+              <strong>Crêpe&nbsp;de la&nbsp;Crêpe</strong>
               <span>Bookingforespørsel</span>
             </div>
           </div>
@@ -2549,7 +2620,7 @@
                 <div class="step-top">
                   <div class="step-kicker">Steg 01</div>
                   <h2 class="step-title">Hva ønsker du å booke?</h2>
-                  <p class="step-desc">Usikker? Velg «Vet ikke ennå» nederst.</p>
+                  <p class="step-desc">Velg oppsettet som ligger nærmest det dere trenger.</p>
                 </div>
 
                 <div class="step-middle">
@@ -2560,7 +2631,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Wagon</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">God plass, høyest kapasitet.</p>
+                        <p class="choice-desc">For større flater, sterkere tilstedeværelse og høyere kapasitet.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Stand">
@@ -2568,7 +2639,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Stand</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">Ryddig oppsett som tar mindre plass.</p>
+                        <p class="choice-desc">Et ryddig oppsett med mindre fotavtrykk og tydelig leveranse.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Pop-Up">
@@ -2576,7 +2647,7 @@
                           <span class="choice-title">Crêpe de la Crêpe Pop-Up</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">Letteste løsning, raskt på plass.</p>
+                        <p class="choice-desc">En lettere løsning for mindre eller mer mobile arrangementer.</p>
                       </button>
 
                       <button type="button" class="choice-card" data-value="Vet ikke ennå">
@@ -2584,7 +2655,7 @@
                           <span class="choice-title">Vet ikke ennå</span>
                           <span class="choice-arrow">→</span>
                         </div>
-                        <p class="choice-desc">Vi hjelper deg å finne det som passer.</p>
+                        <p class="choice-desc">Usikker? Vi hjelper dere å finne det som passer best.</p>
                       </button>
                     </div>
                   </div>
@@ -3436,7 +3507,55 @@
           progressPercent.textContent = "100%";
           progressBar.style.width = "100%";
         }
+
+        fitStep();
       }
+
+      /* Bookingen skal ikke rulle, så steget må få plass i skjermhøyden.
+         Strammer inn ett nivå om gangen (se fit-klassene i CSS-en), og
+         skalerer ned hele visningen hvis skjermen er ekstremt lav. */
+      const overlayMain = overlay.querySelector(".overlay-main");
+      const stageEl = overlay.querySelector(".stage");
+      const FIT_CLASSES = ["fit-1", "fit-2", "fit-3", "fit-4"];
+
+      function stepOverflows() {
+        const step = steps[currentStep];
+        return [stageEl, step, step.querySelector(".step-middle"), step.querySelector(".success-page")]
+          .some((el) => el && el.scrollHeight > el.clientHeight + 1);
+      }
+
+      function fitStep() {
+        if (!overlay.classList.contains("open")) return;
+
+        overlayMain.classList.remove(...FIT_CLASSES);
+        overlayMain.style.zoom = "";
+
+        for (const name of FIT_CLASSES) {
+          if (!stepOverflows()) return;
+          overlayMain.classList.add(name);
+        }
+
+        for (let zoom = 95; zoom >= 40 && stepOverflows(); zoom -= 5) {
+          overlayMain.style.zoom = String(zoom / 100);
+        }
+      }
+
+      /* Samme regel for kalenderen: den skaleres ned på lave skjermer. */
+      function fitCalendar() {
+        if (!calendarModal.classList.contains("open")) return;
+        const panel = calendarModal.querySelector(".calendar-panel");
+        panel.style.zoom = "";
+        const available = calendarModal.clientHeight - 32;
+        for (let zoom = 95; zoom >= 40 && panel.getBoundingClientRect().height > available; zoom -= 5) {
+          panel.style.zoom = String(zoom / 100);
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        fitStep();
+        fitCalendar();
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStep);
 
       function focusStepInput(stepIndex) {
         const step = steps[stepIndex];
@@ -3473,6 +3592,7 @@
       function setError(key, message) {
         const node = document.querySelector(`[data-error-for="${key}"]`);
         if (node) node.textContent = message || "";
+        fitStep();
 
         /* Tom melding betyr at feilen fjernes — det er ikke en hendelse. */
         if (message) {
@@ -3615,6 +3735,7 @@
         updateDateDisplay();
         updateDateStepCtaState();
         updateSummary();
+        fitStep();
       }
 
       function updateDateDisplay() {
@@ -3667,6 +3788,7 @@
         calendarModal.classList.add("open");
         calendarModal.setAttribute("aria-hidden", "false");
         openBodyLock();
+        fitCalendar();
       }
 
       function closeCalendar() {
@@ -3739,6 +3861,7 @@
         }
 
         updateCalendarFooter();
+        fitCalendar();
       }
 
       function updateCalendarFooter() {
