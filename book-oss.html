@@ -944,6 +944,8 @@
       color: var(--muted);
     }
 
+    /* Bookingen skal aldri rulle. fitStep() i skriptet strammer inn
+       innholdet til det får plass i skjermhøyden. */
     .step-middle {
       min-height: 0;
       flex: 1 1 auto;
@@ -1911,10 +1913,6 @@
         max-width: 100%;
       }
 
-      .step-middle {
-        padding-top: 0;
-      }
-
       .step-middle-inner {
         gap: 8px;
       }
@@ -1944,7 +1942,8 @@
         min-height: 48px;
         padding: 10px 12px;
         border-radius: 14px;
-        font-size: 0.92rem;
+        /* Under 16px zoomer iPhone inn ved trykk, og siden kan dras. */
+        font-size: 16px;
       }
 
       .phone-input-wrap .text-input {
@@ -1959,6 +1958,7 @@
         min-height: 108px;
         padding: 12px;
         border-radius: 14px;
+        font-size: 16px;
       }
 
       .choice-card {
@@ -1967,8 +1967,17 @@
       }
 
       .step-card.multi-choice-step .choice-card {
-        padding: 16px;
+        padding: 10px 16px;
         min-height: 0;
+      }
+
+      .step-card.multi-choice-step .choice-grid {
+        gap: 8px;
+      }
+
+      /* Tom feillinje tar plass kortene trenger. Den kommer fram ved feil. */
+      .step-card.multi-choice-step .error-text:empty {
+        display: none;
       }
 
       .step-card.multi-choice-step .choice-top {
@@ -1985,16 +1994,17 @@
       }
 
       .step-card.multi-choice-step .choice-desc {
-        margin-top: 8px;
-        font-size: 0.92rem;
-        line-height: 1.5;
+        margin-top: 2px;
+        font-size: 0.9rem;
+        line-height: 1.4;
         text-wrap: pretty;
       }
 
       .step-card.multi-choice-step .choice-arrow {
         width: 30px;
         height: 30px;
-        margin-top: 1px;
+        /* Pilen skal ikke gjøre tittelraden høyere enn teksten. */
+        margin: -4px 0 -8px;
       }
 
       .date-card {
@@ -2061,6 +2071,121 @@
         right: 14px;
         bottom: 14px;
       }
+    }
+
+    /* ── Tilpasning til skjermhøyden ──────────────────────────────────
+       fitStep() legger på fit-1, fit-2 og så videre, ett nivå om gangen,
+       til steget får plass uten rulling. Nivåene bygger på hverandre. */
+    .booking-overlay {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Hindrer at siden kan dras. Unntaket er mens man skriver: da dekker
+       tastaturet deler av skjermen, og feltene under må kunne nås. */
+    .booking-overlay:not(:has(input:focus, textarea:focus)) {
+      touch-action: pinch-zoom;
+    }
+
+    .overlay-main.fit-1 .step-card.active {
+      gap: 8px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-grid {
+      gap: 6px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-card {
+      padding: 8px 14px;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-desc {
+      margin-top: 2px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .overlay-main.fit-1 .step-card .choice-arrow {
+      margin: -4px 0 -8px;
+    }
+
+    .overlay-main.fit-1 .step-desc {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .overlay-main.fit-2 .step-desc,
+    .overlay-main.fit-2 .step-kicker {
+      display: none;
+    }
+
+    .overlay-main.fit-2 .step-title {
+      margin-top: 0;
+      font-size: 1.7rem;
+    }
+
+    .overlay-main.fit-3 .step-card .choice-desc {
+      display: none;
+    }
+
+    .overlay-main.fit-3 .step-card .choice-card {
+      padding: 11px 14px;
+    }
+
+    .overlay-main.fit-3 .text-input,
+    .overlay-main.fit-3 .country-select {
+      min-height: 42px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+
+    .overlay-main.fit-3 .textarea-input {
+      min-height: 72px;
+    }
+
+    .overlay-main.fit-4 {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      gap: 6px;
+    }
+
+    .overlay-main.fit-4 .overlay-header {
+      padding-bottom: 0;
+    }
+
+    .overlay-main.fit-4 .overlay-brand-copy span,
+    .overlay-main.fit-4 .overlay-progress-meta {
+      display: none;
+    }
+
+    .overlay-main.fit-4 .stage {
+      padding-top: 8px;
+      padding-bottom: 6px;
+    }
+
+    .overlay-main.fit-4 .step-card .choice-grid,
+    .overlay-main.fit-4 .step-card .field-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .overlay-main.fit-4 .success-page {
+      padding: 14px 16px;
+      gap: 10px;
+    }
+
+    .overlay-main.fit-4 .success-mark {
+      width: 48px;
+      height: 48px;
+    }
+
+    .overlay-main.fit-4 .success-title {
+      font-size: 2rem;
+    }
+
+    .overlay-main.fit-4 .success-copy {
+      font-size: 0.9rem;
+      line-height: 1.4;
     }
 
     .footer {
@@ -2467,6 +2592,14 @@
                           <span class="choice-arrow">→</span>
                         </div>
                         <p class="choice-desc">En lettere løsning for mindre eller mer mobile arrangementer.</p>
+                      </button>
+
+                      <button type="button" class="choice-card" data-value="Vet ikke ennå">
+                        <div class="choice-top">
+                          <span class="choice-title">Vet ikke ennå</span>
+                          <span class="choice-arrow">→</span>
+                        </div>
+                        <p class="choice-desc">Usikker? Vi hjelper dere å finne det som passer best.</p>
                       </button>
                     </div>
                   </div>
@@ -3318,7 +3451,55 @@
           progressPercent.textContent = "100%";
           progressBar.style.width = "100%";
         }
+
+        fitStep();
       }
+
+      /* Bookingen skal ikke rulle, så steget må få plass i skjermhøyden.
+         Strammer inn ett nivå om gangen (se fit-klassene i CSS-en), og
+         skalerer ned hele visningen hvis skjermen er ekstremt lav. */
+      const overlayMain = overlay.querySelector(".overlay-main");
+      const stageEl = overlay.querySelector(".stage");
+      const FIT_CLASSES = ["fit-1", "fit-2", "fit-3", "fit-4"];
+
+      function stepOverflows() {
+        const step = steps[currentStep];
+        return [stageEl, step, step.querySelector(".step-middle"), step.querySelector(".success-page")]
+          .some((el) => el && el.scrollHeight > el.clientHeight + 1);
+      }
+
+      function fitStep() {
+        if (!overlay.classList.contains("open")) return;
+
+        overlayMain.classList.remove(...FIT_CLASSES);
+        overlayMain.style.zoom = "";
+
+        for (const name of FIT_CLASSES) {
+          if (!stepOverflows()) return;
+          overlayMain.classList.add(name);
+        }
+
+        for (let zoom = 95; zoom >= 40 && stepOverflows(); zoom -= 5) {
+          overlayMain.style.zoom = String(zoom / 100);
+        }
+      }
+
+      /* Samme regel for kalenderen: den skaleres ned på lave skjermer. */
+      function fitCalendar() {
+        if (!calendarModal.classList.contains("open")) return;
+        const panel = calendarModal.querySelector(".calendar-panel");
+        panel.style.zoom = "";
+        const available = calendarModal.clientHeight - 32;
+        for (let zoom = 95; zoom >= 40 && panel.getBoundingClientRect().height > available; zoom -= 5) {
+          panel.style.zoom = String(zoom / 100);
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        fitStep();
+        fitCalendar();
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStep);
 
       function focusStepInput(stepIndex) {
         const step = steps[stepIndex];
@@ -3355,6 +3536,7 @@
       function setError(key, message) {
         const node = document.querySelector(`[data-error-for="${key}"]`);
         if (node) node.textContent = message || "";
+        fitStep();
 
         /* Tom melding betyr at feilen fjernes — det er ikke en hendelse. */
         if (message) {
@@ -3497,6 +3679,7 @@
         updateDateDisplay();
         updateDateStepCtaState();
         updateSummary();
+        fitStep();
       }
 
       function updateDateDisplay() {
@@ -3549,6 +3732,7 @@
         calendarModal.classList.add("open");
         calendarModal.setAttribute("aria-hidden", "false");
         openBodyLock();
+        fitCalendar();
       }
 
       function closeCalendar() {
@@ -3621,6 +3805,7 @@
         }
 
         updateCalendarFooter();
+        fitCalendar();
       }
 
       function updateCalendarFooter() {
