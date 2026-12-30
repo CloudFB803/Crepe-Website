@@ -356,6 +356,8 @@
       line-height: 1.7;
     }
 
+    .main-card, .main-sections, .section-block { min-width: 0; }
+
     .table-wrap {
       margin-top: 14px;
       overflow-x: auto;
@@ -553,6 +555,18 @@
       .footer .brand-title { white-space: normal; font-size: 28px; }
       .back-to-top { right: 14px; bottom: 14px; width: 50px; height: 50px; }
     }
+
+    .cookie-reset {
+      min-height: 44px;
+      padding: 10px 20px;
+      border: 1px solid #c98376;
+      border-radius: 999px;
+      background: transparent;
+      color: #9f645b;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 
 
@@ -567,12 +581,12 @@
             <div class="eyebrow">Trygghet & informasjon</div>
             <h1>Personvern, forklart enkelt</h1>
             <p class="hero-lead">
-              Når du sender inn en bookingforespørsel til Crepe de la Crepe, deler du informasjon med oss for at vi skal kunne vurdere og følge opp arrangementet ditt. Her forklarer vi kort, tydelig og uten unødvendig juristspråk hvilke opplysninger vi mottar, hvorfor vi bruker dem, og hvilke rettigheter du har.
+              Når du sender inn en booking- eller cateringforespørsel til Crepe de la Crepe, deler du informasjon med oss for at vi skal kunne vurdere og følge opp arrangementet ditt. Her forklarer vi kort, tydelig og uten unødvendig juristspråk hvilke opplysninger vi mottar, hvorfor vi bruker dem, og hvilke rettigheter du har.
             </p>
 
             <div class="hero-pills">
               <div class="hero-pill">Enkel å forstå</div>
-              <div class="hero-pill">Gjelder booking via nettsiden</div>
+              <div class="hero-pill">Gjelder booking og catering via nettsiden</div>
               <div class="hero-pill">Kontaktinfo nederst på siden</div>
             </div>
           </div>
@@ -614,7 +628,7 @@
               <section class="section-block" id="hvem">
                 <h2>Hvem denne siden gjelder for</h2>
                 <p>
-                  Denne personvernsiden gjelder for deg som bruker nettsiden til Crepe de la Crepe og sender inn en bookingforespørsel eller tar kontakt gjennom nettsiden.
+                  Denne personvernsiden gjelder for deg som bruker nettsiden til Crepe de la Crepe og sender inn en booking- eller cateringforespørsel eller tar kontakt gjennom nettsiden.
                 </p>
                 <p>
                   Siden gjelder først og fremst opplysninger du selv skriver inn i skjemaet, og informasjon som brukes for å kunne svare deg og følge opp arrangementet ditt.
@@ -645,19 +659,13 @@
                     </div>
                   </div>
 
-                  <div class="info-box">
-                    <div class="info-box-label">Telefon</div>
-                    <div class="info-box-value">
-                      <a href="tel:+4748408749">+47 48 40 87 49</a>
-                    </div>
-                  </div>
                 </div>
               </section>
 
               <section class="section-block" id="hvilke-opplysninger">
                 <h2>Hvilke opplysninger vi kan motta</h2>
                 <p>
-                  Når du sender inn en bookingforespørsel via nettsiden, kan vi motta opplysninger som:
+                  Når du sender inn en booking- eller cateringforespørsel via nettsiden, kan vi motta opplysninger som:
                 </p>
 
                 <ul class="section-list">
@@ -759,6 +767,19 @@
                 </ul>
               </section>
 
+              <section class="section-block" id="informasjonskapsler">
+                <h2>Informasjonskapsler og statistikk</h2>
+                <p>
+                  Sier du ja til informasjonskapsler, bruker vi Google Analytics for å forstå hvordan nettsiden brukes, for eksempel hvilke sider som besøkes og hvor langt folk kommer i bookingskjemaet. Vi sender ikke navn, e-post, telefonnummer eller meldingen din dit.
+                </p>
+                <p>
+                  Sier du nei, lastes ikke Google Analytics. Du kan bestille på samme måte uansett, og du kan ombestemme deg når som helst.
+                </p>
+                <p>
+                  <button type="button" id="cookieReset" class="cookie-reset">Endre valg om informasjonskapsler</button>
+                </p>
+              </section>
+
               <section class="section-block" id="lagring">
                 <h2>Lagring og sletting</h2>
                 <p>
@@ -812,7 +833,7 @@
                 </ul>
 
                 <p>
-                  Dersom du ønsker å bruke en av disse rettighetene, kontakter du oss på e-post eller telefon. Vi kan be om nok informasjon til å forstå hvilken forespørsel det gjelder.
+                  Dersom du ønsker å bruke en av disse rettighetene, kontakter du oss på e-post. Vi kan be om nok informasjon til å forstå hvilken forespørsel det gjelder.
                 </p>
               </section>
 
@@ -847,12 +868,6 @@
                     </div>
                   </div>
 
-                  <div class="info-box">
-                    <div class="info-box-label">Telefon</div>
-                    <div class="info-box-value">
-                      <a href="tel:+4748408749">+47 48 40 87 49</a>
-                    </div>
-                  </div>
 
                   <div class="info-box">
                     <div class="info-box-label">Adresse</div>
@@ -879,6 +894,7 @@
                 <a href="#hvordan">Hvordan de behandles</a>
                 <a href="#grunnlag">Grunnlag</a>
                 <a href="#deling">Deling og tredjeparter</a>
+                <a href="#informasjonskapsler">Informasjonskapsler</a>
                 <a href="#lagring">Lagring og sletting</a>
                 <a href="#rettigheter">Dine rettigheter</a>
                 <a href="#sikkerhet">Sikkerhet</a>
@@ -893,11 +909,6 @@
               <div class="contact-card">
                 <strong>E-post</strong>
                 <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
-              </div>
-
-              <div class="contact-card">
-                <strong>Telefon</strong>
-                <a href="tel:+4748408749">+47 48 40 87 49</a>
               </div>
 
               <div class="contact-card">
@@ -934,6 +945,7 @@
             <div class="footer-links">
               <a href="./historie.html">Vår historie</a>
               <a href="./meny.html">Meny</a>
+              <a href="./catering.html">Catering</a>
               <a href="./book-oss.html">Book oss</a>
               <a href="#kontakt">Kontakt</a>
               <a href="./personvern.html">Personvern</a>
@@ -944,7 +956,6 @@
             <h4>Kontakt</h4>
             <div class="footer-list">
               <div>Oslo</div>
-              <a href="tel:+4748408749">+47 48 40 87 49</a>
               <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
             </div>
 

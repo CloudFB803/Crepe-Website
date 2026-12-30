@@ -67,6 +67,7 @@ function normalizeSetup(value = "") {
   ) {
     return "Pop-Up";
   }
+  if (raw === "catering") return "Catering";
   if (raw === "vet ikke ennå" || raw === "vet ikke enda") return "Vet ikke ennå";
 
   return "";
@@ -78,6 +79,8 @@ function normalizeEventType(value = "") {
   if (!raw) return "";
   if (raw === "festival" || raw === "festivaler") return "Festival";
   if (raw === "firmaarrangement" || raw === "firmaarrangementer") return "Firmaarrangement";
+  if (raw === "bryllup") return "Bryllup";
+  if (raw === "konfirmasjon") return "Konfirmasjon";
   if (raw === "privat arrangement" || raw === "private arrangementer") return "Privat arrangement";
 
   return "";
@@ -479,7 +482,10 @@ export default {
         return jsonResponse({ ok: false, error: "Antall gjester må være et tall mellom 1 og 999999." }, 400, requestId);
       }
 
-      if (!isValidDateInput(dato)) {
+      /* Cateringkunder kan sende uten å ha bestemt datoen. */
+      const dateUndecided = setup === "Catering" && dato === "Ikke bestemt ennå";
+
+      if (!dateUndecided && !isValidDateInput(dato)) {
         logEvent("warn", "validation_failed", requestId, { reason: "invalid_date" });
         return jsonResponse({ ok: false, error: "Ugyldig dato." }, 400, requestId);
       }
@@ -530,15 +536,18 @@ export default {
       const safeGjester = escapeHtml(gjester);
       const safeMelding = escapeHtml(melding).replace(/\n/g, "<br>");
 
+      /* Cateringsiden har sitt eget skjema. E-posten skal vise forskjellen. */
+      const requestKind = setup === "Catering" ? "cateringforespørsel" : "bookingforespørsel";
+
       const safeReplyTo = normalizeHeaderValue(epost);
       const safeSubjectName = normalizeHeaderValue(navn).slice(0, 60);
 
       const html = `
         <div style="font-family: Arial, Helvetica, sans-serif; color: #241711; line-height: 1.6;">
-          <h2 style="margin: 0 0 16px;">Ny bookingforespørsel</h2>
+          <h2 style="margin: 0 0 16px;">Ny ${requestKind}</h2>
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="padding: 8px; border: 1px solid #ddd;"><strong>Oppsett</strong></td>
+              <td style="padding: 8px; border: 1px solid #ddd;"><strong>${setup === "Catering" ? "Tjeneste" : "Oppsett"}</strong></td>
               <td style="padding: 8px; border: 1px solid #ddd;">${safeSetup}</td>
             </tr>
             <tr>
@@ -598,7 +607,7 @@ export default {
             from: bookingFromEmail,
             to: [bookingToEmail],
             reply_to: safeReplyTo,
-            subject: `Ny bookingforespørsel - ${safeSubjectName}`,
+            subject: `Ny ${requestKind} - ${safeSubjectName}`,
             html
           }),
           signal: controller.signal
@@ -637,7 +646,7 @@ export default {
             <h3 style="margin: 0 0 10px; font-size: 15px; color: #9f645b;">Dette sendte du inn</h3>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
               <tr>
-                <td style="padding: 7px 0; border-bottom: 1px solid #eee; color: #7a675e;">Oppsett</td>
+                <td style="padding: 7px 0; border-bottom: 1px solid #eee; color: #7a675e;">${setup === "Catering" ? "Tjeneste" : "Oppsett"}</td>
                 <td style="padding: 7px 0; border-bottom: 1px solid #eee;">${safeSetup}</td>
               </tr>
               <tr>
@@ -666,8 +675,7 @@ export default {
               Har du noe å legge til, kan du svare direkte på denne e-posten.
             </p>
             <p style="margin: 0; color: #7a675e; font-size: 13px;">
-              Crêpe de la Crêpe · Oslo<br>
-              +47 48 40 87 49
+              Crêpe de la Crêpe · Oslo
             </p>
           </div>
         `;

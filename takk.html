@@ -679,7 +679,7 @@
             <article class="info-item">
               <div class="icon-circle" aria-hidden="true">📅</div>
               <span class="item-label">NESTE STEG</span>
-              <span class="item-value">Vi tar kontakt</span>
+              <span class="item-value">Svar innen 48 timer</span>
             </article>
 
             <div class="divider" aria-hidden="true"></div>
@@ -701,7 +701,7 @@
 
           <div class="cta-row" role="group" aria-label="Handlinger etter innsending">
             <a class="btn btn-primary" href="/">TIL FORSIDEN</a>
-            <a class="btn btn-ghost" href="./book-oss.html">NY FORESPØRSEL</a>
+            <a class="btn btn-ghost" id="newRequest" href="./book-oss.html">NY FORESPØRSEL</a>
           </div>
         </section>
       </div>
@@ -714,6 +714,9 @@
     const backToTop = document.getElementById("backToTop");
     function updateNavState() {
       if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 520);
+    }
+    if (new URLSearchParams(window.location.search).get("fra") === "catering") {
+      document.getElementById("newRequest").href = "./catering.html#bestill";
     }
     updateNavState();
     window.addEventListener("scroll", updateNavState, { passive: true });

@@ -325,7 +325,15 @@
       margin: 0 0 36px 0;
     }
 
-    #hero-btn {
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    .hero-btn {
       display: inline-block;
       padding: 16px 40px;
       background: transparent;
@@ -339,9 +347,21 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    #hero-btn:hover {
+    .hero-btn:hover,
+    .hero-btn-fill {
       background: #FFFFFF;
       color: #000000;
+    }
+
+    .hero-btn-fill:hover {
+      background: #f3eadf;
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons {
+        flex-direction: column;
+        width: min(100%, 320px);
+      }
     }
 
     .options-banner-wrap {
@@ -2376,7 +2396,10 @@
           <span class="hero-line-top">Crêpe de la Crêpe</span>
           <span class="hero-line-bottom">Events</span>
         </h1>
-        <a href="#muligheter" id="hero-btn">Se alternativer</a>
+        <div class="hero-buttons">
+          <button type="button" class="hero-btn hero-btn-fill js-open-booking" data-cta="bookoss_hero">Book nå</button>
+          <a href="#muligheter" class="hero-btn">Se alternativer</a>
+        </div>
       </div>
     </section>
 
@@ -2393,7 +2416,7 @@
         <div class="container">
           <div class="setup-shell">
             <div class="setup-media">
-              <img src="wagon.jpg" alt="Crepe de la Crepe Wagon" loading="lazy" width="1600" height="1200" />
+              <img src="wagon.webp" alt="Crepe de la Crepe Wagon" loading="lazy" width="1600" height="1200" />
             </div>
 
             <div class="setup-content">
@@ -2434,7 +2457,7 @@
             </div>
 
             <div class="setup-media">
-              <img src="stand.jpg" alt="Crepe de la Crepe Stand" loading="lazy" width="1600" height="1200" />
+              <img src="stand.webp" alt="Crepe de la Crepe Stand" loading="lazy" width="1600" height="1200" />
             </div>
           </div>
         </div>
@@ -2445,7 +2468,10 @@
         <div class="container">
           <div class="setup-shell">
             <div class="setup-media">
-              <img src="popup.jpg" alt="Crepe de la Crepe Pop-Up" loading="lazy" width="1600" height="1200" />
+              <picture>
+                <source srcset="popup-mobil.webp" media="(max-width: 980px)" />
+                <img src="popup-stor.webp" alt="Crepe de la Crepe Pop-Up" loading="lazy" width="1600" height="1200" />
+              </picture>
             </div>
 
             <div class="setup-content">
@@ -2477,7 +2503,7 @@
           <div class="why-book-grid">
             <article class="why-book-item">
               <strong>🏆 Erfaring som teller</strong>
-              <p>100+ arrangementer. 100,000+ servert crêpes. — Siden 2021.</p>
+              <p>100+ arrangementer. 200 000+ serverte crêpes. Siden 2021.</p>
             </article>
 
             <article class="why-book-item">
@@ -2487,7 +2513,7 @@
 
             <article class="why-book-item">
               <strong>📍 Fleksibel lokasjon</strong>
-              <p>Vi tilpasser leveransen til arrangementet ditt. Kontakt oss så finner vi en løsning.</p>
+              <p>Vi kommer til dere på hele Østlandet og tilpasser oppsettet til plassen.</p>
             </article>
 
             <article class="why-book-item">
@@ -2504,10 +2530,10 @@
         <div class="closing-cta">
           <div>
             <h3>Hva passer best for ditt <em>event</em>?</h3>
-            <p>Send inn forespørselen, så tar vi kontakt for å bekrefte detaljer, tilgjengelighet og videre plan.</p>
+            <p>Fortell oss om arrangementet. Dere hører fra oss innen 48 timer.</p>
           </div>
 
-          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Be om booking nå</button>
+          <button class="btn btn-primary js-open-booking" data-cta="bookoss_closing">Book nå</button>
         </div>
       </div>
     </section>
@@ -2533,6 +2559,7 @@
             <div class="footer-links">
               <a href="./historie.html">Vår historie</a>
               <a href="./meny.html">Meny</a>
+              <a href="./catering.html">Catering</a>
               <a href="./book-oss.html">Book oss</a>
               <a href="#kontakt">Kontakt</a>
               <a href="./personvern.html">Personvern</a>
@@ -2543,7 +2570,6 @@
             <h4>Kontakt</h4>
             <div class="footer-list">
               <div>Oslo</div>
-              <a href="tel:+4748408749">+47 48 40 87 49</a>
               <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
             </div>
 
@@ -4173,7 +4199,20 @@
         };
       }
 
-      const BOOKING_SUBMIT_TIMEOUT_MS = 12000;
+      /* Serveren kan bruke 12 + 5 sekunder på de to e-postene. Grensen her må
+         være lengre, ellers ser kunden en feil på en booking som kom fram. */
+      const BOOKING_SUBMIT_TIMEOUT_MS = 20000;
+
+      /* Legger e-posten under feilen, så kunden alltid har en vei videre. */
+      function showSubmitFailure(message) {
+        setError("submit", message);
+        const node = document.querySelector('[data-error-for="submit"]');
+        if (!node) return;
+        node.insertAdjacentHTML("beforeend",
+          ' Du kan også skrive til ' +
+          '<a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>.');
+        fitStep();
+      }
 
       async function submitForm(event) {
         event.preventDefault();
@@ -4222,7 +4261,9 @@
           if (!response.ok) {
             const fallbackMessage = "Kunne ikke sende forespørselen akkurat nå. Prøv igjen om litt.";
             const serverMessage = data && typeof data.error === "string" ? data.error.trim() : "";
-            throw new Error(serverMessage || fallbackMessage);
+            const failure = new Error(serverMessage || fallbackMessage);
+            failure.fromServer = true;
+            throw failure;
           }
 
           const submissionSnapshot = {
@@ -4231,7 +4272,10 @@
             summary: buildSummaryItems()
           };
 
-          sessionStorage.setItem("bookingSubmission", JSON.stringify(submissionSnapshot));
+          /* Kan kaste feil i privat modus. Forespørselen er uansett levert. */
+          try {
+            sessionStorage.setItem("bookingSubmission", JSON.stringify(submissionSnapshot));
+          } catch (storageError) {}
           setError("submit", "");
           submittedOk = true;
 
@@ -4244,18 +4288,21 @@
           });
           return;
         } catch (error) {
-          const fallbackMessage = "Kunne ikke sende forespørselen akkurat nå. Prøv igjen om litt.";
-          const userMessage = error && typeof error.message === "string" && error.message.trim()
-            ? error.message.trim()
-            : fallbackMessage;
-
+          /* Nettleserens egne feil er på engelsk («Failed to fetch»), så bare
+             meldinger fra serveren vises direkte. */
           const aborted = error && error.name === "AbortError";
+          const userMessage = error && error.fromServer
+            ? error.message
+            : aborted
+              ? "Det tok for lang tid, og vi vet ikke om forespørselen kom fram. Sjekk om du har fått en bekreftelse på e-post før du prøver igjen."
+              : "Vi fikk ikke kontakt. Sjekk nettforbindelsen og prøv igjen.";
+
           track("booking_submit_error", {
             error_type: aborted ? "timeout" : "network_or_server",
             step_name: stepName(currentStep)
           });
 
-          setError("submit", userMessage);
+          showSubmitFailure(userMessage);
         } finally {
           clearTimeout(timeoutId);
           submitting = false;

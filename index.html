@@ -403,7 +403,7 @@
       padding: clamp(28px, 5vw, 56px);
       background:
         linear-gradient(135deg, rgba(48,31,25,0.62), rgba(48,31,25,0.38)),
-        url("team.jpg") center / cover no-repeat;
+        url("team.webp") center / cover no-repeat;
     }
 
     .history-teaser-content {
@@ -1030,14 +1030,13 @@
     "url": "https://www.crepedelacrepe.no/",
     "image": "https://www.crepedelacrepe.no/crepe-logo-transparent.png",
     "hasMenu": "https://www.crepedelacrepe.no/meny.html",
-    "telephone": "+4748408749",
     "email": "crepedelacrepes@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Oslo",
       "addressCountry": "NO"
     },
-    "areaServed": { "@type": "City", "name": "Oslo" },
+    "areaServed": [{ "@type": "City", "name": "Oslo" }, { "@type": "AdministrativeArea", "name": "Akershus" }],
     "servesCuisine": ["French", "Crêpes", "Street Food"],
     "priceRange": "kr",
     "sameAs": [
@@ -1127,7 +1126,7 @@
 
                 <article class="testimonial-card">
                   <div class="testimonial-stars" aria-hidden="true">★★★★★</div>
-                  <blockquote>"Ett fantastisk sted og utrolig deilige crêpes😍 Når du kommer inn, blir du møtt av ett fantastisk personale som alltid er klar til å hjelpe deg. Utvalget av crêpes er imponerende, med både søte og salte alternativer. Kvaliteten på produktene er høy, og du kan virkelig smake forskjellen. I tillegg er prisen rimelig."</blockquote>
+                  <blockquote>"Ett fantastisk sted og utrolig deilige crêpes😍 Når du kommer inn, blir du møtt av ett fantastisk personale som alltid er klar til å hjelpe deg. Utvalget av crêpes er imponerende […] Kvaliteten på produktene er høy, og du kan virkelig smake forskjellen. I tillegg er prisen rimelig."</blockquote>
                   <div class="testimonial-author"><span class="testimonial-avatar" aria-hidden="true">J</span> Jonas Hjørnerød</div>
                 </article>
 
@@ -1148,7 +1147,7 @@
           <div class="stats-bar" aria-label="Nøkkeltall">
             <div class="stat-pill"><strong>2021</strong><span>Etablert</span></div>
             <div class="stat-pill"><strong>100+</strong><span>Arrangementer</span></div>
-            <div class="stat-pill"><strong>100,000+</strong><span>servert crêpes</span></div>
+            <div class="stat-pill"><strong>200 000+</strong><span>serverte crêpes</span></div>
           </div>
         </div>
       </div>
@@ -1163,6 +1162,7 @@
           </div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <a class="btn btn-primary" href="/book-oss.html" data-cta="home_strip">Book oss</a>
+          <a class="btn btn-secondary" href="/catering.html">Se catering</a>
           </div>
         </div>
       </div>
@@ -1191,6 +1191,7 @@
             <div class="footer-links">
               <a href="./historie.html">Vår historie</a>
               <a href="./meny.html">Meny</a>
+              <a href="./catering.html">Catering</a>
               <a href="./book-oss.html" data-cta="footer">Book oss</a>
               <a href="#kontakt">Kontakt</a>
               <a href="./personvern.html">Personvern</a>
@@ -1201,7 +1202,6 @@
             <h4>Kontakt</h4>
             <div class="footer-list">
               <div>Oslo</div>
-              <a href="tel:+4748408749">+47 48 40 87 49</a>
               <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
             </div>
 

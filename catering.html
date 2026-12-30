@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest</title>
+  <meta name="description" content="Bestill crêpe-catering i Oslo og på hele Østlandet. Vi kommer til dere og lager ferske crêpes til bryllup, konfirmasjon, firmafest og julebord. Svar innen 48 timer." />
+
+  <link rel="icon" type="image/png" href="crepe-logo-transparent.png" />
+  <link rel="canonical" href="https://www.crepedelacrepe.no/catering.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nb_NO" />
+  <meta property="og:site_name" content="Crêpe de la Crêpe" />
+  <meta property="og:title" content="Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest" />
+  <meta property="og:description" content="Bestill crêpe-catering i Oslo og på hele Østlandet. Vi kommer til dere og lager ferske crêpes til bryllup, konfirmasjon, firmafest og julebord. Svar innen 48 timer." />
+  <meta property="og:url" content="https://www.crepedelacrepe.no/catering.html" />
+  <meta property="og:image" content="https://www.crepedelacrepe.no/catering-hero.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest" />
+  <meta name="twitter:description" content="Bestill crêpe-catering i Oslo og på hele Østlandet. Vi kommer til dere og lager ferske crêpes til bryllup, konfirmasjon, firmafest og julebord. Svar innen 48 timer." />
+  <meta name="twitter:image" content="https://www.crepedelacrepe.no/catering-hero.webp" />
+
+  <link rel="preload" as="image" href="catering-hero-mobil.webp" media="(max-width: 760px)" />
+  <link rel="preload" as="image" href="catering-hero.webp" media="(min-width: 761px)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./navbar.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Crêpe-catering",
+    "serviceType": "Catering",
+    "url": "https://www.crepedelacrepe.no/catering.html",
+    "description": "Ferske crêpes laget på stedet til bryllup, konfirmasjon, firmafest, julebord og andre feiringer på Østlandet.",
+    "areaServed": [
+      { "@type": "City", "name": "Oslo" },
+      { "@type": "AdministrativeArea", "name": "Østlandet" }
+    ],
+    "provider": {
+      "@type": "FoodEstablishment",
+      "name": "Crêpe de la Crêpe",
+      "url": "https://www.crepedelacrepe.no/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" }
+    }
+  }
+  </script>
+
+  <style>
+    /* Egen palett for feiring: samme familie som resten av siden, men lysere
+       elfenben, blush, champagnegull, eukalyptus og dyp rosentre. */
+    :root {
+      --ivory: #fdf4e7;
+      --champagne: #f8e5cd;
+      --blush: #f5d9c8;
+      --rose: #b35a45;
+      --wine: #55281f;
+      --gold: #c8964c;
+      --gold-ink: #87622f;
+      --sage: #93a288;
+      --paper: #fffaf1;
+      --panel: #fffaf1;
+      --ink: #3d2928;
+      --ink-soft: #6b5047;
+      --text: var(--ink);
+      --muted: #6d5552;
+      --flamingo-deep: #9f645b;
+      --line: rgba(135, 98, 47, 0.24);
+      --shadow: 0 24px 60px rgba(75, 42, 44, 0.12);
+      --container: 1320px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, video { display: block; width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+
+    p { color: var(--ink-soft); line-height: 1.8; }
+
+    :is(a, button, summary):focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 3px;
+    }
+
+    .container { width: min(calc(100% - 40px), var(--container)); margin: 0 auto; }
+
+    .wrap { width: min(calc(100% - 40px), 1120px); margin: 0 auto; }
+
+    .cat-hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 120px 20px clamp(56px, 9vh, 96px);
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(20, 11, 9, 0.12) 0%, rgba(20, 11, 9, 0.3) 38%, rgba(20, 11, 9, 0.72) 68%, rgba(20, 11, 9, 0.9) 100%),
+        #1b100d url("catering-hero.webp") center top / cover no-repeat;
+    }
+
+    .cat-hero h1 {
+      margin: 0 0 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(44px, 7.4vw, 92px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .cat-hero h1 span {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.42em;
+      font-weight: 700;
+      letter-spacing: 4px;
+      opacity: 0.88;
+    }
+
+    .cat-hero p {
+      margin: 0 0 30px;
+      max-width: 620px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1rem, 1.4vw, 1.14rem);
+      line-height: 1.65;
+    }
+
+    .cat-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 36px;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-btn:hover,
+    .hero-btn-fill {
+      background: #fff;
+      color: #2f2018;
+    }
+
+    .hero-btn-fill:hover {
+      background: #f3eadf;
+    }
+
+    .script {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--gold-ink);
+    }
+
+    .title {
+      margin: 10px 0 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.5rem, 4.8vw, 4.3rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .title em { font-style: italic; color: var(--rose); }
+
+    .copy { margin: 20px 0 30px; max-width: 440px; font-size: 1.05rem; }
+
+    .kvist { display: block; width: 190px; height: 69px; color: var(--sage); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: var(--wine);
+      color: var(--ivory);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+
+    .pill:hover { background: #6f3829; }
+
+    .pill-light { background: var(--blush); color: var(--wine); }
+
+    .pill-light:hover { background: #fff; }
+
+    .wide { width: min(calc(100% - 48px), 1360px); margin: 0 auto; }
+
+    .kvist-pair { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+
+    .kvist-pair .kvist { width: 132px; height: 48px; }
+
+    .kvist-pair .kvist:first-child { transform: scaleX(-1); }
+
+    .arch { display: block; overflow: hidden; border-radius: 999px 999px 0 0; background: #2c1a18; }
+
+    .arch img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Tall rett under toppbildet */
+    .facts { background: var(--wine); }
+
+    .facts ul {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 26px 0;
+      list-style: none;
+      text-align: center;
+      color: rgba(255, 250, 244, 0.86);
+    }
+
+    .facts li + li { border-left: 1px solid rgba(230, 199, 146, 0.35); }
+
+    .facts strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #f0d3a2;
+    }
+
+    /* Fire anledninger side ved side */
+    .occasions { padding: clamp(48px, 5vw, 76px) 0 clamp(52px, 6vw, 84px); }
+
+    .occ-head { margin-bottom: 34px; text-align: center; }
+
+    .occ-head .title { margin-top: 4px; }
+
+    .occ-head .copy { margin: 14px auto 0; max-width: 620px; }
+
+    .occ-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+
+    .occ { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .occ .arch { width: 100%; aspect-ratio: 3 / 4; margin-bottom: 18px; border: 6px solid var(--paper); outline: 1px solid var(--gold); }
+
+    .occ img { transition: transform 0.6s ease; }
+
+    .occ:hover img { transform: scale(1.05); }
+
+    .occ-line { color: var(--ink-soft); }
+
+    /* Bryllup og konfirmasjon: buen fyller halve skjermen */
+    .split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; overflow: hidden; }
+
+    .split-blush { background: linear-gradient(180deg, #fae6d8, var(--blush)); }
+
+    .split-cream { background: linear-gradient(180deg, #fdf0dc, var(--champagne)); }
+
+    .split-photos { position: relative; align-self: end; padding: 44px 0 0 clamp(24px, 3vw, 48px); }
+
+    .split-reverse .split-photos { order: 2; padding: 44px clamp(24px, 3vw, 48px) 0 0; }
+
+    .split-big { height: clamp(560px, 50vw, 760px); }
+
+    .split-small {
+      position: absolute;
+      right: -44px;
+      bottom: 36px;
+      width: 34%;
+      aspect-ratio: 3 / 4;
+      border: 8px solid #f9e2d4;
+      outline: 1px solid var(--gold);
+    }
+
+    .split-reverse .split-small { right: auto; left: -44px; border-color: #fbead3; }
+
+    .split-text { padding: 48px clamp(32px, 5vw, 96px) 48px clamp(84px, 8vw, 132px); }
+
+    .split-reverse .split-text { padding: 48px clamp(84px, 8vw, 132px) 48px clamp(32px, 7vw, 128px); }
+
+    .split-text .copy { margin: 16px 0 22px; font-size: 1.12rem; }
+
+    .split-text .kvist { width: 150px; height: 54px; margin-bottom: 10px; color: #7f9075; }
+
+    .ideas { margin: 0 0 30px; padding: 0; max-width: 480px; list-style: none; }
+
+    .ideas li { padding: 15px 0; border-top: 1px solid rgba(135, 98, 47, 0.34); color: var(--ink-soft); line-height: 1.6; }
+
+    .ideas li:last-child { border-bottom: 1px solid rgba(135, 98, 47, 0.34); }
+
+    .ideas strong { color: var(--ink); }
+
+    /* Firmafest og andre feiringer: bildet er hele flaten */
+    .tiles { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--wine); }
+
+    .lights { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 84px; pointer-events: none; }
+
+    .tile { position: relative; display: flex; align-items: flex-end; min-height: clamp(560px, 50vw, 720px); scroll-margin-top: 80px; }
+
+    .tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(48, 20, 13, 0.1) 0%, rgba(48, 20, 13, 0.3) 28%, rgba(48, 20, 13, 0.8) 56%, rgba(48, 20, 13, 0.94) 100%); }
+
+    .tile-text { position: relative; z-index: 1; padding: clamp(28px, 4vw, 60px); }
+
+    .tile .script { color: #f8dfb4; text-shadow: 0 1px 14px rgba(48, 20, 13, 0.85); }
+
+    .tile .title { color: #fffaf1; }
+
+    .tile .title em { color: #f6c9b4; }
+
+    .tile .copy { margin: 14px 0 16px; color: rgba(255, 250, 244, 0.92); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+
+    .tags li { padding: 7px 15px; border: 1px solid rgba(240, 211, 162, 0.7); border-radius: 999px; color: #fffaf1; font-size: 0.92rem; }
+
+    /* Menykortet på det pyntede bordet */
+    .menu {
+      padding: clamp(44px, 6vw, 88px) 20px;
+      background: linear-gradient(rgba(48, 20, 13, 0.18), rgba(48, 20, 13, 0.18)), #2b1d16 url("stemning-blomstertrar.webp") center / cover no-repeat;
+    }
+
+    .menu-card {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(34px, 5vw, 60px) clamp(24px, 6vw, 76px);
+      text-align: center;
+      background: var(--paper);
+      outline: 1px solid var(--gold);
+      outline-offset: -14px;
+      box-shadow: 0 30px 80px rgba(20, 8, 4, 0.5);
+    }
+
+    .menu-card .title { margin-top: 2px; }
+
+    .menu-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; margin: 34px 0 28px; padding: 0; list-style: none; }
+
+    .menu-card li strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-weight: 600; line-height: 1.15; }
+
+    .menu-card li span { color: var(--ink-soft); }
+
+    .menu-note { padding-top: 24px; border-top: 1px solid var(--line); }
+
+    .menu-note h3 { margin: 0 0 6px; font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-style: italic; font-weight: 600; line-height: 1.15; color: var(--rose); }
+
+    .menu-note p { margin: 0 auto; max-width: 560px; font-size: 0.98rem; line-height: 1.7; }
+
+    /* Bilder kant i kant */
+    .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); }
+
+    .mosaic img { height: 100%; min-height: 380px; object-fit: cover; }
+
+    /* Festival og marked hører til booking */
+    .to-booking { padding: 26px 0; background: var(--blush); }
+
+    .to-booking .wide { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+
+    .to-booking p { margin: 0; color: var(--ink); }
+
+    .pill-line { background: transparent; color: var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); }
+
+    .pill-line:hover { background: var(--wine); color: var(--ivory); }
+
+    /* Slik fungerer det og FAQ, side ved side */
+    .practical { padding: clamp(48px, 6vw, 84px) 0; background: var(--champagne); }
+
+    .practical-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+
+    .how ol { margin: 28px 0 0; padding: 0; list-style: none; }
+
+    .how li { display: grid; grid-template-columns: 58px 1fr; padding: 18px 0; border-top: 1px solid rgba(135, 98, 47, 0.34); }
+
+    .how li span { font-family: "Cormorant Garamond", serif; font-size: 2.8rem; font-style: italic; line-height: 1; color: var(--gold-ink); }
+
+    .how li strong { font-size: 1.08rem; }
+
+    .how li p { margin: 4px 0 0; line-height: 1.6; }
+
+    /* FAQ */
+    .why-book-shell {
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0)),
+        linear-gradient(135deg, rgba(190,122,109,0.08), transparent 42%),
+        var(--panel);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 4vw, 44px);
+      display: grid;
+      gap: 20px;
+    }
+
+    .faq-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      padding: 18px 0;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 0 20px;
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    .practical .title { margin: 0; font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
+
+    .faq-item a, .card a:not(.pill) {
+      color: var(--flamingo-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Avslutning */
+    .closing { padding: clamp(48px, 6vw, 84px) 0; }
+
+    .card {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(28px, 5vw, 80px);
+      align-items: center;
+      padding: clamp(44px, 5vw, 72px) clamp(28px, 5vw, 76px);
+      background: radial-gradient(circle at 20% 0, rgba(255, 220, 160, 0.7), transparent 55%), linear-gradient(180deg, #fbeadb, var(--blush));
+      outline: 1px solid var(--gold);
+      outline-offset: -14px;
+    }
+
+    .card .title { margin: 4px 0 0; }
+
+    .card .copy { margin: 18px 0 26px; }
+
+    .card dl { margin: 0; }
+
+    .card dl > div { padding: 16px 0; border-top: 1px solid rgba(135, 98, 47, 0.34); }
+
+    .card dt { font-size: 0.86rem; color: var(--ink-soft); }
+
+    .card dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+
+    /* Omtalen er hentet ord for ord fra forsiden. */
+    .guest { margin: 12px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(135, 98, 47, 0.34); }
+
+    .guest blockquote { margin: 0 0 8px; font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-style: italic; font-weight: 500; line-height: 1.3; }
+
+    .guest blockquote::before { content: "«"; }
+
+    .guest blockquote::after { content: "»"; }
+
+    .guest figcaption { font-size: 0.92rem; font-weight: 700; color: #76541f; }
+
+    /* Bestillingsskjemaet: steg for steg som bookingen, i cateringens farger */
+    .order { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ivory); color: var(--ink); }
+
+    .order[open] { display: grid; grid-template-columns: 0.72fr 1.28fr; }
+
+    .order-photo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: clamp(28px, 3vw, 52px); background: #2c1a18; }
+
+    .order-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+
+    .order-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(48, 20, 13, 0) 30%, rgba(48, 20, 13, 0.62) 58%, rgba(48, 20, 13, 0.94) 100%); }
+
+    .order-photo > div { position: relative; z-index: 1; }
+
+    .order-photo p { margin: 0 0 22px; font-family: "Cormorant Garamond", serif; font-size: clamp(2.1rem, 3.1vw, 3.3rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; color: #fffaf1; }
+
+    .order-photo em { color: #f6c9b4; }
+
+    .order-photo ul { margin: 0; padding: 0; list-style: none; }
+
+    .order-photo li { padding: 12px 0; border-top: 1px solid rgba(240, 211, 162, 0.45); color: #fffaf1; }
+
+    .order-main { display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; background: radial-gradient(circle at 100% 0, rgba(255, 214, 150, 0.55), transparent 46%), radial-gradient(circle at 0 100%, rgba(245, 200, 180, 0.6), transparent 52%), var(--ivory); }
+
+    .order-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(20px, 4vw, 60px); }
+
+    .order-head strong { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+
+    .order-head p { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.3; }
+
+    .order-close { display: grid; place-items: center; flex: none; width: 50px; height: 50px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+
+    .order-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 clamp(20px, 4vw, 60px); }
+
+    .order-progress i { height: 5px; border-radius: 9px; background: #ecd3b8; transition: background 0.3s ease; }
+
+    .order-progress i.done { background: var(--wine); }
+
+    .order form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+    .order-body { display: flex; flex: 1; flex-direction: column; overflow-y: auto; padding: 26px clamp(20px, 4vw, 60px); }
+
+    .order fieldset { width: 100%; min-width: 0; max-width: 820px; margin: auto; padding: 0; border: 0; text-align: center; }
+
+    .order fieldset .kvist-pair { margin-bottom: 4px; }
+
+    .order fieldset .kvist-pair .kvist { width: 110px; height: 40px; }
+
+    .order legend { width: 100%; margin: 0; padding: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+
+    .order legend em { color: var(--rose); }
+
+    .order legend:focus { outline: none; }
+
+    .order-lead { margin: 8px auto 26px; max-width: 480px; line-height: 1.6; }
+
+    .order-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+
+    .order-choice { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+
+    .order-choice .arch { aspect-ratio: 3 / 4; margin-bottom: 16px; border: 6px solid var(--paper); outline: 1px solid var(--gold); }
+
+    .order-choice img { transition: transform 0.6s ease; }
+
+    .order-choice:hover img { transform: scale(1.05); }
+
+    .order-choice strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+
+    .order-choice span:last-child { font-size: 0.92rem; color: var(--ink-soft); }
+
+    .order-choice[aria-pressed="true"] .arch { border-color: var(--wine); outline: 2px solid var(--wine); }
+
+    .order-panel { max-width: 640px; margin: 0 auto; padding: clamp(18px, 2.4vw, 34px); border-radius: 26px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow); text-align: left; }
+
+    /* Kalenderen */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+    .cal button { border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+
+    .cal .cal-title { padding: 8px 12px; white-space: nowrap; border-radius: 99px; font-family: "Cormorant Garamond", serif; font-size: 1.85rem; font-weight: 600; line-height: 1.1; }
+
+    .cal .cal-title:hover { background: var(--champagne); }
+
+    .cal .cal-title svg { margin-left: 8px; vertical-align: 2px; }
+
+    .cal .cal-move { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--champagne); }
+
+    .cal .cal-move:hover { background: var(--blush); }
+
+    .cal .cal-move:disabled { opacity: 0.35; cursor: default; }
+
+    .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+
+    .cal-week { padding-bottom: 6px; font-size: 0.86rem; font-weight: 700; color: var(--gold-ink); }
+
+    .cal-days { row-gap: 2px; }
+
+    .cal .cal-day { width: min(100%, 48px); height: clamp(40px, 5.3vh, 48px); padding: 0; border-radius: 50%; font-size: 1.06rem; font-weight: 600; }
+
+    .cal .cal-day:hover { background: var(--blush); }
+
+    .cal .cal-day:disabled { background: none; color: #a8958b; font-weight: 400; cursor: default; }
+
+    .cal .cal-today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+    .cal .cal-day[aria-pressed="true"], .cal .cal-month[aria-pressed="true"] { background: var(--wine); color: var(--ivory); }
+
+    .cal-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .cal .cal-month { min-height: 66px; border-radius: 16px; background: var(--champagne); font-weight: 600; }
+
+    .cal .cal-month:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--blush); }
+
+    .cal .cal-month:disabled { opacity: 0.4; cursor: default; }
+
+    .cal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+    .cal-foot p { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-style: italic; font-weight: 600; line-height: 1.25; color: var(--rose); }
+
+    .order .order-chip { min-height: 48px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+
+    .order .order-chip:hover { background: var(--blush); }
+
+    .order .order-chip[aria-pressed="true"] { border-color: var(--wine); background: var(--wine); color: var(--ivory); }
+
+    .order-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    .order-count { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 18px; }
+
+    .order-count button { width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: var(--champagne); color: var(--wine); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+
+    .order-count button:hover { background: var(--blush); }
+
+    .order .order-count input { width: 190px; height: 92px; padding: 0; border: 0; border-bottom: 2px solid var(--gold); border-radius: 0; background: none; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 4.2rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+
+    .order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .order-full { grid-column: 1 / -1; }
+
+    .order-center, .order-panel .order-center label { text-align: center; }
+
+    .order label { display: block; margin-bottom: 7px; font-weight: 700; }
+
+    .order label span { font-weight: 400; color: var(--ink-soft); }
+
+    .order :is(input, textarea) { display: block; width: 100%; min-width: 0; min-height: 60px; margin: 0; padding: 15px 18px; border: 1px solid #a98a63; border-radius: 16px; background: #fff; color: var(--ink); font: inherit; font-size: 1.08rem; }
+
+    .order textarea { resize: vertical; }
+
+    .order :is(input, textarea):focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+
+    .order [aria-invalid="true"] { border-color: #a3271b !important; }
+
+    .order .order-trap { position: absolute; left: -9999px; width: 1px; }
+
+    .order-error { margin: 8px 0 0; font-size: 0.95rem; line-height: 1.45; color: #a3271b; }
+
+    .order-error:empty { display: none; }
+
+    fieldset > .order-error { margin-top: 18px; text-align: center; }
+
+    /* Oppsummeringen ser ut som en invitasjon */
+    .order-last { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; align-items: stretch; text-align: left; }
+
+    .order-last .order-panel { width: 100%; }
+
+    .order-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 34px 26px; background: var(--paper); outline: 1px solid var(--gold); outline-offset: -11px; box-shadow: var(--shadow); text-align: center; }
+
+    .order-card .kvist { width: 110px; height: 40px; }
+
+    .order-card strong { margin: 6px 0 10px; font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-style: italic; font-weight: 600; line-height: 1.05; color: var(--rose); overflow-wrap: anywhere; }
+
+    .order-card span { padding: 3px 0; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .order-privacy { margin: 14px 0 0; font-size: 0.9rem; line-height: 1.55; }
+
+    .order-privacy a { color: var(--flamingo-deep); font-weight: 700; text-decoration: underline; }
+
+    .order-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(20px, 4vw, 60px) max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 250, 241, 0.9); }
+
+    .order-foot .pill { min-width: 170px; border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+
+    .order-foot #orderNext { margin-left: auto; }
+
+    .order-foot .pill[disabled] { opacity: 0.65; cursor: default; }
+
+    .order-foot .order-error { width: 100%; margin: 0; }
+
+    .order [hidden] { display: none !important; }
+
+    @media (max-width: 1000px) {
+      .order[open] { grid-template-columns: minmax(0, 1fr); }
+
+      .order-photo { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .order-head { padding-top: 12px; padding-bottom: 12px; }
+
+      .order-body { padding: 18px 16px; }
+
+      .order fieldset .kvist-pair { display: none; }
+
+      .order-lead { margin: 6px auto 18px; font-size: 0.98rem; }
+
+      .order-choices { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+
+      .order-choice .arch { aspect-ratio: 1 / 1.08; margin-bottom: 10px; }
+
+      .order-choice strong { font-size: 1.4rem; }
+
+      .order-panel { padding: 16px 12px; border-radius: 22px; }
+
+      .order-panel:not(.cal) { padding: 20px 18px; }
+
+      .cal-foot { justify-content: center; text-align: center; }
+
+      .cal-foot > * { width: 100%; }
+
+      .order-fields, .order-last { grid-template-columns: minmax(0, 1fr); }
+
+      .order-card { padding: 28px 22px; }
+
+      .order-foot .pill { flex: 1; min-width: 0; padding: 14px 16px; }
+    }
+
+    /* Lave skjermer: pynten viker, så alt får plass */
+    @media (max-height: 820px) {
+      .order fieldset .kvist-pair { display: none; }
+
+      .order-lead { margin-bottom: 16px; }
+
+      .order-body { padding-top: 16px; padding-bottom: 16px; }
+    }
+
+    @media (max-height: 700px) {
+      .order legend { font-size: 2.1rem; }
+
+      .order-lead { margin-bottom: 12px; }
+
+      .order-panel.cal { padding-top: 10px; padding-bottom: 14px; }
+
+      .cal-head { margin-bottom: 4px; }
+
+      .cal .cal-day { height: 36px; border-radius: 18px; }
+    }
+
+    @media (max-width: 360px) {
+      .cal .cal-title { padding: 8px 4px; font-size: 1.55rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .order-choice img { transition: none; }
+    }
+
+    .photo-note { margin: 22px 0 0; text-align: center; font-size: 0.82rem; }
+
+    /* Menyen er hvit tekst uten bakgrunn. Under toppbildet er siden lys, så
+       der får den en egen bakgrunn for å kunne leses. */
+    @media (min-width: 861px) {
+      .past-hero .site-nav.navbar-transparent {
+        background: rgba(253, 244, 231, 0.97) !important;
+        border-bottom: 1px solid var(--line) !important;
+      }
+
+      .past-hero .site-nav.navbar-transparent .site-nav__left .site-nav__link,
+      .past-hero .site-nav.navbar-transparent .site-nav__right-links .site-nav__link {
+        color: var(--ink) !important;
+        text-shadow: none !important;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .past-hero .site-nav__toggle { background: var(--wine); }
+    }
+
+    @media (max-width: 900px) {
+      .facts ul { grid-template-columns: 1fr 1fr; gap: 18px 0; }
+
+      .facts li:nth-child(3) { border-left: 0; }
+
+      .occ-grid { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+
+      .split, .tiles, .practical-grid, .card { grid-template-columns: minmax(0, 1fr); }
+
+      .split-photos, .split-reverse .split-photos { order: 0; padding: 32px 20px 0; }
+
+      .split-big { height: auto; aspect-ratio: 10 / 11; }
+
+      .split-small { right: 8px; bottom: -34px; width: 36%; }
+
+      .split-reverse .split-small { left: 8px; }
+
+      .split-text, .split-reverse .split-text { padding: 34px 24px 48px; }
+
+      .split-text .kvist { width: 120px; height: 44px; margin-bottom: 14px; }
+
+      .split-reverse .split-text .kvist { margin-left: auto; transform: scaleX(-1); }
+
+      .tile { min-height: 620px; }
+
+      .mosaic { grid-template-columns: 1fr 1fr; }
+
+      .mosaic img { min-height: 0; aspect-ratio: 4 / 5; }
+
+    }
+
+    @media (max-width: 760px) {
+      .wide { width: calc(100% - 32px); }
+
+      .menu-card ul { grid-template-columns: 1fr; gap: 18px; }
+
+      .card { padding: 44px 30px; }
+
+      .to-booking .pill { width: 100%; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 24px), var(--container)); }
+
+      .cat-hero {
+        padding-bottom: 40px;
+        background:
+          linear-gradient(180deg, rgba(27, 16, 13, 0) 0, rgba(27, 16, 13, 0.1) 62vw, #1b100d 138vw),
+          #1b100d url("catering-hero-mobil.webp") center top / 100% auto no-repeat;
+      }
+
+      .cat-hero-actions, .cat-hero-actions a { width: 100%; }
+    }
+
+    .footer {
+      padding: 30px 0 42px;
+      border-top: 1px solid var(--line);
+      background: #f4e9dc;
+    }
+
+    .footer-shell {
+      background: linear-gradient(180deg, rgba(251,245,238,0.92), rgba(237,226,212,0.95));
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      padding: 0 8px;
+      color: #2f2018;
+    }
+
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(151, 103, 92, 0.25);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(86, 58, 49, 0.11);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px;
+    }
+
+    .brand-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 0.92;
+      white-space: nowrap;
+    }
+
+    .footer-grid { display: grid; grid-template-columns: 1.05fr 0.7fr 1fr 0.85fr; gap: 28px; align-items: start; }
+    .footer-brand { display: grid; gap: 18px; align-content: start; min-width: 0; }
+    .footer-brand .brand { justify-self: start; gap: 16px; }
+    .footer .brand-logo-wrap { width: 82px; height: 82px; border-radius: 24px; flex-shrink: 0; }
+    .footer .brand-title { color: #2b1a14; text-shadow: none; font-size: 30px; line-height: 0.95; letter-spacing: -0.04em; white-space: nowrap; }
+    .footer .brand-subtitle { color: #9f645b; margin-top: 8px; font-size: 12px; letter-spacing: 0.16em; }
+    .footer-block h4 { margin: 0 0 14px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--flamingo-deep); }
+    .footer-links, .footer-list { display: grid; gap: 10px; }
+    .footer-links a, .footer-list a, .footer-list div { color: var(--muted); font-size: 14px; transition: color 0.2s ease; }
+    .footer-links a:hover, .footer-list a:hover { color: var(--text); }
+    .footer-shortcuts { margin-left: 10px; }
+    .footer-mini { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #826c5f; font-size: 13px; }
+
+    /* Override old footer-shell grid layout (conflicts with new 4-column footer design) */
+    .footer .footer-shell {
+      display: block;
+      grid-template-columns: unset;
+      gap: 0;
+      backdrop-filter: none;
+    }
+
+    /* Override old footer-brand typography (conflicts with new grid-based brand area) */
+    .footer .footer-brand {
+      font-family: inherit;
+      font-size: unset;
+      line-height: unset;
+      letter-spacing: unset;
+    }
+
+    .back-to-top {
+      position: fixed; right: 18px; bottom: 18px; z-index: 140; width: 54px; height: 54px;
+      border: 1px solid rgba(110, 78, 67, 0.18); border-radius: 999px; background: rgba(255, 250, 245, 0.88);
+      color: var(--text); box-shadow: 0 16px 34px rgba(56, 33, 20, 0.14); display: grid; place-items: center;
+      font-size: 22px; font-weight: 800; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease; backdrop-filter: blur(10px);
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: rgba(255, 255, 255, 0.98); border-color: rgba(199, 149, 99, 0.34); }
+
+    @media (max-width: 1180px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+    @media (max-width: 720px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-shortcuts { margin-left: 0; }
+      .footer .brand-title { white-space: normal; font-size: 28px; }
+      .back-to-top { right: 14px; bottom: 14px; width: 50px; height: 50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kvist" viewBox="0 0 232 84"><path d="M4 58C70 62 130 30 214 22" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="currentColor"><path d="M0 0C7.5 -8.5 20.0 -8.5 25.0 0C20.0 8.5 7.5 8.5 0 0Z" transform="translate(19.7 58.3) rotate(-53)" opacity="0.62"/><path d="M0 0C7.5 -8.5 20.0 -8.5 25.0 0C20.0 8.5 7.5 8.5 0 0Z" transform="translate(19.7 58.3) rotate(51)" opacity="0.9"/><path d="M0 0C7.0 -8.0 18.8 -8.0 23.5 0C18.8 8.0 7.0 8.0 0 0Z" transform="translate(40.2 56.9) rotate(-57)" opacity="0.62"/><path d="M0 0C7.0 -8.0 18.8 -8.0 23.5 0C18.8 8.0 7.0 8.0 0 0Z" transform="translate(40.2 56.9) rotate(43)" opacity="0.9"/><path d="M0 0C6.6 -7.5 17.6 -7.5 22.0 0C17.6 7.5 6.6 7.5 0 0Z" transform="translate(60.6 53.9) rotate(-58)" opacity="0.62"/><path d="M0 0C6.6 -7.5 17.6 -7.5 22.0 0C17.6 7.5 6.6 7.5 0 0Z" transform="translate(60.6 53.9) rotate(38)" opacity="0.9"/><path d="M0 0C6.1 -7.0 16.4 -7.0 20.5 0C16.4 7.0 6.1 7.0 0 0Z" transform="translate(81.3 49.6) rotate(-59)" opacity="0.62"/><path d="M0 0C6.1 -7.0 16.4 -7.0 20.5 0C16.4 7.0 6.1 7.0 0 0Z" transform="translate(81.3 49.6) rotate(33)" opacity="0.9"/><path d="M0 0C5.7 -6.5 15.2 -6.5 19.0 0C15.2 6.5 5.7 6.5 0 0Z" transform="translate(102.2 44.5) rotate(-58)" opacity="0.62"/><path d="M0 0C5.7 -6.5 15.2 -6.5 19.0 0C15.2 6.5 5.7 6.5 0 0Z" transform="translate(102.2 44.5) rotate(30)" opacity="0.9"/><path d="M0 0C5.2 -6.0 14.0 -6.0 17.5 0C14.0 6.0 5.2 6.0 0 0Z" transform="translate(123.8 39.0) rotate(-56)" opacity="0.62"/><path d="M0 0C5.2 -6.0 14.0 -6.0 17.5 0C14.0 6.0 5.2 6.0 0 0Z" transform="translate(123.8 39.0) rotate(28)" opacity="0.9"/><path d="M0 0C4.8 -5.4 12.8 -5.4 16.0 0C12.8 5.4 4.8 5.4 0 0Z" transform="translate(146.2 33.6) rotate(-53)" opacity="0.62"/><path d="M0 0C4.8 -5.4 12.8 -5.4 16.0 0C12.8 5.4 4.8 5.4 0 0Z" transform="translate(146.2 33.6) rotate(27)" opacity="0.9"/><path d="M0 0C4.3 -4.9 11.6 -4.9 14.5 0C11.6 4.9 4.3 4.9 0 0Z" transform="translate(169.7 28.5) rotate(-49)" opacity="0.62"/><path d="M0 0C4.3 -4.9 11.6 -4.9 14.5 0C11.6 4.9 4.3 4.9 0 0Z" transform="translate(169.7 28.5) rotate(27)" opacity="0.9"/><path d="M0 0C3.9 -4.4 10.4 -4.4 13.0 0C10.4 4.4 3.9 4.4 0 0Z" transform="translate(194.3 24.4) rotate(-44)" opacity="0.62"/><path d="M0 0C3.9 -4.4 10.4 -4.4 13.0 0C10.4 4.4 3.9 4.4 0 0Z" transform="translate(194.3 24.4) rotate(28)" opacity="0.9"/><path d="M0 0C4 -5 11 -5 15 0C11 5 4 5 0 0Z" transform="translate(214 22) rotate(-6)"/></g></symbol></svg>
+  <script src="./navbar.js"></script>
+
+  <main id="top">
+    <section class="cat-hero" id="hero" aria-label="Catering">
+      <h1><span>Crêpe de la Crêpe</span> Catering i Oslo</h1>
+      <p>Ferske crêpes, laget foran gjestene. Til bryllup, konfirmasjon, firmafest og andre feiringer på Østlandet.</p>
+      <div class="cat-hero-actions">
+        <a class="hero-btn hero-btn-fill" href="#bestill" data-bestill data-cta="catering_hero">Bestill catering</a>
+        <a class="hero-btn" href="#anledninger">Se mer</a>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Kort om oss">
+      <ul class="wrap">
+        <li><strong>100+</strong> arrangementer</li>
+        <li><strong>200 000+</strong> serverte crêpes</li>
+        <li><strong>2021</strong> året vi startet</li>
+        <li><strong>Østlandet</strong> vi kommer til dere</li>
+      </ul>
+    </section>
+
+    <section class="occasions" id="anledninger" aria-labelledby="occ-title">
+      <div class="wide">
+        <div class="occ-head">
+          <p class="script">Til de store dagene</p>
+          <h2 class="title" id="occ-title">Hva skal dere <em>feire</em>?</h2>
+          <p class="copy">Vi setter opp hos dere og lager crêpene mens gjestene ser på. Dere feirer, vi tar oss av det søte.</p>
+        </div>
+        <div class="occ-grid">
+          <a class="occ" href="#bryllup">
+            <span class="arch"><img src="stemning-bryllupskake.webp" alt="Bryllupskake med blomster i varmt lys" loading="lazy" width="640" height="860" /></span>
+            <span class="script">Bryllup</span>
+            <span class="occ-line">Dessert, kaffe eller nattmat</span>
+          </a>
+          <a class="occ" href="#konfirmasjon">
+            <span class="arch"><img src="stemning-dekket-bord.webp" alt="Dekket bord med blomster og lys" loading="lazy" width="640" height="860" /></span>
+            <span class="script">Konfirmasjon</span>
+            <span class="occ-line">Noe varmt ved kakebordet</span>
+          </a>
+          <a class="occ" href="#firmafest">
+            <span class="arch"><img src="stemning-stearinlys.webp" alt="Pyntet bord med stearinlys" loading="lazy" width="640" height="860" /></span>
+            <span class="script">Firmafest</span>
+            <span class="occ-line">Sommerfest, julebord, åpning</span>
+          </a>
+          <a class="occ" href="#feiring">
+            <span class="arch"><img src="stemning-bursdagskake.webp" alt="Bursdagskake med lys og ballonger" loading="lazy" width="640" height="860" /></span>
+            <span class="script">Andre feiringer</span>
+            <span class="occ-line">Bursdag, dåp, jubileum</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="split split-blush" id="bryllup" aria-labelledby="bryllup-title">
+      <div class="split-photos">
+        <div class="arch split-big"><img src="stemning-hender.webp" alt="Brudepar holder hender i solnedgang" loading="lazy" width="1130" height="1240" /></div>
+        <div class="arch split-small"><img src="stemning-dessertbord.webp" alt="Dessertbord i hagen i kveldssol" loading="lazy" width="560" height="740" /></div>
+      </div>
+      <div class="split-text">
+        <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
+        <p class="script">Bryllup</p>
+        <h2 class="title" id="bryllup-title">En dessert gjestene <em>husker</em></h2>
+        <p class="copy">Ferske crêpes laget på stedet, én etter én, mens gjestene ser på.</p>
+        <ul class="ideas">
+            <li><strong>Til desserten.</strong> Sammen med bryllupskaka, eller i stedet for.</li>
+            <li><strong>Til kaffen.</strong> Noe varmt og søtt mens praten går.</li>
+            <li><strong>Som nattmat.</strong> Når dansegulvet har tatt på.</li>
+        </ul>
+        <a class="pill" href="#bestill" data-bestill="Bryllup" data-cta="catering_bryllup">Bestill til bryllupet</a>
+      </div>
+    </section>
+
+    <section class="split split-cream split-reverse" id="konfirmasjon" aria-labelledby="konfirmasjon-title">
+      <div class="split-photos">
+        <div class="arch split-big"><img src="stemning-hagekake.webp" alt="Pyntet kakebord med blomsterbue i en hage" loading="lazy" width="1130" height="1240" /></div>
+        <div class="arch split-small"><img src="stemning-tulipaner.webp" alt="Rosa tulipaner i en kurv" loading="lazy" width="560" height="740" /></div>
+      </div>
+      <div class="split-text">
+        <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
+        <p class="script">Konfirmasjon</p>
+        <h2 class="title" id="konfirmasjon-title">Noe annet enn <em>kakebordet</em></h2>
+        <p class="copy">Varme crêpes som slår an hos både konfirmanten og besteforeldrene.</p>
+        <ul class="ideas">
+            <li><strong>Alle får sin.</strong> Gjestene velger topping selv.</li>
+            <li><strong>Alltid varmt.</strong> Vi lager crêpene fortløpende.</li>
+            <li><strong>Underholdning.</strong> Gjestene ser crêpene bli til.</li>
+        </ul>
+        <a class="pill" href="#bestill" data-bestill="Konfirmasjon" data-cta="catering_konfirmasjon">Bestill til konfirmasjonen</a>
+      </div>
+    </section>
+
+    <section class="tiles" aria-label="Firmafest og andre feiringer">
+      <svg class="lights" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="glod"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient></defs><path d="M0 14 Q180 74 360 14 Q540 74 720 14 Q900 74 1080 14 Q1260 74 1440 14" fill="none" stroke="#2f1510" stroke-width="2"/><g transform="translate(43 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(112 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(180 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(248 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(317 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(403 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(472 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(540 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(608 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(677 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(763 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(832 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(900 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(968 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1037 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1123 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1192 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1260 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1328 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1397 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g></svg>
+        <article class="tile" id="firmafest" aria-labelledby="firmafest-title">
+          <img src="stemning-lyslenker.webp" alt="Hage pyntet med lyslenker om kvelden" loading="lazy" width="1440" height="1100" />
+          <div class="tile-text">
+            <p class="script">Firmafest og julebord</p>
+            <h2 class="title" id="firmafest-title">Noe å <em>samles</em> rundt</h2>
+            <p class="copy">Duften av nystekte crêpes trekker folk sammen.</p>
+            <ul class="tags"><li>Sommerfest</li><li>Julebord</li><li>Kundetreff</li><li>Åpning</li></ul>
+            <a class="pill pill-light" href="#bestill" data-bestill="Firmaarrangement" data-cta="catering_firmafest">Bestill til firmafesten</a>
+          </div>
+        </article>
+        <article class="tile" id="feiring" aria-labelledby="feiring-title">
+          <img src="stemning-hagebursdag.webp" alt="Dessertbord i en solfylt hage" loading="lazy" width="1200" height="1200" />
+          <div class="tile-text">
+            <p class="script">Andre feiringer</p>
+            <h2 class="title" id="feiring-title">Små og <em>store</em> dager</h2>
+            <p class="copy">Vi kommer hjem til dere eller til selskapslokalet.</p>
+            <ul class="tags"><li>Bursdag</li><li>Dåp</li><li>Jubileum</li><li>Hagefest</li></ul>
+            <a class="pill pill-light" href="#bestill" data-bestill="Privat arrangement" data-cta="catering_feiring">Bestill til feiringen</a>
+          </div>
+        </article>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-title">
+      <div class="menu-card">
+        <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+        <p class="script">Menyen</p>
+        <h2 class="title" id="menu-title">Gjestene <em>velger</em> selv</h2>
+        <ul>
+          <li><strong>Sweet Cinnamon</strong><span>Sukker og kanel</span></li>
+          <li><strong>Nutella</strong><span>Smeltet Nutella</span></li>
+          <li><strong>Monkey Business</strong><span>Nutella og banan</span></li>
+          <li><strong>Biscoffs Finest</strong><span>Biscoff-krem og Biscoff-kjeks</span></li>
+          <li><strong>Strawberry Madness</strong><span>Nutella og ferske jordbær</span></li>
+          <li><strong>Bueno Fusion</strong><span>Nutella, hvit sjokolade og Kinder Bueno</span></li>
+        </ul>
+        <div class="menu-note">
+          <h3>Egne ønsker?</h3>
+          <p>Har dere egne ønsker til topping eller servering? Fortell oss om dem når dere bestiller, så planlegger vi serveringen sammen med dere. Meld også fra om allergier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mosaic" aria-label="Stemningsbilder">
+      <img src="stemning-blomstertak.webp" alt="Dessertbord under et tak av blomster" loading="lazy" width="620" height="760" />
+      <img src="stemning-bukett.webp" alt="Brudepar holder en bukett" loading="lazy" width="620" height="760" />
+      <img src="stemning-hagefest.webp" alt="Små desserter og blomster på en hagefest" loading="lazy" width="620" height="760" />
+      <img src="stemning-blomsterport.webp" alt="Blomsterport i en hage" loading="lazy" width="620" height="760" />
+    </section>
+
+    <section class="practical">
+      <div class="wide practical-grid">
+        <div class="how">
+          <p class="script">Enkelt fra start</p>
+          <h2 class="title">Slik <em>fungerer</em> det</h2>
+          <ol>
+            <li><span aria-hidden="true">1</span><div><strong>Fortell oss om dagen</strong><p>Dato, sted og antall gjester. Det tar rundt ett minutt.</p></div></li>
+            <li><span aria-hidden="true">2</span><div><strong>Dere hører fra oss</strong><p>Innen 48 timer. Da avtaler vi dato, pris og oppsett.</p></div></li>
+            <li><span aria-hidden="true">3</span><div><strong>Vi lager crêpene</strong><p>Vi kommer til dere og lager alt ferskt på stedet.</p></div></li>
+          </ol>
+        </div>
+        <div class="why-book-shell">
+          <h2 class="title" id="faq-title">Vanlige <em>spørsmål</em></h2>
+          <div>
+            <details class="faq-item">
+              <summary>Hva koster det?</summary>
+              <p>Prisen avhenger av antall gjester, sted og oppsett. Dere får prisen fra oss før dere bestemmer dere.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hvor kan dere komme?</summary>
+              <p>Vi holder til i Oslo og kommer til dere på hele Østlandet. Skal dere feire et annet sted? Send oss detaljene, så ser vi på det.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Må vi velge oppsett selv?</summary>
+              <p>Nei. Vi velger det som passer plassen og antall gjester, og avtaler det med dere.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hva serverer dere?</summary>
+              <p>Søte crêpes med blant annet Nutella, jordbær, banan, Biscoff og Kinder Bueno. Gjestene velger topping selv.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Hva med allergier?</summary>
+              <p>Crêpene inneholder gluten, egg og melk. Toppingen tilpasser vi til gjestene. Vi bruker nøtter på stedet, så spor kan forekomme.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Er forespørselen bindende?</summary>
+              <p>Nei. Ingenting er bestilt før vi er enige om dato og pris.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="to-booking" aria-label="Booking til festival og marked">
+      <div class="wide">
+        <p><strong>Arrangerer dere festival eller marked?</strong> Da booker dere vogna, standen eller pop-upen.</p>
+        <a class="pill pill-line" href="./book-oss.html" data-cta="catering_to_booking">Gå til booking</a>
+      </div>
+    </section>
+
+    <section class="closing" id="bestill" aria-labelledby="closing-title">
+      <div class="wide">
+        <div class="card">
+          <div>
+            <p class="script">Vi gleder oss</p>
+            <h2 class="title" id="closing-title">Skal vi feire <em>sammen</em>?</h2>
+            <p class="copy">Fortell oss om dagen, så hører dere fra oss innen 48 timer.</p>
+            <a class="pill" href="#bestill" data-bestill data-cta="catering_closing">Bestill catering</a>
+          </div>
+          <div>
+            <dl>
+              <div><dt>E-post</dt><dd><a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a></dd></div>
+              <div><dt>Område</dt><dd>Hele Østlandet</dd></div>
+            </dl>
+            <figure class="guest">
+              <blockquote>Man blir møtt med smil, nystekte dufter og en atmosfære som minner om små gater i Sør-Frankrike</blockquote>
+              <figcaption>Alexis Kayembe</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="photo-note">Stemningsbilder: Pexels</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="kontakt">
+    <div class="container">
+      <div class="footer-shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#top" class="brand">
+              <div class="brand-logo-wrap">
+                <img class="brand-logo" src="crepe-logo-transparent.png" alt="Crepe de la Crepe logo" loading="lazy" width="74" height="74">
+              </div>
+              <div class="brand-text">
+                <div class="brand-title">Crêpe de la Crêpe</div>
+                <div class="brand-subtitle">Love at first bite</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="footer-block footer-shortcuts">
+            <h4>Snarveier</h4>
+            <div class="footer-links">
+              <a href="./historie.html">Vår historie</a>
+              <a href="./meny.html">Meny</a>
+              <a href="./catering.html">Catering</a>
+              <a href="./book-oss.html">Book oss</a>
+              <a href="#kontakt">Kontakt</a>
+              <a href="./personvern.html">Personvern</a>
+            </div>
+          </div>
+
+          <div class="footer-block">
+            <h4>Kontakt</h4>
+            <div class="footer-list">
+              <div>Oslo</div>
+              <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
+            </div>
+
+          </div>
+
+          <div class="footer-block">
+            <h4>Følg oss</h4>
+            <div class="footer-list" style="margin-bottom: 16px;">
+              <a href="https://www.instagram.com/crepe_delacrepe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.tiktok.com/@crepe_delacrepe" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </div>
+
+            <h4>Booking</h4>
+            <div class="footer-list">
+              <a href="./book-oss.html">Festivaler</a>
+              <a href="./book-oss.html">Firmaarrangementer</a>
+              <a href="./book-oss.html">Private arrangementer</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-mini">
+          <div>© 2026 Crêpe de la Crêpe</div>
+          <div>Booking & arrangementer</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="order" id="order" aria-labelledby="orderName">
+    <div class="order-photo">
+      <img id="orderPhoto" src="stemning-hender.webp" alt="" loading="lazy" width="1130" height="1240" />
+      <div>
+        <p>Dere feirer. Vi tar oss av det <em>søte</em>.</p>
+        <ul>
+          <li>Vi kommer til dere på Østlandet</li>
+          <li>Dere hører fra oss innen 48 timer</li>
+          <li>Ingenting er bestilt før vi er enige</li>
+        </ul>
+      </div>
+    </div>
+    <div class="order-main">
+      <div class="order-head">
+        <div><strong id="orderName">Bestill catering</strong><p id="orderStep" aria-live="polite">Steg 1 av 5</p></div>
+        <button type="button" class="order-close" id="orderClose" aria-label="Lukk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="order-progress" id="orderBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <form id="orderForm" novalidate>
+        <div class="order-body" id="orderBody">
+          <input type="text" name="website" class="order-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <fieldset>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hva skal dere <em>feire</em>?</legend>
+            <p class="order-lead">Velg anledningen, så tar vi resten steg for steg.</p>
+            <div class="order-choices">
+              <button type="button" class="order-choice" data-value="Bryllup" aria-pressed="false"><span class="arch"><img src="stemning-bryllupskake.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Bryllup</strong><span>Dessert eller nattmat</span></button>
+              <button type="button" class="order-choice" data-value="Konfirmasjon" aria-pressed="false"><span class="arch"><img src="stemning-dekket-bord.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Konfirmasjon</strong><span>Noe varmt til alle</span></button>
+              <button type="button" class="order-choice" data-value="Firmaarrangement" aria-pressed="false"><span class="arch"><img src="stemning-stearinlys.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Firmafest</strong><span>Sommerfest og julebord</span></button>
+              <button type="button" class="order-choice" data-value="Privat arrangement" aria-pressed="false"><span class="arch"><img src="stemning-bursdagskake.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Annen feiring</strong><span>Bursdag, dåp, jubileum</span></button>
+            </div>
+            <p class="order-error" id="o-type-error"></p>
+          </fieldset>
+          <fieldset hidden>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Når er den store <em>dagen</em>?</legend>
+            <p class="order-lead">Trykk på måneden for å hoppe fram i tid.</p>
+            <div class="order-panel cal" id="cal">
+              <div class="cal-head">
+                <button type="button" class="cal-move" id="calPrev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="cal-title" id="calTitle" aria-live="polite"></button>
+                <button type="button" class="cal-move" id="calNext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <div id="calGrid"></div>
+              <div class="cal-foot">
+                <p id="calPicked" aria-live="polite"></p>
+                <button type="button" class="order-chip" id="calUndecided" aria-pressed="false">Datoen er ikke bestemt</button>
+              </div>
+            </div>
+            <p class="order-error" id="o-date-error" role="alert"></p>
+          </fieldset>
+          <fieldset hidden>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hvor mange <em>blir</em> dere?</legend>
+            <p class="order-lead">Et omtrentlig antall holder.</p>
+            <div class="order-panel">
+              <div class="order-center">
+                <label for="o-guests">Antall gjester</label>
+                <div class="order-count">
+                  <button type="button" data-add="-10" aria-label="Ti færre">−</button>
+                  <input id="o-guests" name="guests" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="60" />
+                  <button type="button" data-add="10" aria-label="Ti flere">+</button>
+                </div>
+                <div class="order-chips"><button type="button" class="order-chip" data-guests="30" aria-pressed="false">30</button><button type="button" class="order-chip" data-guests="50" aria-pressed="false">50</button><button type="button" class="order-chip" data-guests="80" aria-pressed="false">80</button><button type="button" class="order-chip" data-guests="120" aria-pressed="false">120</button><button type="button" class="order-chip" data-guests="200" aria-pressed="false">200</button></div>
+                <p class="order-error" id="o-guests-error"></p>
+              </div>
+              <div style="margin-top: 26px">
+                <label for="o-location">Hvor skal dere være?</label>
+                <input id="o-location" name="location" type="text" maxlength="120" autocomplete="off" placeholder="Adresse, lokale eller område" />
+                <p class="order-error" id="o-location-error"></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hvem skal vi <em>svare</em>?</legend>
+            <p class="order-lead">Dere hører fra oss innen 48 timer.</p>
+            <div class="order-panel order-fields">
+              <div class="order-full">
+                <label for="o-name">Navn</label>
+                <input id="o-name" name="name" type="text" maxlength="80" autocomplete="name" />
+                <p class="order-error" id="o-name-error"></p>
+              </div>
+              <div class="order-full">
+                <label for="o-email">E-post</label>
+                <input id="o-email" name="email" type="email" maxlength="150" autocomplete="email" />
+                <p class="order-error" id="o-email-error"></p>
+              </div>
+              <div class="order-full">
+                <label for="o-phone">Telefon <span>(valgfritt)</span></label>
+                <input id="o-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" />
+                <p class="order-error" id="o-phone-error"></p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset hidden>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Har dere egne <em>ønsker</em>?</legend>
+            <p class="order-lead">Skriv det dere vil, eller send som det er.</p>
+            <div class="order-last">
+              <div class="order-card" id="orderSummary"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><strong></strong><span></span><span></span><span></span></div>
+              <div class="order-panel">
+                <label for="o-message">Topping, servering eller allergier <span>(valgfritt)</span></label>
+                <textarea id="o-message" name="message" rows="5" maxlength="1200"></textarea>
+                <p class="order-error" id="o-message-error"></p>
+                <p class="order-privacy">Ingenting er bestilt før vi er enige om dato og pris. Les om <a href="./personvern.html" target="_blank" rel="noopener">personvern</a>.</p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="order-foot">
+          <p class="order-error" id="orderError" role="alert"></p>
+          <button type="button" class="pill pill-line" id="orderBack" hidden>Tilbake</button>
+          <button type="submit" class="pill" id="orderNext">Neste</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Til toppen">↑</button>
+
+  <script>
+    (function () {
+      var button = document.getElementById('backToTop');
+      var hero = document.getElementById('hero');
+      var ticking = false;
+      function update() {
+        button.classList.toggle('visible', window.scrollY > 600);
+        document.body.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < 60);
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      button.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+      update();
+    })();
+  </script>
+  <script>
+    (function () {
+      var order = document.getElementById('order');
+      var form = document.getElementById('orderForm');
+      var steps = Array.prototype.slice.call(form.querySelectorAll('fieldset'));
+      var choices = Array.prototype.slice.call(form.querySelectorAll('.order-choice'));
+      var next = document.getElementById('orderNext');
+      var back = document.getElementById('orderBack');
+      var failure = document.getElementById('orderError');
+      var stepNames = ['type', 'date', 'guests_location', 'contact', 'message'];
+      var stepFields = [['type'], ['date'], ['guests', 'location'], ['name', 'email', 'phone'], ['message']];
+      var photos = {
+        'Bryllup': 'stemning-hender.webp',
+        'Konfirmasjon': 'stemning-hagekake.webp',
+        'Firmaarrangement': 'stemning-stearinlys.webp',
+        'Privat arrangement': 'stemning-bursdagskake.webp'
+      };
+      var type = '';
+      var date = '';
+      var undecided = false;
+      var current = 0;
+      var openedAt = 0;
+      var entry = 'catering';
+      var sending = false;
+
+      function value(name) { return form.elements[name].value.trim(); }
+      function track(name, data, done) {
+        if (typeof window.cdlcTrack === 'function') window.cdlcTrack(name, data, done);
+        else if (done) done();
+      }
+
+      /* Kalenderen. Datoer er tekst på formen 2027-05-08, uten tidssone. */
+      var monthNames = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+      var dayNames = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'];
+      var now = new Date();
+      var today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+      var lastYear = now.getFullYear() + 3;
+      var year = now.getFullYear();
+      var month = now.getMonth();
+      /* Er måneden nesten over, åpner kalenderen på neste. */
+      if (now.getDate() > new Date(year, month + 1, 0).getDate() - 7) {
+        month = (month + 1) % 12;
+        if (month === 0) year += 1;
+      }
+      var pickingMonth = false;
+      var grid = document.getElementById('calGrid');
+      var title = document.getElementById('calTitle');
+      var prev = document.getElementById('calPrev');
+      var forward = document.getElementById('calNext');
+      var undecidedButton = document.getElementById('calUndecided');
+
+      function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+      function weekday(y, m, d) { return (new Date(y, m, d).getDay() + 6) % 7; }
+      function longDate(text) {
+        var p = text.split('-').map(Number);
+        return dayNames[weekday(p[0], p[1] - 1, p[2])] + ' ' + p[2] + '. ' + monthNames[p[1] - 1] + ' ' + p[0];
+      }
+      function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+      function make(tag, className, text) {
+        var node = document.createElement(tag);
+        node.className = className;
+        if (text) node.textContent = text;
+        if (tag === 'button') node.type = 'button';
+        return node;
+      }
+
+      function drawCalendar() {
+        var first = year === now.getFullYear();
+        grid.textContent = '';
+        title.textContent = pickingMonth ? String(year) : capital(monthNames[month]) + ' ' + year;
+        title.setAttribute('aria-expanded', String(pickingMonth));
+        if (!pickingMonth) title.insertAdjacentHTML('beforeend', '<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M1.5 1.5L6.5 7L11.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+        prev.disabled = first && (pickingMonth || month <= now.getMonth());
+        forward.disabled = year === lastYear && (pickingMonth || month === 11);
+        prev.setAttribute('aria-label', pickingMonth ? 'Forrige år' : 'Forrige måned');
+        forward.setAttribute('aria-label', pickingMonth ? 'Neste år' : 'Neste måned');
+
+        if (pickingMonth) {
+          var months = make('div', 'cal-months');
+          monthNames.forEach(function (name, i) {
+            var button = make('button', 'cal-month', capital(name));
+            button.disabled = first && i < now.getMonth();
+            button.setAttribute('aria-pressed', String(date.slice(0, 7) === iso(year, i, 1).slice(0, 7)));
+            button.addEventListener('click', function () { month = i; pickingMonth = false; drawCalendar(); title.focus(); });
+            months.append(button);
+          });
+          grid.append(months);
+        } else {
+          var week = make('div', 'cal-week');
+          week.setAttribute('aria-hidden', 'true');
+          dayNames.forEach(function (name) { week.append(make('span', '', capital(name.slice(0, 2)))); });
+          var days = make('div', 'cal-days');
+          var count = new Date(year, month + 1, 0).getDate();
+          for (var d = 1; d <= count; d += 1) {
+            var text = iso(year, month, d);
+            var day = make('button', 'cal-day' + (text === today ? ' cal-today' : ''), String(d));
+            if (d === 1) day.style.gridColumnStart = weekday(year, month, 1) + 1;
+            day.dataset.date = text;
+            day.disabled = text < today;
+            day.tabIndex = -1;
+            day.setAttribute('aria-label', longDate(text));
+            day.setAttribute('aria-pressed', String(text === date));
+            days.append(day);
+          }
+          var stop = days.querySelector('[aria-pressed="true"]') || days.querySelector('button:not(:disabled)');
+          if (stop) stop.tabIndex = 0;
+          grid.append(week, days);
+        }
+        document.getElementById('calPicked').textContent = undecided ? 'Vi finner datoen sammen' : date ? capital(longDate(date)) : 'Velg dagen deres';
+        undecidedButton.setAttribute('aria-pressed', String(undecided));
+      }
+
+      function move(step) {
+        if (pickingMonth) {
+          year += step;
+          if (year === now.getFullYear() && month < now.getMonth()) month = now.getMonth();
+        } else {
+          var to = new Date(year, month + step, 1);
+          year = to.getFullYear();
+          month = to.getMonth();
+        }
+        drawCalendar();
+      }
+
+      prev.addEventListener('click', function () { move(-1); });
+      forward.addEventListener('click', function () { move(1); });
+      title.addEventListener('click', function () { pickingMonth = !pickingMonth; drawCalendar(); });
+      grid.addEventListener('click', function (event) {
+        var day = event.target.closest('.cal-day');
+        if (!day) return;
+        date = day.dataset.date;
+        undecided = false;
+        drawCalendar();
+        check('date');
+        grid.querySelector('[aria-pressed="true"]').focus();
+      });
+      /* Piltastene flytter mellom dagene. */
+      grid.addEventListener('keydown', function (event) {
+        var steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+        var day = event.target.closest('.cal-day');
+        if (!day || !steps[event.key]) return;
+        event.preventDefault();
+        var p = day.dataset.date.split('-').map(Number);
+        var to = new Date(p[0], p[1] - 1, p[2] + steps[event.key]);
+        var text = iso(to.getFullYear(), to.getMonth(), to.getDate());
+        if (text < today || to.getFullYear() > lastYear) return;
+        year = to.getFullYear();
+        month = to.getMonth();
+        drawCalendar();
+        grid.querySelectorAll('.cal-day').forEach(function (d) { d.tabIndex = d.dataset.date === text ? 0 : -1; });
+        grid.querySelector('[data-date="' + text + '"]').focus();
+      });
+      undecidedButton.addEventListener('click', function () {
+        undecided = !undecided;
+        if (undecided) date = '';
+        drawCalendar();
+        check('date');
+      });
+      drawCalendar();
+
+      /* Antall gjester: knapper, hurtigvalg eller tastatur. */
+      function setGuests(n) {
+        form.elements.guests.value = n;
+        markGuests();
+        check('guests');
+      }
+      function markGuests() {
+        form.querySelectorAll('[data-guests]').forEach(function (chip) {
+          chip.setAttribute('aria-pressed', String(chip.dataset.guests === value('guests')));
+        });
+      }
+      form.querySelectorAll('[data-guests]').forEach(function (chip) {
+        chip.addEventListener('click', function () { setGuests(chip.dataset.guests); });
+      });
+      form.querySelectorAll('[data-add]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var n = /^\d+$/.test(value('guests')) ? +value('guests') : 50;
+          setGuests(Math.min(999999, Math.max(10, n + Number(button.dataset.add))));
+        });
+      });
+      form.elements.guests.addEventListener('input', markGuests);
+
+      function phone() {
+        var raw = value('phone').replace(/[^\d+]/g, '').replace(/^00/, '+');
+        return raw && raw.charAt(0) !== '+' ? '+47' + raw : raw;
+      }
+
+      /* Samme regler som api/send-booking.js. */
+      var rules = {
+        type: function () { return type ? '' : 'Velg hva dere skal feire.'; },
+        date: function () {
+          return undecided || date ? '' : 'Velg en dag, eller trykk på «Datoen er ikke bestemt».';
+        },
+        guests: function () { return /^\d{1,6}$/.test(value('guests')) && +value('guests') > 0 ? '' : 'Skriv et tall, for eksempel 60.'; },
+        location: function () { return value('location').length >= 2 ? '' : 'Skriv hvor dere skal være.'; },
+        name: function () { return (value('name').match(/\p{L}/gu) || []).length >= 2 ? '' : 'Skriv navnet ditt.'; },
+        email: function () { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value('email')) ? '' : 'Skriv en gyldig e-postadresse.'; },
+        phone: function () { return !value('phone') || /^\+\d{6,17}$/.test(phone()) ? '' : 'Sjekk telefonnummeret.'; },
+        message: function () { return (value('message').match(/(https?:\/\/|www\.)\S*/gi) || []).length > 2 ? 'Bruk høyst to lenker.' : ''; }
+      };
+
+      function check(name) {
+        var message = rules[name]();
+        var input = form.elements[name];
+        document.getElementById('o-' + name + '-error').textContent = message;
+        if (input && message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', 'o-' + name + '-error');
+        } else if (input) {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+        return !message;
+      }
+
+      function show(index) {
+        current = index;
+        steps.forEach(function (step, i) { step.hidden = i !== index; });
+        document.getElementById('orderStep').textContent = 'Steg ' + (index + 1) + ' av ' + steps.length;
+        document.querySelectorAll('#orderBar i').forEach(function (bar, i) { bar.classList.toggle('done', i <= index); });
+        back.hidden = index === 0;
+        next.textContent = index === steps.length - 1 ? 'Send forespørsel' : 'Neste';
+        failure.textContent = '';
+        if (index === steps.length - 1) {
+          var chosen = choices.filter(function (c) { return c.dataset.value === type; })[0];
+          var card = document.getElementById('orderSummary');
+          var lines = card.querySelectorAll('span');
+          card.querySelector('strong').textContent = chosen.querySelector('strong').textContent;
+          lines[0].textContent = undecided ? 'Dato ikke bestemt ennå' : capital(longDate(date));
+          lines[1].textContent = value('guests') + ' gjester';
+          lines[2].textContent = value('location');
+        }
+        document.getElementById('orderBody').scrollTop = 0;
+        steps[index].querySelector('legend').focus({ preventScroll: true });
+      }
+
+      function choose(value) {
+        type = value;
+        choices.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.value === value)); });
+        document.getElementById('orderPhoto').src = photos[value];
+        document.getElementById('o-type-error').textContent = '';
+      }
+
+      function open(occasion, from) {
+        /* Serveren avviser stille alt som sendes under fire sekunder etter åpning. */
+        if (!openedAt) openedAt = Date.now();
+        entry = from || 'catering';
+        if (occasion) choose(occasion);
+        order.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        show(occasion && current === 0 ? 1 : current);
+        track('booking_open', { entry_point: entry });
+      }
+
+      document.querySelectorAll('[data-bestill]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          open(link.dataset.bestill, link.dataset.cta);
+        });
+      });
+
+      order.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+      document.getElementById('orderClose').addEventListener('click', function () { order.close(); });
+      back.addEventListener('click', function () { show(current - 1); });
+      choices.forEach(function (c) {
+        c.addEventListener('click', function () { choose(c.dataset.value); show(1); });
+      });
+      Object.keys(rules).forEach(function (name) {
+        var input = form.elements[name];
+        if (input) input.addEventListener('input', function () { if (input.getAttribute('aria-invalid')) check(name); });
+      });
+
+      function guestsBucket(n) {
+        return n <= 25 ? '1-25' : n <= 50 ? '26-50' : n <= 100 ? '51-100' : n <= 300 ? '101-300' : n <= 1000 ? '301-1000' : '1000+';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (sending) return;
+        var wrong = stepFields[current].filter(function (name) { return !check(name); });
+        if (wrong.length) {
+          if (form.elements[wrong[0]]) form.elements[wrong[0]].focus();
+          return;
+        }
+        if (current < steps.length - 1) { show(current + 1); return; }
+        send();
+      });
+
+      function send() {
+        failure.textContent = '';
+        /* Bare grove tall til statistikken, aldri navn, sted eller kontaktinfo. */
+        var facts = { setup: 'Catering', event_type: type, guests_bucket: guestsBucket(+value('guests')), entry_point: entry };
+        track('booking_submit_attempt', facts);
+
+        var controller = new AbortController();
+        /* Serveren kan bruke 12 + 5 sekunder på de to e-postene. */
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        sending = true;
+        next.disabled = true;
+        next.textContent = 'Sender …';
+
+        fetch('/api/send-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            setup: 'Catering',
+            type: type,
+            date: undecided ? 'Ikke bestemt ennå' : date,
+            guests: value('guests'),
+            location: value('location'),
+            name: value('name'),
+            email: value('email'),
+            phone: phone(),
+            message: value('message'),
+            website: value('website'),
+            formOpenedAt: openedAt
+          })
+        }).then(function (response) {
+          if (response.ok) return;
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            var refused = new Error(data.error || 'Kunne ikke sende forespørselen akkurat nå. Prøv igjen om litt.');
+            refused.fromServer = true;
+            throw refused;
+          });
+        }).then(function () {
+          track('generate_lead', facts, function () { window.location.href = '/takk.html?fra=catering'; });
+        }).catch(function (error) {
+          var aborted = error.name === 'AbortError';
+          track('booking_submit_error', { error_type: aborted ? 'timeout' : 'network_or_server', step_name: stepNames[current] });
+          failure.textContent = (error.fromServer ? error.message : aborted
+            ? 'Det tok for lang tid, og vi vet ikke om forespørselen kom fram. Sjekk om du har fått en bekreftelse på e-post før du prøver igjen.'
+            : 'Vi fikk ikke kontakt. Sjekk nettforbindelsen og prøv igjen.') + ' Du kan også skrive til Crepedelacrepes@gmail.com.';
+          sending = false;
+          next.disabled = false;
+          next.textContent = 'Send forespørsel';
+        }).finally(function () { clearTimeout(timer); });
+      }
+
+      if (window.location.hash === '#bestill') open('', 'takk');
+    })();
+  </script>
+  <script src="./cookies.js"></script>
+</body>
+</html>
