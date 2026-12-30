@@ -237,27 +237,34 @@
 
     .arch img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Tall rett under toppbildet */
-    .facts { background: var(--wine); }
+    /* Tallene våre, i samme invitasjonsstil som menykortet */
+    .facts { padding: clamp(40px, 5vw, 72px) 0 0; }
 
-    .facts ul {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 26px 0;
-      list-style: none;
-      text-align: center;
-      color: rgba(255, 250, 244, 0.86);
+    .facts-card {
+      padding: clamp(30px, 3.4vw, 46px) clamp(20px, 3vw, 44px) clamp(34px, 3.6vw, 50px);
+      background: var(--paper);
+      outline: 1px solid var(--gold);
+      outline-offset: -12px;
+      box-shadow: var(--shadow);
     }
 
-    .facts li + li { border-left: 1px solid rgba(230, 199, 146, 0.35); }
+    .facts ul { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; text-align: center; color: var(--ink-soft); }
+
+    .facts li { padding: 4px 10px; }
+
+    .facts li + li { border-left: 1px solid rgba(200, 150, 76, 0.45); }
 
     .facts strong {
       display: block;
+      margin-bottom: 4px;
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-size: clamp(2rem, 3.5vw, 3.1rem);
       font-weight: 600;
       line-height: 1.1;
-      color: #f0d3a2;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+      white-space: nowrap;
+      color: var(--rose);
     }
 
     /* Fire anledninger side ved side */
@@ -777,7 +784,7 @@
     }
 
     @media (max-width: 900px) {
-      .facts ul { grid-template-columns: 1fr 1fr; gap: 18px 0; }
+      .facts ul { grid-template-columns: 1fr 1fr; gap: 26px 0; }
 
       .facts li:nth-child(3) { border-left: 0; }
 
@@ -807,6 +814,14 @@
 
     }
 
+    @media (max-width: 380px) {
+      .facts-card { padding-right: 18px; padding-left: 18px; }
+
+      .facts li { padding: 4px 2px; font-size: 0.88rem; }
+
+      .facts strong { font-size: 1.6rem; }
+    }
+
     @media (max-width: 760px) {
       .wide { width: calc(100% - 32px); }
 
@@ -820,11 +835,14 @@
     @media (max-width: 760px) {
       .container { width: min(calc(100% - 24px), var(--container)); }
 
+      /* Toppbildet går bak nettleserens flytende linje nederst, så neste
+         del ikke titter fram. Knappene blir stående over linjen. */
       .cat-hero {
-        padding-bottom: 40px;
+        min-height: calc(100lvh + 60px);
+        padding-bottom: calc(100lvh - 100svh + 100px);
         background:
           linear-gradient(180deg, rgba(27, 16, 13, 0) 0, rgba(27, 16, 13, 0.1) 62vw, #1b100d 138vw),
-          #1b100d url("catering-hero-mobil.webp") center top / 100% auto no-repeat;
+          #1b100d url("catering-hero-mobil.webp") center -10vw / 100% auto no-repeat;
       }
 
       .cat-hero-actions, .cat-hero-actions a { width: 100%; }
@@ -950,12 +968,15 @@
     </section>
 
     <section class="facts" aria-label="Kort om oss">
-      <ul class="wrap">
-        <li><strong>100+</strong> arrangementer</li>
-        <li><strong>200 000+</strong> serverte crêpes</li>
-        <li><strong>2021</strong> året vi startet</li>
-        <li><strong>Østlandet</strong> vi kommer til dere</li>
-      </ul>
+      <div class="wrap facts-card">
+        <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+        <ul>
+          <li><strong>100+</strong> arrangementer</li>
+          <li><strong>200 000+</strong> serverte crêpes</li>
+          <li><strong>2021</strong> året vi startet</li>
+          <li><strong>Østlandet</strong> vi kommer til dere</li>
+        </ul>
+      </div>
     </section>
 
     <section class="occasions" id="anledninger" aria-labelledby="occ-title">

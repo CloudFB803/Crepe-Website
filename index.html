@@ -847,7 +847,8 @@
       }
 
       .hero {
-        padding: 168px 0 46px;
+        /* Bildet går bak nettleserens linje nederst, så neste del ikke titter fram. */
+        padding: 168px 0 calc(100lvh - 100svh + 110px);
       }
 
       .hero-shell {
@@ -1092,6 +1093,7 @@
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="./book-oss.html" data-cta="home_hero">Book oss</a>
+          <a class="btn btn-secondary" href="./catering.html" data-cta="home_hero_catering">Bestill catering</a>
         </div>
       </div>
     </section>
