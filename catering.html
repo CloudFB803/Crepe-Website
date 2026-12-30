@@ -408,6 +408,8 @@
       outline-offset: -14px;
     }
 
+    .photo-note { margin: 26px 0 0; text-align: center; font-size: 0.82rem; }
+
     .card .copy { margin: 18px auto 28px; }
 
     /* Menyen er hvit tekst uten bakgrunn. Under toppbildet er siden lys, så
@@ -588,11 +590,11 @@
     <section class="invite" id="anledninger" aria-labelledby="invite-title">
       <div class="wrap day-grid">
         <div class="arch-frame">
-          <div class="arch"><img src="catering-team.webp" alt="Fire smilende fra teamet i Crêpe de la Crêpe" loading="lazy" width="960" height="1280" /></div>
+          <div class="arch"><img src="stemning-dekket-bord.webp" alt="Dekket bord med blomster og lys under lyspærer" loading="lazy" width="960" height="1280" /></div>
           <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
         </div>
         <div class="day-text">
-          <p class="script">Hei, det er oss</p>
+          <p class="script">Til de store dagene</p>
           <h2 class="title" id="invite-title">Vi kommer med noe varmt og <em>nylaget</em></h2>
           <p class="copy">Vi setter opp hos dere, slår av en prat med gjestene og lager crêpene mens de ser på. Dere feirer, vi tar oss av det søte.</p>
           <nav class="invite-links" aria-label="Anledninger">
@@ -608,7 +610,7 @@
     <section class="day day-blush" id="bryllup" aria-labelledby="bryllup-title">
       <div class="wrap day-grid">
         <div class="arch-frame">
-          <div class="arch"><video muted loop playsinline preload="none" poster="catering-bryllup.webp" data-src="catering-bryllup.mp4" role="img" aria-label="Sjokolade og friske jordbær legges på en crêpe"></video></div>
+          <div class="arch"><img src="stemning-bryllup.webp" alt="Gjester skåler foran en låve i varmt kveldslys" loading="lazy" width="960" height="1280" /></div>
           <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
         </div>
         <div class="day-text">
@@ -623,7 +625,7 @@
     <section class="day day-glow" id="konfirmasjon" aria-labelledby="konfirmasjon-title">
       <div class="wrap day-grid">
         <div class="arch-frame">
-          <div class="arch"><video muted loop playsinline preload="none" poster="catering-konfirmasjon.webp" data-src="catering-konfirmasjon.mp4" role="img" aria-label="Røre helles på platen og stekes mens dampen stiger"></video></div>
+          <div class="arch"><img src="stemning-konfirmasjon.webp" alt="Langbord i hagen med blomster i sollys" loading="lazy" width="960" height="1280" /></div>
           <svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg>
         </div>
         <div class="day-text">
@@ -647,7 +649,7 @@
       <div class="wrap">
         <div class="party-grid">
           <article class="party" id="firmafest" aria-labelledby="firmafest-title">
-            <div class="arch"><video muted loop playsinline preload="none" poster="catering-firmafest.webp" data-src="catering-firmafest.mp4" role="img" aria-label="Gjester under lyslenker foran boden på kvelden"></video></div>
+            <div class="arch"><img src="stemning-firmafest.webp" alt="Hage pyntet med lyslenker om kvelden" loading="lazy" width="960" height="1280" /></div>
             <p class="script">Firmafest og julebord</p>
             <h2 class="title" id="firmafest-title">Noe å <em>samles</em> rundt</h2>
             <p class="copy">Sommerfest, kundetreff, åpning eller julebord. Duften av nystekte crêpes trekker folk sammen.</p>
@@ -655,7 +657,7 @@
           </article>
 
           <article class="party" id="festival" aria-labelledby="festival-title">
-            <div class="arch"><img src="catering-vogn.webp" alt="To fra teamet lager crêpes i vognen" loading="lazy" width="720" height="960" /></div>
+            <div class="arch"><img src="stemning-festival.webp" alt="Festivalpublikum i solnedgang" loading="lazy" width="960" height="1280" /></div>
             <p class="script">Festival</p>
             <h2 class="title" id="festival-title">Høyt tempo, <em>god</em> stemning</h2>
             <p class="copy">Over 100 arrangementer siden 2021, blant annet Gladmat, Slottsfjell, Stavernfestivalen og Idyll.</p>
@@ -719,6 +721,7 @@
           <p class="copy">Send en forespørsel, ring <a href="tel:+4748408749">48 40 87 49</a> eller skriv til <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>.</p>
           <a class="pill" href="./book-oss.html?skjema=catering" data-cta="catering_closing">Book oss</a>
         </div>
+        <p class="photo-note">Bildene av pynt og gjester er stemningsbilder fra Pexels.</p>
       </div>
     </section>
   </main>
@@ -802,21 +805,6 @@
       }, { passive: true });
       button.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
       update();
-
-      /* Videoene lastes først når de nærmer seg skjermen, og står på pause
-         ellers. De som har slått av bevegelse, ser stillbildet. */
-      if (!('IntersectionObserver' in window) ||
-          window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var video = entry.target;
-          if (!entry.isIntersecting) return video.pause();
-          if (!video.src) video.src = video.dataset.src;
-          var playing = video.play();
-          if (playing) playing.catch(function () {});
-        });
-      }, { rootMargin: '150px 0px' });
-      document.querySelectorAll('video[data-src]').forEach(function (video) { observer.observe(video); });
     })();
   </script>
   <script src="./cookies.js"></script>
