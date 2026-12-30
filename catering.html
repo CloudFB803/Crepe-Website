@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest</title>
-  <meta name="description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og festival. Send en uforpliktende forespørsel." />
+  <meta name="description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og andre feiringer. Send en uforpliktende forespørsel." />
 
   <link rel="icon" type="image/png" href="crepe-logo-transparent.png" />
   <link rel="canonical" href="https://www.crepedelacrepe.no/catering.html" />
@@ -13,12 +13,12 @@
   <meta property="og:locale" content="nb_NO" />
   <meta property="og:site_name" content="Crêpe de la Crêpe" />
   <meta property="og:title" content="Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest" />
-  <meta property="og:description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og festival. Send en uforpliktende forespørsel." />
+  <meta property="og:description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og andre feiringer. Send en uforpliktende forespørsel." />
   <meta property="og:url" content="https://www.crepedelacrepe.no/catering.html" />
   <meta property="og:image" content="https://www.crepedelacrepe.no/catering-hero.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Crêpe-catering i Oslo | Bryllup, konfirmasjon og firmafest" />
-  <meta name="twitter:description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og festival. Send en uforpliktende forespørsel." />
+  <meta name="twitter:description" content="Bestill crêpe-catering i Oslo og omegn. Vi lager ferske crêpes på stedet til bryllup, konfirmasjon, firmafest, julebord og andre feiringer. Send en uforpliktende forespørsel." />
   <meta name="twitter:image" content="https://www.crepedelacrepe.no/catering-hero.webp" />
 
   <link rel="preload" as="image" href="catering-hero-mobil.webp" media="(max-width: 760px)" />
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Parisienne&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./navbar.css">
@@ -38,7 +38,7 @@
     "name": "Crêpe-catering",
     "serviceType": "Catering",
     "url": "https://www.crepedelacrepe.no/catering.html",
-    "description": "Ferske crêpes laget på stedet til bryllup, konfirmasjon, firmafest, julebord og festival i Oslo og omegn.",
+    "description": "Ferske crêpes laget på stedet til bryllup, konfirmasjon, firmafest, julebord og andre feiringer i Oslo og omegn.",
     "areaServed": [
       { "@type": "City", "name": "Oslo" },
       { "@type": "AdministrativeArea", "name": "Akershus" }
@@ -181,8 +181,10 @@
 
     .script {
       margin: 0;
-      font-family: "Parisienne", cursive;
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+      font-style: italic;
+      font-weight: 600;
       line-height: 1.2;
       color: var(--gold-ink);
     }
@@ -321,7 +323,7 @@
 
     .ideas strong { color: var(--ink); }
 
-    /* Firmafest og festival: bildet er hele flaten */
+    /* Firmafest og andre feiringer: bildet er hele flaten */
     .tiles { position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--wine); }
 
     .lights { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 84px; pointer-events: none; }
@@ -349,7 +351,7 @@
     /* Menykortet på det pyntede bordet */
     .menu {
       padding: clamp(44px, 6vw, 88px) 20px;
-      background: linear-gradient(rgba(48, 20, 13, 0.18), rgba(48, 20, 13, 0.18)), #2b1d16 url("stemning-blomster.webp") center / cover no-repeat;
+      background: linear-gradient(rgba(48, 20, 13, 0.18), rgba(48, 20, 13, 0.18)), #2b1d16 url("stemning-blomstertrar.webp") center / cover no-repeat;
     }
 
     .menu-card {
@@ -371,44 +373,37 @@
 
     .menu-card li span { color: var(--ink-soft); }
 
-    .menu-note { margin: 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+    .menu-note { padding-top: 24px; border-top: 1px solid var(--line); }
 
-    /* Bilder kant i kant, med omtalen som én av rutene.
-       Omtalen er hentet ord for ord fra forsiden. */
-    .mosaic { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr; }
+    .menu-note h3 { margin: 0 0 6px; font-family: "Cormorant Garamond", serif; font-size: 1.65rem; font-style: italic; font-weight: 600; line-height: 1.15; color: var(--rose); }
+
+    .menu-note p { margin: 0 auto; max-width: 560px; font-size: 0.98rem; line-height: 1.7; }
+
+    /* Bilder kant i kant */
+    .mosaic { display: grid; grid-template-columns: repeat(4, 1fr); }
 
     .mosaic img { height: 100%; min-height: 380px; object-fit: cover; }
 
-    .mosaic figure {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin: 0;
-      padding: 40px clamp(24px, 3vw, 52px);
-      text-align: center;
-      background: var(--blush);
-    }
+    /* Catering eller booking */
+    .ways { padding: clamp(48px, 6vw, 84px) 0; }
 
-    .mosaic blockquote { margin: 0 0 16px; font-family: "Cormorant Garamond", serif; font-size: clamp(1.6rem, 2.2vw, 2.2rem); font-style: italic; font-weight: 500; line-height: 1.25; }
+    .ways-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); }
 
-    .mosaic blockquote::before { content: "«"; }
+    .ways article { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
 
-    .mosaic blockquote::after { content: "»"; }
+    .ways img { aspect-ratio: 11 / 6; object-fit: cover; object-position: center bottom; }
 
-    .mosaic figcaption { color: #76541f; font-weight: 700; }
+    .ways article > div { display: flex; flex-direction: column; align-items: flex-start; padding: 30px clamp(24px, 2.6vw, 40px) 36px; }
 
-    /* Oppsettene */
-    .setups { padding: clamp(48px, 6vw, 84px) 0; }
+    .ways h3 { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 2.5rem; font-weight: 600; line-height: 1; }
 
-    .setup-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+    .ways p { margin: 0 0 24px; line-height: 1.65; }
 
-    .setup-grid article { overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); }
+    .ways .ways-for { margin: 8px 0 12px; font-weight: 700; color: var(--gold-ink); }
 
-    .setup-grid h3 { margin: 22px 26px 0; font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 600; line-height: 1.1; }
+    .pill-line { background: transparent; color: var(--wine); box-shadow: inset 0 0 0 1.5px var(--wine); }
 
-    .setup-grid p { margin: 8px 26px 26px; line-height: 1.65; }
-
-    .setups-more { margin: 26px 0 0; text-align: center; }
+    .pill-line:hover { background: var(--wine); color: var(--ivory); }
 
     /* Slik fungerer det og FAQ, side ved side */
     .practical { padding: clamp(48px, 6vw, 84px) 0; background: var(--champagne); }
@@ -458,7 +453,7 @@
 
     .practical .title { margin: 0; font-size: clamp(2.1rem, 3.8vw, 3.5rem); }
 
-    .faq-item a, .card a:not(.pill), .setups-more a {
+    .faq-item a, .card a:not(.pill) {
       color: var(--flamingo-deep);
       font-weight: 700;
       text-decoration: underline;
@@ -470,16 +465,18 @@
 
     .card {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: clamp(28px, 5vw, 80px);
-      align-items: center;
-      padding: clamp(40px, 5vw, 72px) clamp(28px, 6vw, 88px);
+      align-items: start;
+      padding: clamp(44px, 5vw, 72px) clamp(28px, 5vw, 76px);
       background: radial-gradient(circle at 20% 0, rgba(255, 220, 160, 0.7), transparent 55%), linear-gradient(180deg, #fbeadb, var(--blush));
       outline: 1px solid var(--gold);
       outline-offset: -14px;
     }
 
-    .card .title { margin: 4px 0 26px; }
+    .card .title { margin: 4px 0 0; }
+
+    .card .copy { margin: 18px 0 26px; }
 
     .card dl { margin: 0; }
 
@@ -488,6 +485,64 @@
     .card dt { font-size: 0.86rem; color: var(--ink-soft); }
 
     .card dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 600; overflow-wrap: anywhere; }
+
+    /* Omtalen er hentet ord for ord fra forsiden. */
+    .guest { margin: 12px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(135, 98, 47, 0.34); }
+
+    .guest blockquote { margin: 0 0 8px; font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-style: italic; font-weight: 500; line-height: 1.3; }
+
+    .guest blockquote::before { content: "«"; }
+
+    .guest blockquote::after { content: "»"; }
+
+    .guest figcaption { font-size: 0.92rem; font-weight: 700; color: #76541f; }
+
+    .req { scroll-margin-top: 92px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; padding: clamp(24px, 3vw, 40px); border-radius: 22px; background: var(--paper); box-shadow: var(--shadow); }
+
+    .req h3 { grid-column: 1 / -1; margin: 0; font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 600; line-height: 1.1; }
+
+    .req-full { grid-column: 1 / -1; }
+
+    .req-field { min-width: 0; }
+
+    .req label { display: block; margin-bottom: 6px; font-size: 0.94rem; font-weight: 600; }
+
+    .req label span { font-weight: 400; color: var(--ink-soft); }
+
+    .req :is(input, select, textarea) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 52px;
+      margin: 0;
+      padding: 12px 14px;
+      border: 1px solid #a98a63;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    .req input[type="date"] { -webkit-appearance: none; appearance: none; }
+
+    .req textarea { resize: vertical; }
+
+    .req :is(input, select, textarea):focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+
+    .req [aria-invalid="true"] { border-color: #a3271b; }
+
+    .req .req-trap { position: absolute; left: -9999px; width: 1px; min-height: 0; height: 1px; padding: 0; }
+
+    .req-error, .req-submit { margin: 6px 0 0; font-size: 0.9rem; line-height: 1.45; color: #a3271b; }
+
+    .req-error:empty, .req-submit:empty { display: none; }
+
+    .req .pill { width: 100%; border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+
+    .req .pill[disabled] { opacity: 0.65; cursor: default; }
+
+    .req-privacy { margin: 12px 0 0; font-size: 0.86rem; line-height: 1.5; }
 
     .photo-note { margin: 22px 0 0; text-align: center; font-size: 0.82rem; }
 
@@ -539,17 +594,17 @@
 
       .mosaic img { min-height: 0; aspect-ratio: 4 / 5; }
 
-      .mosaic figure { grid-column: 1 / -1; order: 3; }
-
-      .mosaic img:last-child { display: none; }
-
-      .setup-grid { grid-template-columns: minmax(0, 1fr); }
+      .ways-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 760px) {
       .wide { width: calc(100% - 32px); }
 
       .menu-card ul { grid-template-columns: 1fr; gap: 18px; }
+
+      .card { padding: 44px 26px 26px; }
+
+      .req { grid-template-columns: minmax(0, 1fr); margin: 0 -10px; }
     }
 
     @media (max-width: 760px) {
@@ -677,9 +732,9 @@
   <main id="top">
     <section class="cat-hero" id="hero" aria-label="Catering">
       <h1><span>Crêpe de la Crêpe</span> Catering i Oslo</h1>
-      <p>Ferske crêpes, laget foran gjestene. Til bryllup, konfirmasjon, firmafest og festival i Oslo og omegn.</p>
+      <p>Ferske crêpes, laget foran gjestene. Til bryllup, konfirmasjon, firmafest og andre feiringer i Oslo og omegn.</p>
       <div class="cat-hero-actions">
-        <a class="hero-btn hero-btn-fill" href="./book-oss.html?skjema=catering" data-cta="catering_hero">Book oss</a>
+        <a class="hero-btn hero-btn-fill" href="#foresporsel" data-cta="catering_hero">Send forespørsel</a>
         <a class="hero-btn" href="#anledninger">Se mer</a>
       </div>
     </section>
@@ -716,10 +771,10 @@
             <span class="script">Firmafest</span>
             <span class="occ-line">Sommerfest, julebord, åpning</span>
           </a>
-          <a class="occ" href="#festival">
-            <span class="arch"><img src="stemning-konsert.webp" alt="Publikum foran en opplyst scene" loading="lazy" width="640" height="860" /></span>
-            <span class="script">Festival</span>
-            <span class="occ-line">Høyt tempo, god stemning</span>
+          <a class="occ" href="#feiring">
+            <span class="arch"><img src="stemning-bursdagskake.webp" alt="Bursdagskake med lys og ballonger" loading="lazy" width="640" height="860" /></span>
+            <span class="script">Andre feiringer</span>
+            <span class="occ-line">Bursdag, dåp, jubileum</span>
           </a>
         </div>
       </div>
@@ -727,7 +782,7 @@
 
     <section class="split split-blush" id="bryllup" aria-labelledby="bryllup-title">
       <div class="split-photos">
-        <div class="arch split-big"><img src="stemning-skaal.webp" alt="Gjester skåler foran en låve i varmt kveldslys" loading="lazy" width="1130" height="1240" /></div>
+        <div class="arch split-big"><img src="stemning-hender.webp" alt="Brudepar holder hender i solnedgang" loading="lazy" width="1130" height="1240" /></div>
         <div class="arch split-small"><img src="stemning-dessertbord.webp" alt="Dessertbord i hagen i kveldssol" loading="lazy" width="560" height="740" /></div>
       </div>
       <div class="split-text">
@@ -740,13 +795,13 @@
             <li><strong>Til kaffen.</strong> Noe varmt og søtt mens praten går.</li>
             <li><strong>Som nattmat.</strong> Når dansegulvet har tatt på.</li>
         </ul>
-        <a class="pill" href="./book-oss.html?skjema=bryllup" data-cta="catering_bryllup">Book til bryllupet</a>
+        <a class="pill" href="#foresporsel" data-anledning="Bryllup" data-cta="catering_bryllup">Send forespørsel</a>
       </div>
     </section>
 
     <section class="split split-cream split-reverse" id="konfirmasjon" aria-labelledby="konfirmasjon-title">
       <div class="split-photos">
-        <div class="arch split-big"><img src="stemning-hagebord.webp" alt="Langbord i hagen med blomster i sollys" loading="lazy" width="1130" height="1240" /></div>
+        <div class="arch split-big"><img src="stemning-hagekake.webp" alt="Pyntet kakebord med blomsterbue i en hage" loading="lazy" width="1130" height="1240" /></div>
         <div class="arch split-small"><img src="stemning-tulipaner.webp" alt="Rosa tulipaner i en kurv" loading="lazy" width="560" height="740" /></div>
       </div>
       <div class="split-text">
@@ -759,11 +814,11 @@
             <li><strong>Alltid varmt.</strong> Vi lager crêpene fortløpende.</li>
             <li><strong>Litt underholdning.</strong> Det er gøy å se dem bli til.</li>
         </ul>
-        <a class="pill" href="./book-oss.html?skjema=konfirmasjon" data-cta="catering_konfirmasjon">Book til konfirmasjonen</a>
+        <a class="pill" href="#foresporsel" data-anledning="Konfirmasjon" data-cta="catering_konfirmasjon">Send forespørsel</a>
       </div>
     </section>
 
-    <section class="tiles" aria-label="Firmafest og festival">
+    <section class="tiles" aria-label="Firmafest og andre feiringer">
       <svg class="lights" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="glod"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient></defs><path d="M0 14 Q180 74 360 14 Q540 74 720 14 Q900 74 1080 14 Q1260 74 1440 14" fill="none" stroke="#2f1510" stroke-width="2"/><g transform="translate(43 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(112 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(180 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(248 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(317 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(403 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(472 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(540 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(608 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(677 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(763 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(832 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(900 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(968 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1037 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1123 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1192 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1260 44)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1328 40)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g><g transform="translate(1397 27)"><circle cy="10" r="17" fill="url(#glod)"/><path d="M0 0V6" stroke="#2f1510" stroke-width="3"/><circle cy="10" r="5" fill="#ffe2a6"/></g></svg>
         <article class="tile" id="firmafest" aria-labelledby="firmafest-title">
           <img src="stemning-lyslenker.webp" alt="Hage pyntet med lyslenker om kvelden" loading="lazy" width="1440" height="1100" />
@@ -772,17 +827,17 @@
             <h2 class="title" id="firmafest-title">Noe å <em>samles</em> rundt</h2>
             <p class="copy">Duften av nystekte crêpes trekker folk sammen.</p>
             <ul class="tags"><li>Sommerfest</li><li>Julebord</li><li>Kundetreff</li><li>Åpning</li></ul>
-            <a class="pill pill-light" href="./book-oss.html?skjema=firmafest" data-cta="catering_firmafest">Book til firmafesten</a>
+            <a class="pill pill-light" href="#foresporsel" data-anledning="Firmaarrangement" data-cta="catering_firmafest">Send forespørsel</a>
           </div>
         </article>
-        <article class="tile" id="festival" aria-labelledby="festival-title">
-          <img src="stemning-festival.webp" alt="Festivalpublikum i solnedgang" loading="lazy" width="1440" height="1100" />
+        <article class="tile" id="feiring" aria-labelledby="feiring-title">
+          <img src="stemning-hagebursdag.webp" alt="Dessertbord i en solfylt hage" loading="lazy" width="1200" height="1200" />
           <div class="tile-text">
-            <p class="script">Festival</p>
-            <h2 class="title" id="festival-title">Høyt tempo, <em>god</em> stemning</h2>
-            <p class="copy">Noen av stedene vi har vært:</p>
-            <ul class="tags"><li>Gladmat</li><li>Slottsfjell</li><li>Stavernfestivalen</li><li>Idyll</li></ul>
-            <a class="pill pill-light" href="./book-oss.html?skjema=festival" data-cta="catering_festival">Book til festivalen</a>
+            <p class="script">Andre feiringer</p>
+            <h2 class="title" id="feiring-title">Små og <em>store</em> dager</h2>
+            <p class="copy">Vi lager gjerne crêpes hjemme hos dere eller i et selskapslokale.</p>
+            <ul class="tags"><li>Bursdag</li><li>Dåp</li><li>Jubileum</li><li>Hagefest</li></ul>
+            <a class="pill pill-light" href="#foresporsel" data-anledning="Privat arrangement" data-cta="catering_feiring">Send forespørsel</a>
           </div>
         </article>
     </section>
@@ -800,32 +855,46 @@
           <li><strong>Strawberry Madness</strong><span>Nutella og ferske jordbær</span></li>
           <li><strong>Bueno Fusion</strong><span>Nutella, hvit sjokolade og Kinder Bueno</span></li>
         </ul>
-        <p class="menu-note">Noen som ikke tåler nøtter? Si fra, så prøver vi å tilpasse toppingen.</p>
+        <div class="menu-note">
+          <h3>Egne ønsker?</h3>
+          <p>Har dere spesielle ønsker til topping eller servering, tar vi det gjerne med i planleggingen og gjør vårt beste for å imøtekomme dem. Gi oss også beskjed om allergier, så prøver vi å tilpasse toppingen.</p>
+        </div>
       </div>
     </section>
 
-    <section class="mosaic" aria-label="Omtale og stemning">
+    <section class="mosaic" aria-label="Stemningsbilder">
       <img src="stemning-blomstertak.webp" alt="Dessertbord under et tak av blomster" loading="lazy" width="620" height="760" />
-      <img src="stemning-langbord.webp" alt="Langbord dekket i en hage" loading="lazy" width="620" height="760" />
-      <figure>
-        <blockquote>Man blir møtt med smil, nystekte dufter og en atmosfære som minner om små gater i Sør-Frankrike</blockquote>
-        <figcaption>Alexis Kayembe</figcaption>
-      </figure>
-      <img src="stemning-hagefest.webp" alt="Småkaker og blomster på en hagefest" loading="lazy" width="620" height="760" />
+      <img src="stemning-bukett.webp" alt="Brudepar holder en bukett" loading="lazy" width="620" height="760" />
+      <img src="stemning-hagefest.webp" alt="Små desserter og blomster på en hagefest" loading="lazy" width="620" height="760" />
+      <img src="stemning-blomsterport.webp" alt="Blomsterport i en hage" loading="lazy" width="620" height="760" />
     </section>
 
-    <section class="setups" aria-labelledby="setups-title">
+    <section class="ways" aria-labelledby="ways-title">
       <div class="wide">
         <div class="occ-head">
-          <p class="script">Dette kommer vi med</p>
-          <h2 class="title" id="setups-title">Tre <em>oppsett</em></h2>
+          <p class="script">To ulike ting</p>
+          <h2 class="title" id="ways-title">Catering eller <em>booking</em>?</h2>
         </div>
-        <div class="setup-grid">
-          <article><img src="oppsett-vogn.webp" alt="Vognen til Crêpe de la Crêpe med opplyst skilt" loading="lazy" width="900" height="640" /><h3>Vogn</h3><p>Foodtrucken vår skaper liv og synes godt. Fin når det er god plass.</p></article>
-          <article><img src="oppsett-stand.webp" alt="Standen til Crêpe de la Crêpe ved sjøen" loading="lazy" width="900" height="640" /><h3>Stand</h3><p>Et ryddig serveringspunkt som er lettere å plassere.</p></article>
-          <article><img src="oppsett-popup.webp" alt="Pop-upen til Crêpe de la Crêpe" loading="lazy" width="900" height="640" /><h3>Pop-up</h3><p>En lettere og mer fleksibel løsning, som fortsatt føles varm.</p></article>
+        <div class="ways-grid">
+          <article>
+            <img src="stemning-dessertbord-bred.webp" alt="Dessertbord i hagen i kveldssol" loading="lazy" width="1100" height="640" />
+            <div>
+              <h3>Catering</h3>
+              <p class="ways-for">For deg som skal feire</p>
+              <p>Vi serverer gjestene i bryllupet, konfirmasjonen, firmafesten eller selskapet. Dere forteller om dagen, og vi planlegger resten.</p>
+              <a class="pill" href="#foresporsel" data-cta="catering_ways">Send forespørsel</a>
+            </div>
+          </article>
+          <article>
+            <img src="oppsett-stand.webp" alt="Standen til Crêpe de la Crêpe ved sjøen" loading="lazy" width="900" height="640" />
+            <div>
+              <h3>Booking</h3>
+              <p class="ways-for">For deg som arrangerer</p>
+              <p>Book vogna, standen eller pop-upen til festival, marked eller andre større arrangementer. Høyt tempo og god stemning.</p>
+              <a class="pill pill-line" href="./book-oss.html" data-cta="catering_to_booking">Gå til booking</a>
+            </div>
+          </article>
         </div>
-        <p class="setups-more">Usikker? <a href="./book-oss.html#oppsett">Se oppsettene</a>, eller velg «Vet ikke ennå» i skjemaet.</p>
       </div>
     </section>
 
@@ -852,8 +921,8 @@
               <p>Vi holder til i Oslo og kjører vanligvis inntil én til to timer, for eksempel til Drammen, Moss eller Tønsberg. Er arrangementet lenger unna? Spør oss likevel, så ser vi hva vi får til.</p>
             </details>
             <details class="faq-item">
-              <summary>Hvilket oppsett bør vi velge?</summary>
-              <p>Vi har vogn, stand og pop-up. Hva som passer, kommer an på plassen og hvor mange dere er. Er du usikker, velger du «Vet ikke ennå» i skjemaet, så hjelper vi deg.</p>
+              <summary>Må vi velge oppsett selv?</summary>
+              <p>Nei. Fortell oss om stedet og hvor mange dere blir, så foreslår vi det som passer best.</p>
             </details>
             <details class="faq-item">
               <summary>Hva serverer dere?</summary>
@@ -875,16 +944,76 @@
     <section class="closing" aria-labelledby="closing-title">
       <div class="wide">
         <div class="card">
-          <div>
+          <div class="card-text">
             <p class="script">Vi gleder oss</p>
             <h2 class="title" id="closing-title">Skal vi feire <em>sammen</em>?</h2>
-            <a class="pill" href="./book-oss.html?skjema=catering" data-cta="catering_closing">Book oss</a>
+            <p class="copy">Fortell oss litt om dagen. Vi svarer innen 24–48 timer, og forespørselen er helt uforpliktende.</p>
+            <dl>
+              <div><dt>Telefon</dt><dd><a href="tel:+4748408749">48 40 87 49</a></dd></div>
+              <div><dt>E-post</dt><dd><a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a></dd></div>
+              <div><dt>Område</dt><dd>Oslo og én til to timer rundt</dd></div>
+            </dl>
+            <figure class="guest">
+              <blockquote>Man blir møtt med smil, nystekte dufter og en atmosfære som minner om små gater i Sør-Frankrike</blockquote>
+              <figcaption>Alexis Kayembe</figcaption>
+            </figure>
           </div>
-          <dl>
-            <div><dt>Telefon</dt><dd><a href="tel:+4748408749">48 40 87 49</a></dd></div>
-            <div><dt>E-post</dt><dd><a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a></dd></div>
-            <div><dt>Område</dt><dd>Oslo og én til to timer rundt</dd></div>
-          </dl>
+
+          <form id="foresporsel" class="req" novalidate>
+            <h3>Cateringforespørsel</h3>
+            <input type="text" name="website" class="req-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="req-field req-full">
+              <label for="c-type">Hva skal dere feire?</label>
+              <select id="c-type" name="type" required>
+                <option value="">Velg anledning</option>
+                <option value="Bryllup">Bryllup</option>
+                <option value="Konfirmasjon">Konfirmasjon</option>
+                <option value="Firmaarrangement">Firmafest eller julebord</option>
+                <option value="Privat arrangement">Annen feiring</option>
+              </select>
+              <p class="req-error" id="c-type-error"></p>
+            </div>
+            <div class="req-field">
+              <label for="c-date">Dato</label>
+              <input type="date" id="c-date" name="date" required />
+              <p class="req-error" id="c-date-error"></p>
+            </div>
+            <div class="req-field">
+              <label for="c-guests">Omtrent hvor mange gjester?</label>
+              <input type="text" inputmode="numeric" id="c-guests" name="guests" maxlength="6" autocomplete="off" required />
+              <p class="req-error" id="c-guests-error"></p>
+            </div>
+            <div class="req-field req-full">
+              <label for="c-location">Sted</label>
+              <input type="text" id="c-location" name="location" maxlength="120" placeholder="Adresse, lokale eller område" required />
+              <p class="req-error" id="c-location-error"></p>
+            </div>
+            <div class="req-field req-full">
+              <label for="c-name">Navn</label>
+              <input type="text" id="c-name" name="name" maxlength="80" autocomplete="name" required />
+              <p class="req-error" id="c-name-error"></p>
+            </div>
+            <div class="req-field">
+              <label for="c-email">E-post</label>
+              <input type="email" id="c-email" name="email" maxlength="150" autocomplete="email" required />
+              <p class="req-error" id="c-email-error"></p>
+            </div>
+            <div class="req-field">
+              <label for="c-phone">Telefon <span>(valgfritt)</span></label>
+              <input type="tel" id="c-phone" name="phone" maxlength="25" autocomplete="tel" />
+              <p class="req-error" id="c-phone-error"></p>
+            </div>
+            <div class="req-field req-full">
+              <label for="c-message">Ønsker eller allergier <span>(valgfritt)</span></label>
+              <textarea id="c-message" name="message" rows="3" maxlength="1200"></textarea>
+              <p class="req-error" id="c-message-error"></p>
+            </div>
+            <div class="req-full">
+              <button class="pill" type="submit">Send forespørsel</button>
+              <p class="req-submit" id="c-submit-error" role="alert"></p>
+              <p class="req-privacy">Vi bruker opplysningene bare til å svare deg. Les om <a href="./personvern.html">personvern</a>.</p>
+            </div>
+          </form>
         </div>
         <p class="photo-note">Bildene av pynt og gjester er stemningsbilder fra Pexels.</p>
       </div>
@@ -970,6 +1099,135 @@
       }, { passive: true });
       button.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
       update();
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('foresporsel');
+      var submitButton = form.querySelector('[type="submit"]');
+      var submitError = document.getElementById('c-submit-error');
+      /* Serveren avviser stille alt som sendes under fire sekunder etter åpning. */
+      var openedAt = Date.now();
+      var sending = false;
+
+      function field(name) { return form.elements[name]; }
+      function value(name) { return field(name).value.trim(); }
+      function track(name, data, done) {
+        if (typeof window.cdlcTrack === 'function') window.cdlcTrack(name, data, done);
+        else if (done) done();
+      }
+
+      var now = new Date();
+      var today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      field('date').min = today;
+
+      function phone() {
+        var raw = value('phone').replace(/[^\d+]/g, '').replace(/^00/, '+');
+        return raw && raw.charAt(0) !== '+' ? '+47' + raw : raw;
+      }
+
+      /* Samme regler som api/send-booking.js. */
+      var rules = {
+        type: function () { return value('type') ? '' : 'Velg hva dere skal feire.'; },
+        date: function () {
+          if (!value('date')) return 'Velg en dato.';
+          return value('date') < today ? 'Datoen har allerede vært.' : '';
+        },
+        guests: function () { return /^\d{1,6}$/.test(value('guests')) && +value('guests') > 0 ? '' : 'Skriv et omtrentlig antall, for eksempel 60.'; },
+        location: function () { return value('location').length >= 2 ? '' : 'Skriv hvor dere skal være.'; },
+        name: function () { return (value('name').match(/\p{L}/gu) || []).length >= 2 ? '' : 'Skriv navnet ditt.'; },
+        email: function () { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(value('email')) ? '' : 'Skriv en gyldig e-postadresse.'; },
+        phone: function () { return !value('phone') || /^\+\d{6,17}$/.test(phone()) ? '' : 'Sjekk telefonnummeret.'; },
+        message: function () { return (value('message').match(/(https?:\/\/|www\.)\S*/gi) || []).length > 2 ? 'Bruk høyst to lenker.' : ''; }
+      };
+
+      function check(name) {
+        var message = rules[name]();
+        var input = field(name);
+        document.getElementById('c-' + name + '-error').textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.setAttribute('aria-describedby', 'c-' + name + '-error');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.removeAttribute('aria-describedby');
+        }
+        return !message;
+      }
+
+      Object.keys(rules).forEach(function (name) {
+        field(name).addEventListener('input', function () {
+          if (field(name).getAttribute('aria-invalid')) check(name);
+        });
+      });
+
+      /* Knappene i hver del velger riktig anledning i skjemaet. */
+      document.querySelectorAll('[data-anledning]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          field('type').value = link.dataset.anledning;
+          check('type');
+        });
+      });
+
+      function guestsBucket(n) {
+        return n <= 25 ? '1-25' : n <= 50 ? '26-50' : n <= 100 ? '51-100' : n <= 300 ? '101-300' : n <= 1000 ? '301-1000' : '1000+';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (sending) return;
+        submitError.textContent = '';
+        var wrong = Object.keys(rules).filter(function (name) { return !check(name); });
+        if (wrong.length) { field(wrong[0]).focus(); return; }
+
+        /* Bare grove tall til statistikken, aldri navn, sted eller kontaktinfo. */
+        var facts = { setup: 'Catering', event_type: value('type'), guests_bucket: guestsBucket(+value('guests')), entry_point: 'catering' };
+        track('booking_submit_attempt', facts);
+
+        var controller = new AbortController();
+        /* Serveren kan bruke 12 + 5 sekunder på de to e-postene. */
+        var timer = setTimeout(function () { controller.abort(); }, 20000);
+        sending = true;
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sender …';
+
+        fetch('/api/send-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            setup: 'Catering',
+            type: value('type'),
+            date: value('date'),
+            guests: value('guests'),
+            location: value('location'),
+            name: value('name'),
+            email: value('email'),
+            phone: phone(),
+            message: value('message'),
+            website: value('website'),
+            formOpenedAt: openedAt
+          })
+        }).then(function (response) {
+          if (response.ok) return;
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            var failure = new Error(data.error || 'Kunne ikke sende forespørselen akkurat nå. Prøv igjen om litt.');
+            failure.fromServer = true;
+            throw failure;
+          });
+        }).then(function () {
+          track('generate_lead', facts, function () { window.location.href = '/takk.html?fra=catering'; });
+        }).catch(function (error) {
+          var aborted = error.name === 'AbortError';
+          track('booking_submit_error', { error_type: aborted ? 'timeout' : 'network_or_server', step_name: 'catering' });
+          submitError.textContent = (error.fromServer ? error.message : aborted
+            ? 'Det tok for lang tid, og vi vet ikke om forespørselen kom fram. Sjekk om du har fått en bekreftelse på e-post før du prøver igjen.'
+            : 'Vi fikk ikke kontakt. Sjekk nettforbindelsen og prøv igjen.') + ' Du kan også ringe 48 40 87 49.';
+          sending = false;
+          submitButton.disabled = false;
+          submitButton.textContent = 'Send forespørsel';
+        }).finally(function () { clearTimeout(timer); });
+      });
     })();
   </script>
   <script src="./cookies.js"></script>

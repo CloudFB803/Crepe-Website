@@ -2814,20 +2814,6 @@
                         </div>
                       </button>
 
-                      <button type="button" class="choice-card" data-value="Bryllup">
-                        <div class="choice-top">
-                          <span class="choice-title">Bryllup</span>
-                          <span class="choice-arrow">→</span>
-                        </div>
-                      </button>
-
-                      <button type="button" class="choice-card" data-value="Konfirmasjon">
-                        <div class="choice-top">
-                          <span class="choice-title">Konfirmasjon</span>
-                          <span class="choice-arrow">→</span>
-                        </div>
-                      </button>
-
                       <button type="button" class="choice-card" data-value="Privat arrangement">
                         <div class="choice-top">
                           <span class="choice-title">Privat arrangement</span>
@@ -4381,31 +4367,6 @@
           openOverlay(setup);
         });
       });
-
-      /* Knappene på cateringsiden lenker hit med ?skjema=bryllup og lignende.
-         Da åpnes skjemaet med en gang, med anledningen ferdig valgt. */
-      const occasionTypes = {
-        catering: "",
-        bryllup: "Bryllup",
-        konfirmasjon: "Konfirmasjon",
-        firmafest: "Firmaarrangement",
-        festival: "Festival"
-      };
-      const requestedOccasion = new URLSearchParams(window.location.search).get("skjema");
-
-      if (requestedOccasion && Object.prototype.hasOwnProperty.call(occasionTypes, requestedOccasion)) {
-        /* Vent til cookies.js er lastet, så åpningen blir målt. */
-        document.addEventListener("DOMContentLoaded", () => {
-          if (occasionTypes[requestedOccasion]) {
-            formState.eventType = occasionTypes[requestedOccasion];
-            syncChoiceSelection(eventTypeChoices, formState.eventType);
-          }
-          trackEntryPoint = "catering_" + requestedOccasion;
-          /* Uten dette åpnes skjemaet på nytt hver gang siden lastes. */
-          window.history.replaceState(null, "", window.location.pathname);
-          openOverlay();
-        });
-      }
 
       infoButtons.forEach((button) => {
         button.addEventListener("click", () => openInfoModal(button));

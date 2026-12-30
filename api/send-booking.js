@@ -67,6 +67,7 @@ function normalizeSetup(value = "") {
   ) {
     return "Pop-Up";
   }
+  if (raw === "catering") return "Catering";
   if (raw === "vet ikke ennå" || raw === "vet ikke enda") return "Vet ikke ennå";
 
   return "";
@@ -532,15 +533,18 @@ export default {
       const safeGjester = escapeHtml(gjester);
       const safeMelding = escapeHtml(melding).replace(/\n/g, "<br>");
 
+      /* Cateringsiden har sitt eget skjema. E-posten skal vise forskjellen. */
+      const requestKind = setup === "Catering" ? "cateringforespørsel" : "bookingforespørsel";
+
       const safeReplyTo = normalizeHeaderValue(epost);
       const safeSubjectName = normalizeHeaderValue(navn).slice(0, 60);
 
       const html = `
         <div style="font-family: Arial, Helvetica, sans-serif; color: #241711; line-height: 1.6;">
-          <h2 style="margin: 0 0 16px;">Ny bookingforespørsel</h2>
+          <h2 style="margin: 0 0 16px;">Ny ${requestKind}</h2>
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="padding: 8px; border: 1px solid #ddd;"><strong>Oppsett</strong></td>
+              <td style="padding: 8px; border: 1px solid #ddd;"><strong>${setup === "Catering" ? "Tjeneste" : "Oppsett"}</strong></td>
               <td style="padding: 8px; border: 1px solid #ddd;">${safeSetup}</td>
             </tr>
             <tr>
@@ -600,7 +604,7 @@ export default {
             from: bookingFromEmail,
             to: [bookingToEmail],
             reply_to: safeReplyTo,
-            subject: `Ny bookingforespørsel - ${safeSubjectName}`,
+            subject: `Ny ${requestKind} - ${safeSubjectName}`,
             html
           }),
           signal: controller.signal
@@ -639,7 +643,7 @@ export default {
             <h3 style="margin: 0 0 10px; font-size: 15px; color: #9f645b;">Dette sendte du inn</h3>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
               <tr>
-                <td style="padding: 7px 0; border-bottom: 1px solid #eee; color: #7a675e;">Oppsett</td>
+                <td style="padding: 7px 0; border-bottom: 1px solid #eee; color: #7a675e;">${setup === "Catering" ? "Tjeneste" : "Oppsett"}</td>
                 <td style="padding: 7px 0; border-bottom: 1px solid #eee;">${safeSetup}</td>
               </tr>
               <tr>
