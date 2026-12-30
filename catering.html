@@ -487,113 +487,258 @@
 
     .guest figcaption { font-size: 0.92rem; font-weight: 700; color: #76541f; }
 
-    /* Bestillingsskjemaet: samme steg-for-steg som bookingen, i cateringens farger */
+    /* Bestillingsskjemaet: steg for steg som bookingen, i cateringens farger */
     .order { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ivory); color: var(--ink); }
 
-    .order[open] { display: grid; grid-template-columns: 0.82fr 1.18fr; }
+    .order[open] { display: grid; grid-template-columns: 0.72fr 1.28fr; }
 
-    .order-photo { position: relative; overflow: hidden; background: #2c1a18; }
+    .order-photo { position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: clamp(28px, 3vw, 52px); background: #2c1a18; }
 
     .order-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
 
-    .order-main { display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; }
+    .order-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(48, 20, 13, 0) 30%, rgba(48, 20, 13, 0.62) 58%, rgba(48, 20, 13, 0.94) 100%); }
 
-    .order-head { display: flex; align-items: center; justify-content: space-between; padding: 20px clamp(20px, 5vw, 72px) 14px; }
+    .order-photo > div { position: relative; z-index: 1; }
 
-    .order-head strong { font-family: "Cormorant Garamond", serif; font-size: 1.5rem; font-weight: 600; }
+    .order-photo p { margin: 0 0 22px; font-family: "Cormorant Garamond", serif; font-size: clamp(2.1rem, 3.1vw, 3.3rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em; color: #fffaf1; }
 
-    .order-close { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+    .order-photo em { color: #f6c9b4; }
 
-    .order-progress { margin: 0 clamp(20px, 5vw, 72px); }
+    .order-photo ul { margin: 0; padding: 0; list-style: none; }
 
-    .order-progress p { margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; line-height: 1.3; }
+    .order-photo li { padding: 12px 0; border-top: 1px solid rgba(240, 211, 162, 0.45); color: #fffaf1; }
 
-    .order-progress div { height: 5px; overflow: hidden; border-radius: 9px; background: #ecd8c0; }
+    .order-main { display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; background: radial-gradient(circle at 100% 0, rgba(255, 214, 150, 0.55), transparent 46%), radial-gradient(circle at 0 100%, rgba(245, 200, 180, 0.6), transparent 52%), var(--ivory); }
 
-    .order-progress i { display: block; height: 100%; border-radius: 9px; background: var(--wine); transition: width 0.3s ease; }
+    .order-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(20px, 4vw, 60px); }
+
+    .order-head strong { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+
+    .order-head p { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.3; }
+
+    .order-close { display: grid; place-items: center; flex: none; width: 50px; height: 50px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+
+    .order-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 clamp(20px, 4vw, 60px); }
+
+    .order-progress i { height: 5px; border-radius: 9px; background: #ecd3b8; transition: background 0.3s ease; }
+
+    .order-progress i.done { background: var(--wine); }
 
     .order form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 
-    .order-body { flex: 1; overflow-y: auto; padding: clamp(22px, 5vh, 56px) clamp(20px, 5vw, 72px) 24px; }
+    .order-body { display: flex; flex: 1; flex-direction: column; overflow-y: auto; padding: 26px clamp(20px, 4vw, 60px); }
 
-    .order fieldset { min-width: 0; max-width: 640px; margin: 0; padding: 0; border: 0; }
+    .order fieldset { width: 100%; min-width: 0; max-width: 820px; margin: auto; padding: 0; border: 0; text-align: center; }
 
-    .order legend { margin: 0 0 22px; padding: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+    .order fieldset .kvist-pair { margin-bottom: 4px; }
+
+    .order fieldset .kvist-pair .kvist { width: 110px; height: 40px; }
+
+    .order legend { width: 100%; margin: 0; padding: 0; font-family: "Cormorant Garamond", serif; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+
+    .order legend em { color: var(--rose); }
 
     .order legend:focus { outline: none; }
 
-    .order-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .order-lead { margin: 8px auto 26px; max-width: 480px; line-height: 1.6; }
 
-    .order-choice { display: flex; align-items: center; gap: 16px; min-height: 108px; padding: 10px 16px 10px 10px; border: 1.5px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+    .order-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
 
-    .order-choice img { width: 66px; height: 88px; flex: none; object-fit: cover; border-radius: 99px 99px 0 0; }
+    .order-choice { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
 
-    .order-choice:hover, .order-choice[aria-pressed="true"] { border-color: var(--wine); background: var(--blush); }
+    .order-choice .arch { aspect-ratio: 3 / 4; margin-bottom: 16px; border: 6px solid var(--paper); outline: 1px solid var(--gold); }
 
-    .order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .order-choice img { transition: transform 0.6s ease; }
+
+    .order-choice:hover img { transform: scale(1.05); }
+
+    .order-choice strong { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.1; }
+
+    .order-choice span:last-child { font-size: 0.92rem; color: var(--ink-soft); }
+
+    .order-choice[aria-pressed="true"] .arch { border-color: var(--wine); outline: 2px solid var(--wine); }
+
+    .order-panel { max-width: 640px; margin: 0 auto; padding: clamp(18px, 2.4vw, 34px); border-radius: 26px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), var(--shadow); text-align: left; }
+
+    /* Kalenderen */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+    .cal button { border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+
+    .cal .cal-title { padding: 8px 12px; white-space: nowrap; border-radius: 99px; font-family: "Cormorant Garamond", serif; font-size: 1.85rem; font-weight: 600; line-height: 1.1; }
+
+    .cal .cal-title:hover { background: var(--champagne); }
+
+    .cal .cal-title svg { margin-left: 8px; vertical-align: 2px; }
+
+    .cal .cal-move { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--champagne); }
+
+    .cal .cal-move:hover { background: var(--blush); }
+
+    .cal .cal-move:disabled { opacity: 0.35; cursor: default; }
+
+    .cal-week, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; }
+
+    .cal-week { padding-bottom: 6px; font-size: 0.86rem; font-weight: 700; color: var(--gold-ink); }
+
+    .cal-days { row-gap: 2px; }
+
+    .cal .cal-day { width: min(100%, 48px); height: clamp(40px, 5.3vh, 48px); padding: 0; border-radius: 50%; font-size: 1.06rem; font-weight: 600; }
+
+    .cal .cal-day:hover { background: var(--blush); }
+
+    .cal .cal-day:disabled { background: none; color: #a8958b; font-weight: 400; cursor: default; }
+
+    .cal .cal-today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+
+    .cal .cal-day[aria-pressed="true"], .cal .cal-month[aria-pressed="true"] { background: var(--wine); color: var(--ivory); }
+
+    .cal-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .cal .cal-month { min-height: 66px; border-radius: 16px; background: var(--champagne); font-weight: 600; }
+
+    .cal .cal-month:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--blush); }
+
+    .cal .cal-month:disabled { opacity: 0.4; cursor: default; }
+
+    .cal-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+    .cal-foot p { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-style: italic; font-weight: 600; line-height: 1.25; color: var(--rose); }
+
+    .order .order-chip { min-height: 48px; padding: 10px 20px; border: 1px solid var(--gold); border-radius: 99px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+
+    .order .order-chip:hover { background: var(--blush); }
+
+    .order .order-chip[aria-pressed="true"] { border-color: var(--wine); background: var(--wine); color: var(--ivory); }
+
+    .order-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    .order-count { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 4px 0 18px; }
+
+    .order-count button { width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50%; background: var(--champagne); color: var(--wine); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+
+    .order-count button:hover { background: var(--blush); }
+
+    .order .order-count input { width: 190px; height: 92px; padding: 0; border: 0; border-bottom: 2px solid var(--gold); border-radius: 0; background: none; text-align: center; font-family: "Cormorant Garamond", serif; font-size: 4.2rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+
+    .order-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
     .order-full { grid-column: 1 / -1; }
 
-    .order label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .order-center, .order-panel .order-center label { text-align: center; }
+
+    .order label { display: block; margin-bottom: 7px; font-weight: 700; }
 
     .order label span { font-weight: 400; color: var(--ink-soft); }
 
-    .order :is(input, textarea):not([type="checkbox"]) { display: block; width: 100%; min-width: 0; min-height: 56px; margin: 0; padding: 14px 16px; border: 1px solid #a98a63; border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-size: 1.05rem; }
+    .order :is(input, textarea) { display: block; width: 100%; min-width: 0; min-height: 60px; margin: 0; padding: 15px 18px; border: 1px solid #a98a63; border-radius: 16px; background: #fff; color: var(--ink); font: inherit; font-size: 1.08rem; }
 
-    .order input[type="date"] { -webkit-appearance: none; appearance: none; }
-
-    .order input:disabled { opacity: 0.45; }
+    .order textarea { resize: vertical; }
 
     .order :is(input, textarea):focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
 
     .order [aria-invalid="true"] { border-color: #a3271b !important; }
 
-    .order .order-check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 14px 0 0; cursor: pointer; }
+    .order .order-trap { position: absolute; left: -9999px; width: 1px; }
 
-    .order-check input { width: 22px; height: 22px; margin: 0; accent-color: var(--wine); }
-
-    .order-trap { position: absolute; left: -9999px; }
-
-    .order-error { margin: 6px 0 0; font-size: 0.92rem; line-height: 1.45; color: #a3271b; }
+    .order-error { margin: 8px 0 0; font-size: 0.95rem; line-height: 1.45; color: #a3271b; }
 
     .order-error:empty { display: none; }
 
-    .order-summary { margin: 22px 0 0; padding: 18px 22px; border-radius: 16px; background: var(--champagne); }
+    fieldset > .order-error { margin-top: 18px; text-align: center; }
 
-    .order-summary div { display: flex; justify-content: space-between; gap: 20px; padding: 5px 0; }
+    /* Oppsummeringen ser ut som en invitasjon */
+    .order-last { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 24px; align-items: stretch; text-align: left; }
 
-    .order-summary dt { color: var(--ink-soft); }
+    .order-last .order-panel { width: 100%; }
 
-    .order-summary dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+    .order-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 34px 26px; background: var(--paper); outline: 1px solid var(--gold); outline-offset: -11px; box-shadow: var(--shadow); text-align: center; }
 
-    .order-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px clamp(20px, 5vw, 72px) max(20px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ivory); }
+    .order-card .kvist { width: 110px; height: 40px; }
 
-    .order-foot .pill { border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+    .order-card strong { margin: 6px 0 10px; font-family: "Cormorant Garamond", serif; font-size: 2.2rem; font-style: italic; font-weight: 600; line-height: 1.05; color: var(--rose); overflow-wrap: anywhere; }
+
+    .order-card span { padding: 3px 0; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .order-privacy { margin: 14px 0 0; font-size: 0.9rem; line-height: 1.55; }
+
+    .order-privacy a { color: var(--flamingo-deep); font-weight: 700; text-decoration: underline; }
+
+    .order-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px clamp(20px, 4vw, 60px) max(18px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(255, 250, 241, 0.9); }
+
+    .order-foot .pill { min-width: 170px; border: 0; font-family: inherit; font-size: 1rem; cursor: pointer; }
+
+    .order-foot #orderNext { margin-left: auto; }
 
     .order-foot .pill[disabled] { opacity: 0.65; cursor: default; }
 
     .order-foot .order-error { width: 100%; margin: 0; }
 
-    .order-privacy { margin: 14px 0 0; font-size: 0.88rem; line-height: 1.5; }
-
-    .order-privacy a { color: var(--flamingo-deep); font-weight: 700; text-decoration: underline; }
-
     .order [hidden] { display: none !important; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .order[open] { grid-template-columns: minmax(0, 1fr); }
 
       .order-photo { display: none; }
     }
 
-    @media (max-width: 560px) {
-      .order-choices { gap: 10px; }
+    @media (max-width: 640px) {
+      .order-head { padding-top: 12px; padding-bottom: 12px; }
 
-      .order-choice { flex-direction: column; justify-content: center; gap: 10px; padding: 14px 8px; text-align: center; line-height: 1.25; }
+      .order-body { padding: 18px 16px; }
 
-      .order-fields { grid-template-columns: minmax(0, 1fr); }
+      .order fieldset .kvist-pair { display: none; }
 
-      .order-foot .pill { flex: 1; padding: 14px 16px; }
+      .order-lead { margin: 6px auto 18px; font-size: 0.98rem; }
+
+      .order-choices { grid-template-columns: 1fr 1fr; gap: 18px 14px; }
+
+      .order-choice .arch { aspect-ratio: 1 / 1.08; margin-bottom: 10px; }
+
+      .order-choice strong { font-size: 1.4rem; }
+
+      .order-panel { padding: 16px 12px; border-radius: 22px; }
+
+      .order-panel:not(.cal) { padding: 20px 18px; }
+
+      .cal-foot { justify-content: center; text-align: center; }
+
+      .cal-foot > * { width: 100%; }
+
+      .order-fields, .order-last { grid-template-columns: minmax(0, 1fr); }
+
+      .order-card { padding: 28px 22px; }
+
+      .order-foot .pill { flex: 1; min-width: 0; padding: 14px 16px; }
+    }
+
+    /* Lave skjermer: pynten viker, så alt får plass */
+    @media (max-height: 820px) {
+      .order fieldset .kvist-pair { display: none; }
+
+      .order-lead { margin-bottom: 16px; }
+
+      .order-body { padding-top: 16px; padding-bottom: 16px; }
+    }
+
+    @media (max-height: 700px) {
+      .order legend { font-size: 2.1rem; }
+
+      .order-lead { margin-bottom: 12px; }
+
+      .order-panel.cal { padding-top: 10px; padding-bottom: 14px; }
+
+      .cal-head { margin-bottom: 4px; }
+
+      .cal .cal-day { height: 36px; border-radius: 18px; }
+    }
+
+    @media (max-width: 360px) {
+      .cal .cal-title { padding: 8px 4px; font-size: 1.55rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .order-choice img { transition: none; }
     }
 
     .photo-note { margin: 22px 0 0; text-align: center; font-size: 0.82rem; }
@@ -1059,64 +1204,94 @@
   </footer>
 
   <dialog class="order" id="order" aria-labelledby="orderName">
-    <div class="order-photo" aria-hidden="true"><img id="orderPhoto" src="stemning-hender.webp" alt="" loading="lazy" width="1130" height="1240" /></div>
+    <div class="order-photo">
+      <img id="orderPhoto" src="stemning-hender.webp" alt="" loading="lazy" width="1130" height="1240" />
+      <div>
+        <p>Dere feirer. Vi tar oss av det <em>søte</em>.</p>
+        <ul>
+          <li>Vi kommer til dere på Østlandet</li>
+          <li>Dere hører fra oss innen 48 timer</li>
+          <li>Ingenting er bestilt før vi er enige</li>
+        </ul>
+      </div>
+    </div>
     <div class="order-main">
       <div class="order-head">
-        <strong id="orderName">Bestill catering</strong>
-        <button type="button" class="order-close" id="orderClose" aria-label="Lukk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div><strong id="orderName">Bestill catering</strong><p id="orderStep" aria-live="polite">Steg 1 av 5</p></div>
+        <button type="button" class="order-close" id="orderClose" aria-label="Lukk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <div class="order-progress"><p id="orderStep" aria-live="polite">Steg 1 av 5</p><div><i id="orderBar" style="width:20%"></i></div></div>
+      <div class="order-progress" id="orderBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <form id="orderForm" novalidate>
         <div class="order-body" id="orderBody">
           <input type="text" name="website" class="order-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <fieldset>
-            <legend tabindex="-1">Hva skal dere feire?</legend>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hva skal dere <em>feire</em>?</legend>
+            <p class="order-lead">Velg anledningen, så tar vi resten steg for steg.</p>
             <div class="order-choices">
-              <button type="button" class="order-choice" data-value="Bryllup" aria-pressed="false"><img src="stemning-bryllupskake.webp" alt="" loading="lazy" width="640" height="860" />Bryllup</button>
-              <button type="button" class="order-choice" data-value="Konfirmasjon" aria-pressed="false"><img src="stemning-dekket-bord.webp" alt="" loading="lazy" width="640" height="860" />Konfirmasjon</button>
-              <button type="button" class="order-choice" data-value="Firmaarrangement" aria-pressed="false"><img src="stemning-stearinlys.webp" alt="" loading="lazy" width="640" height="860" />Firmafest eller julebord</button>
-              <button type="button" class="order-choice" data-value="Privat arrangement" aria-pressed="false"><img src="stemning-bursdagskake.webp" alt="" loading="lazy" width="640" height="860" />Annen feiring</button>
+              <button type="button" class="order-choice" data-value="Bryllup" aria-pressed="false"><span class="arch"><img src="stemning-bryllupskake.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Bryllup</strong><span>Dessert eller nattmat</span></button>
+              <button type="button" class="order-choice" data-value="Konfirmasjon" aria-pressed="false"><span class="arch"><img src="stemning-dekket-bord.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Konfirmasjon</strong><span>Noe varmt til alle</span></button>
+              <button type="button" class="order-choice" data-value="Firmaarrangement" aria-pressed="false"><span class="arch"><img src="stemning-stearinlys.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Firmafest</strong><span>Sommerfest og julebord</span></button>
+              <button type="button" class="order-choice" data-value="Privat arrangement" aria-pressed="false"><span class="arch"><img src="stemning-bursdagskake.webp" alt="" loading="lazy" width="640" height="860" /></span><strong>Annen feiring</strong><span>Bursdag, dåp, jubileum</span></button>
             </div>
             <p class="order-error" id="o-type-error"></p>
           </fieldset>
           <fieldset hidden>
-            <legend tabindex="-1">Når er den store dagen?</legend>
-              <div>
-                <label for="o-date">Dato</label>
-                <input id="o-date" name="date" type="date" />
-                <p class="order-error" id="o-date-error"></p>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Når er den store <em>dagen</em>?</legend>
+            <p class="order-lead">Trykk på måneden for å hoppe fram i tid.</p>
+            <div class="order-panel cal" id="cal">
+              <div class="cal-head">
+                <button type="button" class="cal-move" id="calPrev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button type="button" class="cal-title" id="calTitle" aria-live="polite"></button>
+                <button type="button" class="cal-move" id="calNext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5L16 12L9 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
-            <label class="order-check"><input type="checkbox" id="o-open" name="open" /> Datoen er ikke bestemt ennå</label>
+              <div id="calGrid"></div>
+              <div class="cal-foot">
+                <p id="calPicked" aria-live="polite"></p>
+                <button type="button" class="order-chip" id="calUndecided" aria-pressed="false">Datoen er ikke bestemt</button>
+              </div>
+            </div>
+            <p class="order-error" id="o-date-error" role="alert"></p>
           </fieldset>
           <fieldset hidden>
-            <legend tabindex="-1">Hvor mange blir dere, og hvor?</legend>
-            <div class="order-fields">
-              <div class="order-full">
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hvor mange <em>blir</em> dere?</legend>
+            <p class="order-lead">Et omtrentlig antall holder.</p>
+            <div class="order-panel">
+              <div class="order-center">
                 <label for="o-guests">Antall gjester</label>
-                <input id="o-guests" name="guests" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="For eksempel 60" />
+                <div class="order-count">
+                  <button type="button" data-add="-10" aria-label="Ti færre">−</button>
+                  <input id="o-guests" name="guests" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="60" />
+                  <button type="button" data-add="10" aria-label="Ti flere">+</button>
+                </div>
+                <div class="order-chips"><button type="button" class="order-chip" data-guests="30" aria-pressed="false">30</button><button type="button" class="order-chip" data-guests="50" aria-pressed="false">50</button><button type="button" class="order-chip" data-guests="80" aria-pressed="false">80</button><button type="button" class="order-chip" data-guests="120" aria-pressed="false">120</button><button type="button" class="order-chip" data-guests="200" aria-pressed="false">200</button></div>
                 <p class="order-error" id="o-guests-error"></p>
               </div>
-              <div class="order-full">
-                <label for="o-location">Sted</label>
+              <div style="margin-top: 26px">
+                <label for="o-location">Hvor skal dere være?</label>
                 <input id="o-location" name="location" type="text" maxlength="120" autocomplete="off" placeholder="Adresse, lokale eller område" />
                 <p class="order-error" id="o-location-error"></p>
               </div>
             </div>
           </fieldset>
           <fieldset hidden>
-            <legend tabindex="-1">Hvor når vi deg?</legend>
-            <div class="order-fields">
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Hvem skal vi <em>svare</em>?</legend>
+            <p class="order-lead">Dere hører fra oss innen 48 timer.</p>
+            <div class="order-panel order-fields">
               <div class="order-full">
                 <label for="o-name">Navn</label>
                 <input id="o-name" name="name" type="text" maxlength="80" autocomplete="name" />
                 <p class="order-error" id="o-name-error"></p>
               </div>
-              <div>
+              <div class="order-full">
                 <label for="o-email">E-post</label>
                 <input id="o-email" name="email" type="email" maxlength="150" autocomplete="email" />
                 <p class="order-error" id="o-email-error"></p>
               </div>
-              <div>
+              <div class="order-full">
                 <label for="o-phone">Telefon <span>(valgfritt)</span></label>
                 <input id="o-phone" name="phone" type="tel" maxlength="25" autocomplete="tel" />
                 <p class="order-error" id="o-phone-error"></p>
@@ -1124,20 +1299,24 @@
             </div>
           </fieldset>
           <fieldset hidden>
-            <legend tabindex="-1">Har dere egne ønsker?</legend>
-              <div>
+            <div class="kvist-pair"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg></div>
+            <legend tabindex="-1">Har dere egne <em>ønsker</em>?</legend>
+            <p class="order-lead">Skriv det dere vil, eller send som det er.</p>
+            <div class="order-last">
+              <div class="order-card" id="orderSummary"><svg class="kvist" aria-hidden="true"><use href="#kvist"/></svg><strong></strong><span></span><span></span><span></span></div>
+              <div class="order-panel">
                 <label for="o-message">Topping, servering eller allergier <span>(valgfritt)</span></label>
-                <textarea id="o-message" name="message" rows="4" maxlength="1200"></textarea>
+                <textarea id="o-message" name="message" rows="5" maxlength="1200"></textarea>
                 <p class="order-error" id="o-message-error"></p>
+                <p class="order-privacy">Ingenting er bestilt før vi er enige om dato og pris. Les om <a href="./personvern.html" target="_blank" rel="noopener">personvern</a>.</p>
               </div>
-            <dl class="order-summary" id="orderSummary"></dl>
-            <p class="order-privacy">Ingenting er bestilt før vi er enige om dato og pris. Les om <a href="./personvern.html" target="_blank" rel="noopener">personvern</a>.</p>
+            </div>
           </fieldset>
         </div>
         <div class="order-foot">
           <p class="order-error" id="orderError" role="alert"></p>
-          <button type="submit" class="pill" id="orderNext">Neste</button>
           <button type="button" class="pill pill-line" id="orderBack" hidden>Tilbake</button>
+          <button type="submit" class="pill" id="orderNext">Neste</button>
         </div>
       </form>
     </div>
@@ -1171,7 +1350,6 @@
       var next = document.getElementById('orderNext');
       var back = document.getElementById('orderBack');
       var failure = document.getElementById('orderError');
-      var undecided = form.elements.open;
       var stepNames = ['type', 'date', 'guests_location', 'contact', 'message'];
       var stepFields = [['type'], ['date'], ['guests', 'location'], ['name', 'email', 'phone'], ['message']];
       var photos = {
@@ -1181,6 +1359,8 @@
         'Privat arrangement': 'stemning-bursdagskake.webp'
       };
       var type = '';
+      var date = '';
+      var undecided = false;
       var current = 0;
       var openedAt = 0;
       var entry = 'catering';
@@ -1192,9 +1372,156 @@
         else if (done) done();
       }
 
+      /* Kalenderen. Datoer er tekst på formen 2027-05-08, uten tidssone. */
+      var monthNames = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+      var dayNames = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'];
       var now = new Date();
-      var today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-      form.elements.date.min = today;
+      var today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+      var lastYear = now.getFullYear() + 3;
+      var year = now.getFullYear();
+      var month = now.getMonth();
+      /* Er måneden nesten over, åpner kalenderen på neste. */
+      if (now.getDate() > new Date(year, month + 1, 0).getDate() - 7) {
+        month = (month + 1) % 12;
+        if (month === 0) year += 1;
+      }
+      var pickingMonth = false;
+      var grid = document.getElementById('calGrid');
+      var title = document.getElementById('calTitle');
+      var prev = document.getElementById('calPrev');
+      var forward = document.getElementById('calNext');
+      var undecidedButton = document.getElementById('calUndecided');
+
+      function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+      function weekday(y, m, d) { return (new Date(y, m, d).getDay() + 6) % 7; }
+      function longDate(text) {
+        var p = text.split('-').map(Number);
+        return dayNames[weekday(p[0], p[1] - 1, p[2])] + ' ' + p[2] + '. ' + monthNames[p[1] - 1] + ' ' + p[0];
+      }
+      function capital(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+      function make(tag, className, text) {
+        var node = document.createElement(tag);
+        node.className = className;
+        if (text) node.textContent = text;
+        if (tag === 'button') node.type = 'button';
+        return node;
+      }
+
+      function drawCalendar() {
+        var first = year === now.getFullYear();
+        grid.textContent = '';
+        title.textContent = pickingMonth ? String(year) : capital(monthNames[month]) + ' ' + year;
+        title.setAttribute('aria-expanded', String(pickingMonth));
+        if (!pickingMonth) title.insertAdjacentHTML('beforeend', '<svg width="13" height="9" viewBox="0 0 13 9" fill="none" aria-hidden="true"><path d="M1.5 1.5L6.5 7L11.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
+        prev.disabled = first && (pickingMonth || month <= now.getMonth());
+        forward.disabled = year === lastYear && (pickingMonth || month === 11);
+        prev.setAttribute('aria-label', pickingMonth ? 'Forrige år' : 'Forrige måned');
+        forward.setAttribute('aria-label', pickingMonth ? 'Neste år' : 'Neste måned');
+
+        if (pickingMonth) {
+          var months = make('div', 'cal-months');
+          monthNames.forEach(function (name, i) {
+            var button = make('button', 'cal-month', capital(name));
+            button.disabled = first && i < now.getMonth();
+            button.setAttribute('aria-pressed', String(date.slice(0, 7) === iso(year, i, 1).slice(0, 7)));
+            button.addEventListener('click', function () { month = i; pickingMonth = false; drawCalendar(); title.focus(); });
+            months.append(button);
+          });
+          grid.append(months);
+        } else {
+          var week = make('div', 'cal-week');
+          week.setAttribute('aria-hidden', 'true');
+          dayNames.forEach(function (name) { week.append(make('span', '', capital(name.slice(0, 2)))); });
+          var days = make('div', 'cal-days');
+          var count = new Date(year, month + 1, 0).getDate();
+          for (var d = 1; d <= count; d += 1) {
+            var text = iso(year, month, d);
+            var day = make('button', 'cal-day' + (text === today ? ' cal-today' : ''), String(d));
+            if (d === 1) day.style.gridColumnStart = weekday(year, month, 1) + 1;
+            day.dataset.date = text;
+            day.disabled = text < today;
+            day.tabIndex = -1;
+            day.setAttribute('aria-label', longDate(text));
+            day.setAttribute('aria-pressed', String(text === date));
+            days.append(day);
+          }
+          var stop = days.querySelector('[aria-pressed="true"]') || days.querySelector('button:not(:disabled)');
+          if (stop) stop.tabIndex = 0;
+          grid.append(week, days);
+        }
+        document.getElementById('calPicked').textContent = undecided ? 'Vi finner datoen sammen' : date ? capital(longDate(date)) : 'Velg dagen deres';
+        undecidedButton.setAttribute('aria-pressed', String(undecided));
+      }
+
+      function move(step) {
+        if (pickingMonth) {
+          year += step;
+          if (year === now.getFullYear() && month < now.getMonth()) month = now.getMonth();
+        } else {
+          var to = new Date(year, month + step, 1);
+          year = to.getFullYear();
+          month = to.getMonth();
+        }
+        drawCalendar();
+      }
+
+      prev.addEventListener('click', function () { move(-1); });
+      forward.addEventListener('click', function () { move(1); });
+      title.addEventListener('click', function () { pickingMonth = !pickingMonth; drawCalendar(); });
+      grid.addEventListener('click', function (event) {
+        var day = event.target.closest('.cal-day');
+        if (!day) return;
+        date = day.dataset.date;
+        undecided = false;
+        drawCalendar();
+        check('date');
+        grid.querySelector('[aria-pressed="true"]').focus();
+      });
+      /* Piltastene flytter mellom dagene. */
+      grid.addEventListener('keydown', function (event) {
+        var steps = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+        var day = event.target.closest('.cal-day');
+        if (!day || !steps[event.key]) return;
+        event.preventDefault();
+        var p = day.dataset.date.split('-').map(Number);
+        var to = new Date(p[0], p[1] - 1, p[2] + steps[event.key]);
+        var text = iso(to.getFullYear(), to.getMonth(), to.getDate());
+        if (text < today || to.getFullYear() > lastYear) return;
+        year = to.getFullYear();
+        month = to.getMonth();
+        drawCalendar();
+        grid.querySelectorAll('.cal-day').forEach(function (d) { d.tabIndex = d.dataset.date === text ? 0 : -1; });
+        grid.querySelector('[data-date="' + text + '"]').focus();
+      });
+      undecidedButton.addEventListener('click', function () {
+        undecided = !undecided;
+        if (undecided) date = '';
+        drawCalendar();
+        check('date');
+      });
+      drawCalendar();
+
+      /* Antall gjester: knapper, hurtigvalg eller tastatur. */
+      function setGuests(n) {
+        form.elements.guests.value = n;
+        markGuests();
+        check('guests');
+      }
+      function markGuests() {
+        form.querySelectorAll('[data-guests]').forEach(function (chip) {
+          chip.setAttribute('aria-pressed', String(chip.dataset.guests === value('guests')));
+        });
+      }
+      form.querySelectorAll('[data-guests]').forEach(function (chip) {
+        chip.addEventListener('click', function () { setGuests(chip.dataset.guests); });
+      });
+      form.querySelectorAll('[data-add]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var n = /^\d+$/.test(value('guests')) ? +value('guests') : 50;
+          setGuests(Math.min(999999, Math.max(10, n + Number(button.dataset.add))));
+        });
+      });
+      form.elements.guests.addEventListener('input', markGuests);
 
       function phone() {
         var raw = value('phone').replace(/[^\d+]/g, '').replace(/^00/, '+');
@@ -1205,9 +1532,7 @@
       var rules = {
         type: function () { return type ? '' : 'Velg hva dere skal feire.'; },
         date: function () {
-          if (undecided.checked) return '';
-          if (!value('date')) return 'Velg en dato, eller kryss av under.';
-          return value('date') < today ? 'Datoen har allerede vært.' : '';
+          return undecided || date ? '' : 'Velg en dag, eller trykk på «Datoen er ikke bestemt».';
         },
         guests: function () { return /^\d{1,6}$/.test(value('guests')) && +value('guests') > 0 ? '' : 'Skriv et tall, for eksempel 60.'; },
         location: function () { return value('location').length >= 2 ? '' : 'Skriv hvor dere skal være.'; },
@@ -1231,31 +1556,22 @@
         return !message;
       }
 
-      function dateText() {
-        return undecided.checked ? 'Ikke bestemt ennå' : value('date').split('-').reverse().join('.');
-      }
-
       function show(index) {
         current = index;
         steps.forEach(function (step, i) { step.hidden = i !== index; });
         document.getElementById('orderStep').textContent = 'Steg ' + (index + 1) + ' av ' + steps.length;
-        document.getElementById('orderBar').style.width = (index + 1) * 100 / steps.length + '%';
+        document.querySelectorAll('#orderBar i').forEach(function (bar, i) { bar.classList.toggle('done', i <= index); });
         back.hidden = index === 0;
         next.textContent = index === steps.length - 1 ? 'Send forespørsel' : 'Neste';
         failure.textContent = '';
         if (index === steps.length - 1) {
-          var list = document.getElementById('orderSummary');
-          list.textContent = '';
           var chosen = choices.filter(function (c) { return c.dataset.value === type; })[0];
-          [['Anledning', chosen.textContent.trim()], ['Dato', dateText()], ['Gjester', value('guests')], ['Sted', value('location')]].forEach(function (row) {
-            var line = document.createElement('div');
-            var dt = document.createElement('dt');
-            var dd = document.createElement('dd');
-            dt.textContent = row[0];
-            dd.textContent = row[1];
-            line.append(dt, dd);
-            list.append(line);
-          });
+          var card = document.getElementById('orderSummary');
+          var lines = card.querySelectorAll('span');
+          card.querySelector('strong').textContent = chosen.querySelector('strong').textContent;
+          lines[0].textContent = undecided ? 'Dato ikke bestemt ennå' : capital(longDate(date));
+          lines[1].textContent = value('guests') + ' gjester';
+          lines[2].textContent = value('location');
         }
         document.getElementById('orderBody').scrollTop = 0;
         steps[index].querySelector('legend').focus({ preventScroll: true });
@@ -1291,10 +1607,6 @@
       back.addEventListener('click', function () { show(current - 1); });
       choices.forEach(function (c) {
         c.addEventListener('click', function () { choose(c.dataset.value); show(1); });
-      });
-      undecided.addEventListener('change', function () {
-        form.elements.date.disabled = undecided.checked;
-        check('date');
       });
       Object.keys(rules).forEach(function (name) {
         var input = form.elements[name];
@@ -1337,7 +1649,7 @@
           body: JSON.stringify({
             setup: 'Catering',
             type: type,
-            date: undecided.checked ? 'Ikke bestemt ennå' : value('date'),
+            date: undecided ? 'Ikke bestemt ennå' : date,
             guests: value('guests'),
             location: value('location'),
             name: value('name'),
