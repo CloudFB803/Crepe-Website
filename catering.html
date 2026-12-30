@@ -47,7 +47,6 @@
       "@type": "FoodEstablishment",
       "name": "Crêpe de la Crêpe",
       "url": "https://www.crepedelacrepe.no/",
-      "telephone": "+4748408749",
       "address": { "@type": "PostalAddress", "addressLocality": "Oslo", "addressCountry": "NO" }
     }
   }
@@ -1126,7 +1125,6 @@
           </div>
           <div>
             <dl>
-              <div><dt>Telefon</dt><dd><a href="tel:+4748408749">48 40 87 49</a></dd></div>
               <div><dt>E-post</dt><dd><a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a></dd></div>
               <div><dt>Område</dt><dd>Hele Østlandet</dd></div>
             </dl>
@@ -1173,7 +1171,6 @@
             <h4>Kontakt</h4>
             <div class="footer-list">
               <div>Oslo</div>
-              <a href="tel:+4748408749">+47 48 40 87 49</a>
               <a href="mailto:Crepedelacrepes@gmail.com">Crepedelacrepes@gmail.com</a>
             </div>
 
@@ -1673,7 +1670,7 @@
           track('booking_submit_error', { error_type: aborted ? 'timeout' : 'network_or_server', step_name: stepNames[current] });
           failure.textContent = (error.fromServer ? error.message : aborted
             ? 'Det tok for lang tid, og vi vet ikke om forespørselen kom fram. Sjekk om du har fått en bekreftelse på e-post før du prøver igjen.'
-            : 'Vi fikk ikke kontakt. Sjekk nettforbindelsen og prøv igjen.') + ' Du kan også ringe 48 40 87 49.';
+            : 'Vi fikk ikke kontakt. Sjekk nettforbindelsen og prøv igjen.') + ' Du kan også skrive til Crepedelacrepes@gmail.com.';
           sending = false;
           next.disabled = false;
           next.textContent = 'Send forespørsel';

@@ -125,14 +125,13 @@
     window.cdlcTrack('booking_cta_click', { cta_location: target.dataset.cta });
   }, true);
 
-  /* Klikk på telefon og e-post. Bare siden og typen sendes, aldri adressen. */
+  /* Klikk på e-post. Bare siden sendes, aldri adressen. */
   document.addEventListener('click', function (event) {
     if (!event.target || !event.target.closest) return;
 
-    var link = event.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    var link = event.target.closest('a[href^="mailto:"]');
     if (!link) return;
-    var isPhone = link.getAttribute('href').indexOf('tel:') === 0;
-    window.cdlcTrack(isPhone ? 'phone_click' : 'email_click', { page: window.location.pathname });
+    window.cdlcTrack('email_click', { page: window.location.pathname });
   }, true);
 
   /* «Endre valg» på personvernsiden: glemmer samtykket og sletter Googles
