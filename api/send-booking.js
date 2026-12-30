@@ -482,7 +482,10 @@ export default {
         return jsonResponse({ ok: false, error: "Antall gjester må være et tall mellom 1 og 999999." }, 400, requestId);
       }
 
-      if (!isValidDateInput(dato)) {
+      /* Cateringkunder kan sende uten å ha bestemt datoen. */
+      const dateUndecided = setup === "Catering" && dato === "Ikke bestemt ennå";
+
+      if (!dateUndecided && !isValidDateInput(dato)) {
         logEvent("warn", "validation_failed", requestId, { reason: "invalid_date" });
         return jsonResponse({ ok: false, error: "Ugyldig dato." }, 400, requestId);
       }
