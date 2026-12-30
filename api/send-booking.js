@@ -28,6 +28,11 @@ function normalizeText(value = "") {
     .trim();
 }
 
+/* Avsenderen må ligge på et domene som er godkjent i Resend. Det finnes ingen
+   innboks bak den, så svar fra kunden går til kontaktadressen. */
+const SENDER = "Crêpe de la Crêpe <booking@crepedelacrepe.no>";
+const CONTACT_EMAIL = "Crepedelacrepes@gmail.com";
+
 function normalizeHeaderValue(value = "") {
   return String(value)
     .replace(/[\r\n]+/g, " ")
@@ -514,10 +519,14 @@ export default {
       }
 
       const resendApiKey = process.env.RESEND_API_KEY;
-      const bookingToEmail = process.env.BOOKING_TO_EMAIL;
-      const bookingFromEmail = process.env.BOOKING_FROM_EMAIL;
+      /* Alle i listen får forespørselen. BOOKING_TO_EMAIL kan ha flere
+         adresser med komma mellom, og kommer i tillegg til kontaktadressen. */
+      const bookingToEmails = [CONTACT_EMAIL, ...(process.env.BOOKING_TO_EMAIL || "").split(",")]
+        .map((address) => normalizeHeaderValue(address).trim())
+        .filter((address, index, all) =>
+          address && all.findIndex((other) => other.toLowerCase() === address.toLowerCase()) === index);
 
-      if (!resendApiKey || !bookingToEmail || !bookingFromEmail) {
+      if (!resendApiKey) {
         logEvent("error", "unexpected_failure", requestId, { reason: "missing_email_configuration" });
         return jsonResponse({
           ok: false,
@@ -604,8 +613,8 @@ export default {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            from: bookingFromEmail,
-            to: [bookingToEmail],
+            from: SENDER,
+            to: bookingToEmails,
             reply_to: safeReplyTo,
             subject: `Ny ${requestKind} - ${safeSubjectName}`,
             html
@@ -691,10 +700,10 @@ export default {
               "Content-Type": "application/json"
             },
             body: JSON.stringify({
-              from: bookingFromEmail,
+              from: SENDER,
               to: [safeReplyTo],
               /* Svarer kunden på kvitteringen, skal svaret gå til oss. */
-              reply_to: normalizeHeaderValue(bookingToEmail),
+              reply_to: CONTACT_EMAIL,
               subject: "Vi har mottatt forespørselen din - Crêpe de la Crêpe",
               html: confirmationHtml
             }),
